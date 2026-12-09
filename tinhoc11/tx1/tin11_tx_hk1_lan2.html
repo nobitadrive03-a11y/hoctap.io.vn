@@ -1,0 +1,2473 @@
+<!doctype html>
+<html lang="vi">
+ <head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <title>Kiểm tra thường xuyên lần 2 - Tin học 11 | ICT Spark</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Đề kiểm tra thường xuyên lần 2 môn Tin học 11 (Bài 9 đến Bài 14) có trộn đề, trộn đáp án và chấm điểm tự động.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CXMQ1SFHQS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-CXMQ1SFHQS');
+    gtag('config', 'G-NSJCVSL9RM');
+    gtag('config', 'G-HE4GXY8B53');
+
+    setInterval(function() {
+      if (!document.hidden) {
+        gtag('event', 'keep_alive', {
+          'event_category': 'Engagement',
+          'event_label': 'Học sinh đang làm bài kiểm tra Tin học 11 TX2',
+          'non_interaction': false
+        });
+      }
+    }, 30000);
+  </script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      -webkit-overflow-scrolling: touch;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background: #eef2ff;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        background: linear-gradient(135deg, #3b82f6 0%, #6366f1 50%, #ec4899 100%);
+        background-attachment: fixed;
+      }
+    }
+
+    /* Chỉ cho phép nhập liệu ở ô Họ tên và Lớp */
+    input, select, textarea {
+      font-size: 16px !important;
+      -webkit-user-select: text !important;
+      -moz-user-select: text !important;
+      -ms-user-select: text !important;
+      user-select: text !important;
+    }
+
+    #app {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: clip;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .glass-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+    }
+    @media (min-width: 640px) {
+      .glass-card {
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+      }
+    }
+
+    .option-label {
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+      border-color: #e2e8f0;
+      min-height: 56px;
+      user-select: none;
+    }
+    @media (hover: hover) {
+      .option-label:hover {
+        background-color: #f0fdfa;
+        border-color: #38bdf8;
+      }
+      .btn-tf:hover {
+        background-color: #f3f4f6;
+      }
+    }
+
+    input[type="radio"].de-radio:checked + .de-label {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.25);
+    }
+    input[type="radio"].de-radio:checked + .de-label .de-icon {
+      background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+      color: white;
+    }
+
+    input[type="radio"].single-radio:checked + .option-label {
+      background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+    input[type="radio"].single-radio:checked + .option-label div:first-child {
+      background-color: rgba(255,255,255,0.25);
+      border-color: transparent;
+      color: white;
+    }
+    input[type="radio"].single-radio:checked + .option-label div:last-child {
+      color: white;
+    }
+    input[type="radio"].single-radio:checked + .option-label .code-inline {
+      background-color: rgba(255,255,255,0.22);
+      color: #ffffff;
+      border-color: rgba(255,255,255,0.55);
+    }
+
+    .soft-appear {
+      animation: softAppear 0.16s ease-out;
+    }
+    @keyframes softAppear {
+      from { opacity: 0.45; }
+      to { opacity: 1; }
+    }
+
+    .my-score-row {
+      background: linear-gradient(to right, #fdf4ff, #ffffff) !important;
+      border-left: 4px solid #db2777 !important;
+      font-weight: 700 !important;
+      color: #9d174d !important;
+    }
+    .my-score-row td { padding-top: 14px; padding-bottom: 14px; }
+
+    button:active {
+      opacity: 0.9;
+    }
+
+    #confirm-submit-modal,
+    #confirm-next-modal,
+    #tab-warning-modal {
+      z-index: 9999;
+    }
+
+    #copy-toast {
+      z-index: 10000;
+    }
+
+    .btn-tf {
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+      border-width: 2px;
+      min-height: 48px;
+      user-select: none;
+    }
+    .btn-tf.selected {
+      background-color: #2563eb;
+      color: white;
+      border-color: #1d4ed8;
+    }
+    .btn-tf:not(.selected) {
+      background-color: white;
+      color: #4b5563;
+      border-color: #cbd5e1;
+    }
+
+    .safe-text {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    /* KHỐI LỆNH NỘI DÒNG TRONG CÂU HỎI & PHƯƠNG ÁN: NỀN XANH NHẠT, CHỮ XANH */
+    .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #e0f2fe;
+      color: #1d4ed8;
+      border: 1.5px solid #93c5fd;
+      border-radius: 7px;
+      padding: 1px 6px;
+      font-size: 0.92em;
+      font-weight: 700;
+      display: inline;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      line-height: 1.6;
+    }
+
+    /* KHỐI BLOCK SQL: NỀN XANH NHẠT, TÊN BẢNG MÀU ĐỎ, CÁC TRƯỜNG & TỪ KHÓA MÀU XANH */
+    .code-block {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background-color: #e0f2fe;
+      color: #0f172a;
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 10px;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.7;
+      text-align: left;
+      max-width: 100%;
+      overflow-x: auto;
+      touch-action: pan-x pan-y;
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-shadow: inset 0 1px 3px rgba(29, 78, 216, 0.08);
+    }
+    .code-block .hl-tbl { color: #e60000; font-weight: 800; }
+    .code-block .hl-fld { color: #1d4ed8; font-weight: 700; }
+    .code-block .hl-kw  { color: #1d4ed8; font-weight: 800; }
+    .code-block .hl-str { color: #166534; font-weight: 700; }
+    .code-block .hl-num { color: #be123c; font-weight: 700; }
+
+    .sticky-quiz-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #ffffff;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .table-scroll-touch {
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+ </head>
+
+ <body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" onselectstart="return false;" ondragstart="return false;">
+ <div id="app" class="p-0 sm:p-4 md:p-8 pb-12 sm:pb-10">
+
+   <!-- THÔNG BÁO CHỐNG SAO CHÉP NHANH -->
+   <div id="copy-toast" class="fixed top-4 left-1/2 -translate-x-1/2 hidden bg-red-600 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-2xl border-2 border-yellow-300 whitespace-nowrap">
+     🚫 Nghiêm cấm sao chép câu hỏi và nội dung bài thi!
+   </div>
+
+   <!-- TRANG ĐĂNG NHẬP -->
+   <div id="login-section" class="w-full max-w-md mx-auto flex flex-col justify-center flex-grow">
+    <div class="glass-card rounded-none sm:rounded-3xl p-5 sm:p-8 flex flex-col justify-center min-h-screen sm:min-h-0 border-t-8 border-blue-600 bg-white relative">
+     <div class="text-center mb-6">
+      <div class="flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-3.5 rounded-full border-4 border-yellow-400 bg-red-600 shadow-lg">
+          <span class="text-white font-black text-3xl sm:text-4xl tracking-tighter">HS</span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-black text-red-600 mb-1.5 leading-tight">KIỂM TRA TX 2 <br>TIN HỌC 11.</h2>
+      <p class="sr-only">Đề kiểm tra thường xuyên lần 2 môn Tin học 11 có phát đề ngẫu nhiên và chấm điểm tự động.</p>
+     </div>
+
+     <form id="login-form" autocomplete="off" onsubmit="event.preventDefault(); window.startQuizAction();" class="space-y-4">
+      <input type="text" name="fake_user_trap" tabindex="-1" aria-hidden="true" autocomplete="username" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">
+
+      <div class="flex flex-col sm:flex-row gap-3.5">
+          <div class="w-full sm:flex-1">
+               <label for="hoTen" class="block text-left text-sm font-bold text-gray-700 mb-1.5">Họ và tên học sinh</label>
+               <input type="text" id="hoTen" name="hs_hoten_nocache" maxlength="50" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold" placeholder="VD: Nguyễn Văn An">
+          </div>
+          <div class="w-full sm:w-1/3">
+               <label for="lop" class="block text-left text-sm font-bold text-gray-700 mb-1.5">Lớp</label>
+               <input type="text" id="lop" name="hs_lop_nocache" maxlength="10" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" class="w-full px-4 py-3.5 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all font-semibold uppercase" placeholder="11A2">
+          </div>
+      </div>
+
+      <div class="pt-1 pb-1">
+        <label class="block text-sm font-bold text-red-600 mb-2">📚 Đề kiểm tra áp dụng:</label>
+        <div class="grid grid-cols-1 gap-3">
+            <label class="cursor-pointer">
+                <input type="radio" name="chonDe" value="random" class="hidden de-radio" checked>
+                <div class="de-label flex items-center p-3.5 sm:p-4 border-2 border-gray-200 rounded-2xl transition-all w-full bg-white shadow-sm">
+                    <div class="de-icon w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white flex items-center justify-center font-black text-lg mr-3.5 shadow flex-shrink-0">11</div>
+                    <div class="de-text text-gray-800 font-extrabold text-base sm:text-lg tracking-wide leading-snug">KIỂM TRA THƯỜNG XUYÊN LẦN 2</div>
+                </div>
+            </label>
+        </div>
+      </div>
+
+      <div id="login-error" class="hidden bg-red-100 border-2 border-red-300 text-red-700 font-bold text-sm p-3.5 rounded-xl text-center shadow-sm leading-snug"></div>
+
+      <button type="submit" id="start-btn" class="w-full py-4 mt-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-extrabold rounded-2xl shadow-xl text-lg sm:text-xl tracking-wide"> 🚀 BẮT ĐẦU LÀM BÀI </button>
+     </form>
+
+     <div class="mt-5 text-center pb-4 sm:pb-0">
+         <button onclick="window.viewScoresAction()" id="view-scores-btn" type="button" class="text-red-600 font-extrabold hover:text-red-800 py-2 px-4 rounded-xl text-base sm:text-lg">🏆 Xem bảng xếp hạng</button>
+     </div>
+    </div>
+   </div>
+
+   <!-- PHẦN LÀM BÀI THI -->
+   <div id="quiz-section" class="w-full max-w-4xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl border-t-4 sm:border-t-8 border-blue-600 bg-white">
+
+     <!-- THANH TRÊN -->
+     <div class="sticky-quiz-header px-3.5 py-2.5 sm:px-8 sm:pt-6 sm:pb-4 sm:rounded-t-3xl">
+      <div class="flex items-center justify-between gap-2">
+       <div class="flex items-center gap-2.5 min-w-0">
+        <div class="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-yellow-400 bg-red-600 shadow-sm flex-shrink-0">
+            <span class="text-white font-black text-base sm:text-xl tracking-tighter">HS</span>
+        </div>
+        <div class="min-w-0">
+         <h2 id="quiz-title" class="text-sm sm:text-2xl font-extrabold text-blue-700 truncate">Kiểm tra thường xuyên Tin học 11 </h2>
+         <p id="student-info" class="text-xs sm:text-sm font-bold text-gray-500 uppercase truncate"></p>
+        </div>
+       </div>
+
+       <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+        <div id="tab-warning-badge" class="bg-amber-50 border border-amber-300 px-2 py-1.5 rounded-xl flex items-center gap-1">
+            <span class="text-xs sm:text-sm">⚠️</span>
+            <span id="tab-warning-count-text" class="text-xs sm:text-sm font-black text-amber-700">0/3</span>
+        </div>
+        <div class="bg-red-50 border border-red-200 px-2.5 py-1.5 rounded-xl flex items-center gap-1">
+            <span class="text-sm sm:text-base">⏰</span>
+            <span id="timer" class="text-sm sm:text-xl font-black text-red-600 font-mono">20:00</span>
+        </div>
+        <button type="button" onclick="window.requestSubmitQuiz()" class="px-3 sm:px-4 py-2 bg-gradient-to-r from-emerald-500 to-green-600 text-white font-black text-xs sm:text-sm rounded-xl shadow">✅ NỘP</button>
+       </div>
+      </div>
+
+      <!-- Thanh tiến độ tuần tự (Không có nút quay lại câu cũ) -->
+      <div class="mt-2.5 flex items-center justify-between gap-2">
+        <div class="flex-1 bg-slate-100 h-2.5 rounded-full overflow-hidden">
+            <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full transition-all duration-200" style="width: 0%"></div>
+        </div>
+        <span id="question-step-text" class="text-xs sm:text-sm font-black text-slate-700 whitespace-nowrap bg-slate-100 px-2.5 py-0.5 rounded-lg">Câu 1/28</span>
+        <span id="progress-text" class="text-xs sm:text-sm font-black text-blue-700 whitespace-nowrap">0/40 ý</span>
+      </div>
+     </div>
+
+     <!-- NỘI DUNG CÂU HỎI + NÚT TIẾP THEO (CHỈ ĐI TIẾN, KHÔNG QUAY LẠI) -->
+     <div class="p-4 sm:p-8 pb-8 sm:pb-8">
+      <div id="question-container" class="w-full max-w-full"></div>
+      <div id="network-error" class="hidden bg-red-100 text-red-700 p-4 rounded-xl mt-4 text-center font-bold text-sm border-2 border-red-300 shadow-sm"></div>
+
+      <div id="nav-buttons" class="mt-6 pt-5 border-t-2 border-slate-100 flex gap-2.5 sm:gap-4">
+        <button type="button" id="next-btn" onclick="window.nextQuestion()" class="w-full py-3.5 sm:py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow">Tiếp theo ➔</button>
+        <button type="button" id="submit-btn" onclick="window.requestSubmitQuiz()" class="w-full py-3.5 sm:py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-extrabold text-base sm:text-xl rounded-2xl shadow hidden">✅ NỘP BÀI NGAY</button>
+      </div>
+     </div>
+
+    </div>
+   </div>
+
+   <!-- POPUP CẢNH BÁO CHUYỂN TAB / RỜI MÀN HÌNH -->
+   <div id="tab-warning-modal" class="fixed inset-0 hidden flex items-center justify-center bg-black/75 p-4">
+       <div class="bg-white border-4 border-red-500 rounded-3xl w-full max-w-md shadow-2xl p-6 text-center">
+           <div class="text-5xl mb-3">🚨</div>
+           <h3 id="tab-warning-title" class="text-xl sm:text-2xl font-black text-red-600 mb-2">CẢNH BÁO RỜI MÀN HÌNH!</h3>
+           <p id="tab-warning-text" class="text-slate-700 font-semibold text-base sm:text-lg mb-6 leading-relaxed"></p>
+           <button type="button" onclick="window.closeTabWarningModal()" class="w-full py-3.5 bg-gradient-to-r from-red-600 to-orange-600 text-white font-extrabold rounded-xl shadow-md text-base sm:text-lg">Tôi đã hiểu &amp; Tiếp tục làm bài</button>
+       </div>
+   </div>
+
+   <!-- POPUP XÁC NHẬN CHUYỂN CÂU KHI CHƯA CHỌN ĐỦ ĐÁP ÁN -->
+   <div id="confirm-next-modal" class="fixed inset-0 hidden flex items-center justify-center bg-black/65 p-4">
+       <div class="bg-white border-4 border-amber-400 rounded-3xl w-full max-w-md shadow-2xl p-6 text-center">
+           <div class="text-5xl mb-3">⚠️</div>
+           <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-2">Chưa chọn đủ đáp án!</h3>
+           <p class="text-slate-600 font-semibold text-base sm:text-lg mb-6 leading-relaxed">
+               Em chưa hoàn thành câu hỏi này. Sau khi bấm <b>Tiếp theo</b>, em sẽ <span class="text-red-600 font-black">KHÔNG THỂ quay lại</span> câu này nữa!
+           </p>
+           <div class="flex gap-3">
+               <button type="button" onclick="window.closeConfirmNextModal()" class="flex-1 py-3.5 bg-blue-600 text-white font-extrabold rounded-xl shadow text-sm sm:text-base">Ở lại chọn đáp án</button>
+               <button type="button" onclick="window.forceNextQuestion()" class="flex-1 py-3.5 bg-gray-100 text-gray-700 font-extrabold rounded-xl border border-gray-300 text-sm sm:text-base">Vẫn tiếp theo ➔</button>
+           </div>
+       </div>
+   </div>
+
+   <!-- POPUP XÁC NHẬN NỘP BÀI -->
+   <div id="confirm-submit-modal" class="fixed inset-0 hidden flex items-center justify-center bg-black/65 p-4">
+       <div class="bg-white border-4 border-emerald-400 rounded-3xl w-full max-w-md shadow-2xl p-6 text-center">
+           <div class="text-5xl mb-3">📝</div>
+           <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-2">Xác nhận nộp bài</h3>
+           <p id="confirm-submit-text" class="text-slate-600 font-semibold text-base sm:text-lg mb-6 leading-relaxed"></p>
+           <div class="flex gap-3">
+               <button type="button" onclick="window.closeConfirmSubmitModal()" class="flex-1 py-3.5 bg-gray-100 text-gray-700 font-extrabold rounded-xl border border-gray-300 text-sm sm:text-base">Làm tiếp</button>
+               <button type="button" onclick="window.confirmAndSubmitQuiz()" class="flex-1 py-3.5 bg-gradient-to-r from-emerald-500 to-green-600 text-white font-extrabold rounded-xl shadow-md text-sm sm:text-base">✅ Nộp ngay</button>
+           </div>
+       </div>
+   </div>
+
+   <!-- TRANG KẾT QUẢ (CHỈ XEM ĐIỂM, CÂU SAI VÀ PHẦN CẦN ÔN TẬP - KHÔNG CHO XEM LẠI BÀI LÀM) -->
+   <div id="result-section" class="w-full max-w-4xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-green-500 bg-white relative" id="result-content"></div>
+   </div>
+
+   <!-- TRANG BẢNG XẾP HẠNG (KHÔNG CÓ CỘT XEM LẠI BÀI) -->
+   <div id="scores-section" class="w-full max-w-5xl mx-auto hidden">
+    <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-orange-500 bg-white w-full max-w-full relative">
+
+     <div class="mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-3 border-b-2 border-gray-100 pb-4">
+      <div class="flex items-center gap-2">
+          <button type="button" onclick="window.goHome()" class="px-3.5 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 flex items-center gap-1.5 text-sm sm:text-base">🏠 Trang chủ</button>
+          <span id="scores-sync-indicator" class="hidden text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1.5 rounded-full border border-blue-200">🔄 Đang đồng bộ...</span>
+      </div>
+      <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 Bảng xếp hạng</h2>
+     </div>
+
+     <div id="leaderboard-student-card" class="mb-4 sm:mb-5"></div>
+
+     <div class="sm:hidden text-xs font-bold text-slate-400 text-right mb-1.5">← Vuốt ngang bảng để xem đầy đủ →</div>
+     <div class="overflow-x-auto table-scroll-touch rounded-xl border border-slate-200 shadow-inner bg-white/60 w-full">
+      <table class="w-full text-sm sm:text-base whitespace-nowrap min-w-max">
+       <thead class="bg-gradient-to-r from-orange-500 to-red-500 text-white">
+        <tr>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">STT</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Lớp</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-left font-extrabold">Họ và tên</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Điểm</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Ngày thi</th>
+        </tr>
+       </thead>
+       <tbody id="scores-tbody" class="bg-white/90 divide-y divide-gray-100"></tbody>
+      </table>
+     </div>
+
+     <div id="no-scores" class="text-center py-12 hidden text-gray-500 font-bold text-lg">Chưa có dữ liệu nộp bài 🥲</div>
+    </div>
+   </div>
+
+ </div>
+
+  <script>
+    // CẤU HÌNH KẾT NỐI CLOUDFLARE D1 QUA WORKER
+    const WORKER_D1_URL = "https://api-diem-thi.thithpttin12.workers.dev";
+    function getAutoD1QuizKey() {
+        let path = decodeURIComponent(window.location.pathname || "");
+        path = path.replace(/^\/+|\/+$/g, "").replace(/\.html?$/i, "");
+        if (path && path !== "index") {
+            return path.replace(/[^a-zA-Z0-9_-]+/g, "_");
+        }
+        return "tin11_kt_tx2_bai9_14";
+    }
+    const D1_QUIZ_KEY = getAutoD1QuizKey();
+    const LOCAL_STORAGE_KEY = "local_bxh_" + D1_QUIZ_KEY;
+    const CACHE_STORAGE_KEY = "cached_bxh_" + D1_QUIZ_KEY;
+    const DEVICE_LOCK_KEY = "submitted_lock_" + D1_QUIZ_KEY;
+    const ACTIVE_SESSION_KEY = "active_exam_session_" + D1_QUIZ_KEY;
+    const EXAM_DURATION_SECONDS = 20 * 60; // 20 phút
+    const MAX_TAB_SWITCHES = 3;
+
+    let currentIdx = 0;
+    let isQuizStarted = false;
+    let tabSwitchCount = 0;
+    let lastBlurTimestamp = 0;
+    let isAutoSubmittingByViolation = false;
+    let examEndTimeMs = 0;
+    let deviceFingerprint = '';
+
+    /*================================================================================================
+      CHỐNG SAO CHÉP TOÀN DIỆN (CHUỘT PHẢI, BÔI ĐEN, PHÍM TẮT)
+    =================================================================================================*/
+    let copyToastTimer = null;
+    function showCopyWarningToast() {
+        const toast = document.getElementById('copy-toast');
+        if (!toast) return;
+        toast.classList.remove('hidden');
+        clearTimeout(copyToastTimer);
+        copyToastTimer = setTimeout(() => {
+            toast.classList.add('hidden');
+        }, 2200);
+    }
+
+    document.addEventListener('copy', function(e) {
+        e.preventDefault();
+        showCopyWarningToast();
+    });
+    document.addEventListener('cut', function(e) {
+        e.preventDefault();
+        showCopyWarningToast();
+    });
+    document.addEventListener('contextmenu', function(e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        e.preventDefault();
+    });
+    document.addEventListener('selectstart', function(e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        e.preventDefault();
+    });
+    document.addEventListener('keydown', function(e) {
+        const key = (e.key || '').toLowerCase();
+        const isInput = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA');
+        if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'u', 's', 'p', 'a'].includes(key)) {
+            if (isInput && ['a', 'c', 'x'].includes(key)) return;
+            e.preventDefault();
+            showCopyWarningToast();
+        }
+        if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(key))) {
+            e.preventDefault();
+            showCopyWarningToast();
+        }
+    });
+
+    /*================================================================================================
+      NHẬN DIỆN THIẾT BỊ ĐA TẦNG (CHẶN LÀM LẠI LẦN 2 KỂ CẢ KHI MỞ TAB ẨN DANH)
+    =================================================================================================*/
+    function simpleHashStr(str) {
+        let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+        for (let i = 0; i < str.length; i++) {
+            const ch = str.charCodeAt(i);
+            h1 = Math.imul(h1 ^ ch, 2654435761);
+            h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+    }
+
+    function computeDeviceFingerprint() {
+        try {
+            const signals = [];
+            signals.push(navigator.userAgent || '');
+            signals.push(navigator.platform || '');
+            signals.push(navigator.language || '');
+            signals.push((navigator.languages || []).join(','));
+            signals.push(String(navigator.hardwareConcurrency || ''));
+            signals.push(String(navigator.deviceMemory || ''));
+            signals.push(String(navigator.maxTouchPoints || ''));
+            signals.push(`${screen.width}x${screen.height}x${screen.colorDepth}x${window.devicePixelRatio || 1}`);
+            try {
+                signals.push(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+            } catch (e) {}
+
+            // Canvas 2D Fingerprint
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = 240;
+                canvas.height = 60;
+                const ctx = canvas.getContext('2d');
+                if (ctx) {
+                    ctx.textBaseline = 'top';
+                    ctx.font = '14px Arial';
+                    ctx.fillStyle = '#f60';
+                    ctx.fillRect(10, 10, 80, 30);
+                    ctx.fillStyle = '#069';
+                    ctx.fillText('ICTSpark_Tin11_HS_2026', 14, 16);
+                    ctx.strokeStyle = 'rgba(102, 204, 0, 0.7)';
+                    ctx.arc(120, 30, 18, 0, Math.PI * 2, true);
+                    ctx.stroke();
+                    signals.push(canvas.toDataURL());
+                }
+            } catch (e) {}
+
+            // WebGL GPU Fingerprint
+            try {
+                const glCanvas = document.createElement('canvas');
+                const gl = glCanvas.getContext('webgl') || glCanvas.getContext('experimental-webgl');
+                if (gl) {
+                    const dbgInfo = gl.getExtension('WEBGL_debug_renderer_info');
+                    if (dbgInfo) {
+                        signals.push(gl.getParameter(dbgInfo.UNMASKED_VENDOR_WEBGL) || '');
+                        signals.push(gl.getParameter(dbgInfo.UNMASKED_RENDERER_WEBGL) || '');
+                    }
+                }
+            } catch (e) {}
+
+            return 'fp_' + simpleHashStr(signals.join('||'));
+        } catch (e) {
+            return 'fp_fallback_' + simpleHashStr((navigator.userAgent || '') + screen.width + 'x' + screen.height);
+        }
+    }
+
+    function saveIndexedDBLock(lockObj) {
+        try {
+            if (!window.indexedDB) return;
+            const req = indexedDB.open('ictspark_exam_guard_db', 1);
+            req.onupgradeneeded = function(ev) {
+                const db = ev.target.result;
+                if (!db.objectStoreNames.contains('locks')) {
+                    db.createObjectStore('locks', { keyPath: 'quizKey' });
+                }
+            };
+            req.onsuccess = function(ev) {
+                const db = ev.target.result;
+                const tx = db.transaction('locks', 'readwrite');
+                tx.objectStore('locks').put({ quizKey: D1_QUIZ_KEY, ...lockObj });
+            };
+        } catch (e) {}
+    }
+
+    function readIndexedDBLock() {
+        return new Promise((resolve) => {
+            try {
+                if (!window.indexedDB) return resolve(null);
+                const req = indexedDB.open('ictspark_exam_guard_db', 1);
+                req.onupgradeneeded = function(ev) {
+                    const db = ev.target.result;
+                    if (!db.objectStoreNames.contains('locks')) {
+                        db.createObjectStore('locks', { keyPath: 'quizKey' });
+                    }
+                };
+                req.onsuccess = function(ev) {
+                    const db = ev.target.result;
+                    const tx = db.transaction('locks', 'readonly');
+                    const getReq = tx.objectStore('locks').get(D1_QUIZ_KEY);
+                    getReq.onsuccess = () => resolve(getReq.result || null);
+                    getReq.onerror = () => resolve(null);
+                };
+                req.onerror = () => resolve(null);
+            } catch (e) {
+                resolve(null);
+            }
+        });
+    }
+
+    function markDeviceSubmittedLock(info) {
+        const lockData = {
+            hoTen: info.hoTen || '',
+            lop: info.lop || '',
+            diem: info.diem !== undefined ? Number(info.diem).toFixed(2) : '',
+            deviceId: deviceId,
+            deviceFingerprint: deviceFingerprint,
+            lockedAt: new Date().toISOString()
+        };
+        try {
+            localStorage.setItem(DEVICE_LOCK_KEY, JSON.stringify(lockData));
+        } catch (e) {}
+        try {
+            document.cookie = `${DEVICE_LOCK_KEY}=${encodeURIComponent(JSON.stringify({ hoTen: lockData.hoTen, lop: lockData.lop, diem: lockData.diem }))}; max-age=31536000; path=/; SameSite=Lax`;
+        } catch (e) {}
+        saveIndexedDBLock(lockData);
+    }
+
+    function getLocalDeviceLockSync() {
+        try {
+            const raw = localStorage.getItem(DEVICE_LOCK_KEY);
+            if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        try {
+            const cookies = document.cookie.split(';');
+            for (const c of cookies) {
+                const [k, v] = c.trim().split('=');
+                if (k === DEVICE_LOCK_KEY && v) {
+                    return JSON.parse(decodeURIComponent(v));
+                }
+            }
+        } catch (e) {}
+        return null;
+    }
+
+    async function findExistingAttempt(studentNameNorm, studentClassNorm, scoresList) {
+        const localLock = getLocalDeviceLockSync();
+        if (localLock) return localLock;
+
+        const idbLock = await readIndexedDBLock();
+        if (idbLock) {
+            markDeviceSubmittedLock(idbLock);
+            return idbLock;
+        }
+
+        const list = Array.isArray(scoresList) ? scoresList : [];
+        for (const rec of list) {
+            if (!rec) continue;
+            if (deviceFingerprint && rec.deviceFingerprint && rec.deviceFingerprint === deviceFingerprint) {
+                return rec;
+            }
+            if (deviceId && rec.deviceId && rec.deviceId === deviceId) {
+                return rec;
+            }
+            if (studentNameNorm && studentClassNorm) {
+                const rName = (rec.hoTen || '').trim().replace(/\s+/g, ' ').toLowerCase();
+                const rClass = (rec.lop || '').trim().replace(/\s+/g, '').toUpperCase();
+                if (rName === studentNameNorm && rClass === studentClassNorm) {
+                    return rec;
+                }
+            }
+        }
+        return null;
+    }
+
+    /*================================================================================================
+      LƯU PHIÊN LÀM BÀI ĐANG DIỄN RA (CHỐNG TẢI LẠI TRANG ĐỂ ĐỔI ĐỀ HOẶC XÓA CẢNH BÁO)
+    =================================================================================================*/
+    function saveActiveExamSession() {
+        if (!isQuizStarted) return;
+        try {
+            localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify({
+                currentStudent,
+                currentQuestions,
+                currentIdx,
+                userAnswers,
+                tabSwitchCount,
+                examEndTimeMs
+            }));
+        } catch (e) {}
+    }
+
+    function clearActiveExamSession() {
+        try {
+            localStorage.removeItem(ACTIVE_SESSION_KEY);
+        } catch (e) {}
+    }
+
+    function tryRestoreActiveExamSession() {
+        try {
+            const raw = localStorage.getItem(ACTIVE_SESSION_KEY);
+            if (!raw) return false;
+            const sess = JSON.parse(raw);
+            if (!sess || !sess.currentStudent || !Array.isArray(sess.currentQuestions) || sess.currentQuestions.length === 0) {
+                clearActiveExamSession();
+                return false;
+            }
+            const remainingSec = Math.floor((sess.examEndTimeMs - Date.now()) / 1000);
+            currentStudent = sess.currentStudent;
+            currentQuestions = sess.currentQuestions;
+            currentIdx = Math.min(Math.max(0, sess.currentIdx || 0), currentQuestions.length - 1);
+            userAnswers = sess.userAnswers || {};
+            tabSwitchCount = sess.tabSwitchCount || 0;
+            examEndTimeMs = sess.examEndTimeMs;
+            isQuizStarted = true;
+
+            showSection('quiz');
+            const titleEl = document.getElementById('quiz-title');
+            const infoEl = document.getElementById('student-info');
+            if (titleEl) titleEl.innerText = "Kiểm tra Tin học 11 (Bài 9 – Bài 14)";
+            if (infoEl) infoEl.innerText = `${currentStudent.hoTen} • Lớp ${currentStudent.lop}`;
+            updateTabWarningBadgeUI();
+
+            if (remainingSec <= 0 || tabSwitchCount >= MAX_TAB_SWITCHES) {
+                window.submitQuiz(tabSwitchCount >= MAX_TAB_SWITCHES ? 'violation_tab_switch' : 'timeout');
+                return true;
+            }
+
+            window.renderQuestion(false);
+            startTimerUntil(examEndTimeMs);
+            return true;
+        } catch (e) {
+            clearActiveExamSession();
+            return false;
+        }
+    }
+
+    /*================================================================================================
+      CẢNH BÁO CHUYỂN TAB / RỜI MÀN HÌNH (TỐI ĐA 3 LẦN -> TỰ ĐỘNG THU BÀI)
+    =================================================================================================*/
+    function updateTabWarningBadgeUI() {
+        const badge = document.getElementById('tab-warning-badge');
+        const txt = document.getElementById('tab-warning-count-text');
+        if (txt) txt.innerText = `${tabSwitchCount}/${MAX_TAB_SWITCHES}`;
+        if (badge) {
+            if (tabSwitchCount === 0) {
+                badge.className = "bg-amber-50 border border-amber-300 px-2 py-1.5 rounded-xl flex items-center gap-1";
+                if (txt) txt.className = "text-xs sm:text-sm font-black text-amber-700";
+            } else {
+                badge.className = "bg-red-100 border-2 border-red-400 px-2 py-1.5 rounded-xl flex items-center gap-1 animate-pulse";
+                if (txt) txt.className = "text-xs sm:text-sm font-black text-red-700";
+            }
+        }
+    }
+
+    function handleScreenLeaveViolation() {
+        if (!isQuizStarted || isAutoSubmittingByViolation) return;
+        const now = Date.now();
+        if (now - lastBlurTimestamp < 900) return;
+        lastBlurTimestamp = now;
+
+        tabSwitchCount++;
+        updateTabWarningBadgeUI();
+        saveActiveExamSession();
+
+        if (tabSwitchCount >= MAX_TAB_SWITCHES) {
+            isAutoSubmittingByViolation = true;
+            window.closeTabWarningModal();
+            window.submitQuiz('violation_tab_switch');
+            return;
+        }
+
+        const modal = document.getElementById('tab-warning-modal');
+        const title = document.getElementById('tab-warning-title');
+        const text = document.getElementById('tab-warning-text');
+        if (title) {
+            title.innerText = `⚠️ CẢNH BÁO RỜI MÀN HÌNH (LẦN ${tabSwitchCount}/${MAX_TAB_SWITCHES})`;
+        }
+        if (text) {
+            const left = MAX_TAB_SWITCHES - tabSwitchCount;
+            text.innerHTML = `Hệ thống phát hiện em vừa chuyển sang tab khác hoặc rời khỏi màn hình làm bài!<br>Nếu vi phạm đủ <b class="text-red-600">${MAX_TAB_SWITCHES} lần</b>, hệ thống sẽ <b class="text-red-600">tự động thu bài ngay lập tức</b>.<br><span class="inline-block mt-2 px-3 py-1 rounded-lg bg-red-50 border border-red-200 text-red-700 font-extrabold text-sm">Em chỉ còn ${left} lần cảnh báo!</span>`;
+        }
+        if (modal) modal.classList.remove('hidden');
+    }
+
+    window.closeTabWarningModal = function() {
+        const modal = document.getElementById('tab-warning-modal');
+        if (modal) modal.classList.add('hidden');
+    };
+
+    document.addEventListener('visibilitychange', function() {
+        if (document.hidden) {
+            handleScreenLeaveViolation();
+        }
+    });
+    window.addEventListener('blur', function() {
+        handleScreenLeaveViolation();
+    });
+
+    /*================================================================================================
+      DANH MỤC CÁC BÀI HỌC ĐỂ GỢI Ý ÔN TẬP TẠI NHÀ (BÀI 9 – BÀI 14 TIN HỌC 11)
+    =================================================================================================*/
+    const LESSON_GUIDE = {
+        bai9: {
+            order: 9,
+            title: "Bài 9: Giao tiếp an toàn trên Internet",
+            advice: "Ôn lại các nguyên tắc bảo mật tài khoản, nhận diện lừa đảo trực tuyến, phần mềm độc hại và cách ứng xử an toàn khi gặp hành vi bắt nạt qua mạng."
+        },
+        bai10: {
+            order: 10,
+            title: "Bài 10: Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí",
+            advice: "Ôn lại sự khác nhau giữa hoạt động cập nhật dữ liệu (thêm, sửa, xóa) và khai thác thông tin (tìm kiếm, sắp xếp, thống kê tổng hợp)."
+        },
+        bai11: {
+            order: 11,
+            title: "Bài 11: Cơ sở dữ liệu",
+            advice: "Ôn lại khái niệm CSDL, các thuộc tính cơ bản (tính nhất quán, tính toàn vẹn, tính độc lập, không dư thừa) và hạn chế của việc lưu trữ tệp rời rạc."
+        },
+        bai12: {
+            order: 12,
+            title: "Bài 12: Hệ quản trị cơ sở dữ liệu và hệ cơ sở dữ liệu",
+            advice: "Ôn lại các thành phần của Hệ CSDL, các nhóm chức năng của HQT CSDL (định nghĩa, cập nhật/truy xuất, bảo mật/phân quyền) và phân biệt hệ CSDL tập trung với phân tán."
+        },
+        bai13: {
+            order: 13,
+            title: "Bài 13: Cơ sở dữ liệu quan hệ",
+            advice: "Ôn lại khái niệm bảng, bản ghi, thuộc tính, miền giá trị, cách chọn khóa chính (đơn và ghép), vai trò khóa ngoài và ràng buộc toàn vẹn tham chiếu."
+        },
+        bai14: {
+            order: 14,
+            title: "Bài 14: SQL – Ngôn ngữ truy vấn có cấu trúc & Các bảng dữ liệu liên kết",
+            advice: "Luyện tập lại các câu lệnh DDL/DML (CREATE TABLE, FOREIGN KEY ... REFERENCES, INSERT, UPDATE, DELETE, SELECT, WHERE, ORDER BY ASC/DESC) và truy vấn liên kết nhiều bảng bằng INNER JOIN."
+        }
+    };
+
+    /*================================================================================================
+      NGÂN HÀNG 2 ĐỀ KIỂM TRA CHÍNH XÁC 100% TỪ FILE ĐỀ KIỂM TRA TIN HỌC 11 (BÀI 9 – BÀI 14)
+    =================================================================================================*/
+    const de1_data = [
+        // PHẦN I - ĐỀ 1 (24 CÂU)
+        {
+            id: "d1_1", type: "single", lesson: "bai9",
+            question: "Hành động nào sau đây thể hiện việc giao tiếp an toàn trên Internet?",
+            options: [
+                "Thiết lập xác thực hai yếu tố cho các tài khoản mạng xã hội.",
+                "Công khai địa chỉ nhà riêng lên trang cá nhân ở chế độ mọi người.",
+                "Sử dụng chung một mật khẩu đơn giản cho tất cả tài khoản trực tuyến.",
+                "Nhấn vào mọi đường liên kết nhận thưởng được gửi từ tài khoản lạ."
+            ],
+            correct: 0
+        },
+        {
+            id: "d1_2", type: "single", lesson: "bai10",
+            question: "Trong hoạt động quản lí, thao tác thêm mới, chỉnh sửa hoặc xóa bản ghi dữ liệu được gọi là gì?",
+            options: [
+                "Khai thác thông tin tổng hợp.",
+                "Cập nhật dữ liệu lưu trữ.",
+                "Truy xuất dữ liệu theo điều kiện.",
+                "Sắp xếp dữ liệu theo thứ tự."
+            ],
+            correct: 1
+        },
+        {
+            id: "d1_3", type: "single", lesson: "bai11",
+            question: "Phát biểu nào sau đây nêu đúng khái niệm cơ sở dữ liệu (CSDL)?",
+            options: [
+                "Phần mềm hệ thống giúp điều khiển toàn bộ thiết bị phần cứng của máy tính.",
+                "Tập hợp các tệp văn bản rời rạc được lưu trữ ngẫu nhiên trong nhiều thư mục.",
+                "Tập hợp dữ liệu có liên quan với nhau, được lưu trữ có tổ chức trên máy tính.",
+                "Chương trình ứng dụng chỉ dùng để soạn thảo báo cáo và trình chiếu dữ liệu."
+            ],
+            correct: 2
+        },
+        {
+            id: "d1_4", type: "single", lesson: "bai12",
+            question: "Một hệ cơ sở dữ liệu (Hệ CSDL) bao gồm những thành phần cơ bản nào?",
+            options: [
+                "Cơ sở dữ liệu, hệ điều hành và thiết bị lưu trữ ngoài.",
+                "Phần mềm ứng dụng, trình duyệt web và hệ thống mạng máy tính.",
+                "Hệ quản trị CSDL, bộ vi xử lí và thiết bị nhập xuất dữ liệu.",
+                "Cơ sở dữ liệu, hệ quản trị CSDL và phần mềm ứng dụng CSDL."
+            ],
+            correct: 3
+        },
+        {
+            id: "d1_5", type: "single", lesson: "bai12",
+            question: "Phần mềm nào sau đây là một Hệ quản trị cơ sở dữ liệu (HQT CSDL)?",
+            options: [
+                "MySQL.",
+                "GIMP.",
+                "CapCut.",
+                "Windows."
+            ],
+            correct: 0
+        },
+        {
+            id: "d1_6", type: "single", lesson: "bai13",
+            question: "Trong mô hình cơ sở dữ liệu quan hệ, mỗi hàng của một bảng dữ liệu được gọi là gì?",
+            options: [
+                "Một thuộc tính (trường).",
+                "Một bản ghi (bộ).",
+                "Một miền giá trị.",
+                "Một khóa ngoài."
+            ],
+            correct: 1
+        },
+        {
+            id: "d1_7", type: "single", lesson: "bai13",
+            question: "Trong cơ sở dữ liệu quan hệ, khóa ngoài (Foreign Key) được sử dụng với mục đích chính là gì?",
+            options: [
+                "Sắp xếp thứ tự các bản ghi trong bảng tăng dần.",
+                "Mã hóa toàn bộ dữ liệu nhạy cảm trong cơ sở dữ liệu.",
+                "Tạo liên kết dữ liệu giữa hai bảng có quan hệ với nhau.",
+                "Tự động sao lưu dự phòng dữ liệu khi xảy ra sự cố điện."
+            ],
+            correct: 2
+        },
+        {
+            id: "d1_8", type: "single", lesson: "bai14",
+            question: "Trong ngôn ngữ truy vấn SQL, câu lệnh nào được dùng để tạo lập một bảng dữ liệu mới?",
+            options: [
+                "<code class=\"code-inline\">INSERT INTO</code>",
+                "<code class=\"code-inline\">SELECT FROM</code>",
+                "<code class=\"code-inline\">UPDATE SET</code>",
+                "<code class=\"code-inline\">CREATE TABLE</code>"
+            ],
+            correct: 3
+        },
+        {
+            id: "d1_9", type: "single", lesson: "bai9",
+            question: "Khi nhận được tin nhắn từ tài khoản mạng xã hội của người quen hỏi vay tiền gấp kèm đường liên kết lạ, cách xử lí nào sau đây là phù hợp nhất?",
+            options: [
+                "Chuyển tiền ngay theo thông tin tin nhắn để hỗ trợ kịp thời.",
+                "Nhấn vào đường liên kết đính kèm để kiểm tra nội dung bên trong.",
+                "Gọi điện trực tiếp cho người quen đó để xác nhận lại thông tin.",
+                "Chuyển tiếp tin nhắn kèm đường liên kết đó cho nhiều bạn bè khác."
+            ],
+            correct: 2
+        },
+        {
+            id: "d1_10", type: "single", lesson: "bai10",
+            question: "Nhà trường tổng hợp bảng điểm cuối kì để tính tỉ lệ học sinh đạt loại Tốt của từng khối lớp nhằm phục vụ báo cáo tổng kết. Hoạt động này thuộc nhóm nào?",
+            options: [
+                "Khai thác thông tin.",
+                "Cập nhật dữ liệu.",
+                "Định nghĩa dữ liệu.",
+                "Phân quyền truy cập."
+            ],
+            correct: 0
+        },
+        {
+            id: "d1_11", type: "single", lesson: "bai11",
+            question: "Vì sao việc lưu trữ dữ liệu quản lí bằng nhiều tệp rời rạc dễ dẫn đến tình trạng dữ liệu không nhất quán?",
+            options: [
+                "Các tệp rời rạc không cho phép người dùng nhập dữ liệu kiểu văn bản.",
+                "Hệ điều hành tự động xóa các bản ghi trùng tên khi lưu trên ổ đĩa.",
+                "Tốc độ đọc dữ liệu trên tệp rời rạc luôn chậm hơn kết nối Internet.",
+                "Khi dữ liệu lặp lại ở nhiều nơi, cập nhật thiếu sẽ gây sai lệch nhau."
+            ],
+            correct: 3
+        },
+        {
+            id: "d1_12", type: "single", lesson: "bai12",
+            question: "Người quản trị thiết lập tài khoản để nhân viên bán hàng chỉ được xem thông tin sản phẩm mà không được phép xóa bảng dữ liệu. Thao tác này thuộc nhóm chức năng nào của HQT CSDL?",
+            options: [
+                "Nhóm chức năng định nghĩa cấu trúc dữ liệu.",
+                "Nhóm chức năng bảo mật và an toàn CSDL.",
+                "Nhóm chức năng cập nhật và truy xuất dữ liệu.",
+                "Nhóm chức năng sao chép và nén tệp văn bản."
+            ],
+            correct: 1
+        },
+        {
+            id: "d1_13", type: "single", lesson: "bai13",
+            question: "Trong bảng <code class=\"code-inline\">HOCSINH</code> quản lí toàn trường, vì sao không nên chọn trường <code class=\"code-inline\">HoTen</code> làm khóa chính?",
+            options: [
+                "Nhiều học sinh trong trường có thể trùng nhau hoàn toàn về họ tên.",
+                "Trường kiểu xâu kí tự không được phép khai báo làm khóa chính.",
+                "Độ dài họ tên của các học sinh trong cùng một bảng không bằng nhau.",
+                "Dữ liệu họ tên của học sinh thường xuyên bị thay đổi sau mỗi học kì."
+            ],
+            correct: 0
+        },
+        {
+            id: "d1_14", type: "single", lesson: "bai13",
+            question: "Khi bảng B có trường khóa ngoài <code class=\"code-inline\">MaK</code> tham chiếu đến khóa chính <code class=\"code-inline\">MaK</code> của bảng A, điều kiện ràng buộc toàn vẹn tham chiếu yêu cầu điều gì?",
+            options: [
+                "Số lượng bản ghi của bảng B phải luôn bằng đúng số bản ghi của bảng A.",
+                "Mọi giá trị ở cột <code class=\"code-inline\">MaK</code> trong bảng B không được phép trùng lặp với nhau.",
+                "Mỗi giá trị khác rỗng của <code class=\"code-inline\">MaK</code> trong bảng B phải tồn tại ở cột <code class=\"code-inline\">MaK</code> bảng A.",
+                "Các bản ghi trong bảng B phải được sắp xếp theo đúng thứ tự của bảng A."
+            ],
+            correct: 2
+        },
+        {
+            id: "d1_15", type: "single", lesson: "bai14",
+            question: "Nhóm câu lệnh nào sau đây thuộc ngôn ngữ thao tác dữ liệu (DML) trong SQL?",
+            options: [
+                "<code class=\"code-inline\">CREATE TABLE</code>, <code class=\"code-inline\">ALTER TABLE</code>, <code class=\"code-inline\">DROP TABLE</code>",
+                "<code class=\"code-inline\">GRANT</code>, <code class=\"code-inline\">REVOKE</code>, <code class=\"code-inline\">CREATE DATABASE</code>",
+                "<code class=\"code-inline\">PRIMARY KEY</code>, <code class=\"code-inline\">FOREIGN KEY</code>, <code class=\"code-inline\">UNIQUE</code>",
+                "<code class=\"code-inline\">INSERT</code>, <code class=\"code-inline\">UPDATE</code>, <code class=\"code-inline\">DELETE</code>, <code class=\"code-inline\">SELECT</code>"
+            ],
+            correct: 3
+        },
+        {
+            id: "d1_16", type: "single", lesson: "bai14",
+            question: "Trong câu lệnh sau:<div class=\"code-block\"><span class=\"hl-kw\">SELECT</span> <span class=\"hl-fld\">HoTen</span>, <span class=\"hl-fld\">DiemTB</span> <span class=\"hl-kw\">FROM</span> <span class=\"hl-tbl\">HOCSINH</span> <span class=\"hl-kw\">ORDER BY</span> <span class=\"hl-fld\">DiemTB</span> <span class=\"hl-kw\">DESC</span>;</div>Mệnh đề <code class=\"code-inline\">ORDER BY DiemTB DESC</code> có tác dụng gì?",
+            options: [
+                "Lọc ra các học sinh có điểm trung bình cao nhất trong toàn bảng.",
+                "Sắp xếp kết quả truy vấn theo thứ tự giảm dần của điểm trung bình.",
+                "Sắp xếp kết quả truy vấn theo thứ tự tăng dần của điểm trung bình.",
+                "Tính tổng điểm trung bình của tất cả học sinh có trong bảng dữ liệu."
+            ],
+            correct: 1
+        },
+        {
+            id: "d1_17", type: "single", lesson: "bai9",
+            question: "Phát hiện một tài khoản mạng xã hội sử dụng hình ảnh cá nhân của mình để đăng bài bôi nhọ và đe dọa, học sinh A nên thực hiện hành động nào đầu tiên để bảo vệ bản thân an toàn và hiệu quả nhất?",
+            options: [
+                "Lập nhiều tài khoản giả khác để nhắn tin đe dọa lại đối phương.",
+                "Chụp ảnh màn hình làm bằng chứng, chặn tài khoản và báo người lớn.",
+                "Xóa ngay tài khoản của mình mà không lưu lại thông tin hay báo ai.",
+                "Chia sẻ bài viết bôi nhọ lên nhóm đông người để tranh luận công khai."
+            ],
+            correct: 1
+        },
+        {
+            id: "d1_18", type: "single", lesson: "bai11",
+            question: "Một cửa hàng sách lưu thông tin sách và nhà xuất bản chung trong một bảng duy nhất <code class=\"code-inline\">SACH(MaSach, TenSach, TenNXB, DiaChiNXB, SDT_NXB)</code>. Khi một nhà xuất bản đổi số điện thoại và cửa hàng đang có 200 đầu sách của nhà xuất bản đó, hạn chế rõ rệt nhất của cách tổ chức này là gì?",
+            options: [
+                "Không thể tìm kiếm tên cuốn sách theo mã sách trong bảng dữ liệu.",
+                "Không thể thêm mới một cuốn sách thuộc nhà xuất bản khác vào bảng.",
+                "Không thể thống kê tổng số lượng đầu sách hiện có trong toàn cửa hàng.",
+                "Phải sửa số điện thoại ở cả 200 bản ghi, dễ sót và gây mất nhất quán."
+            ],
+            correct: 3
+        },
+        {
+            id: "d1_19", type: "single", lesson: "bai12",
+            question: "Một chuỗi siêu thị có 15 chi nhánh ở nhiều tỉnh thành muốn mỗi chi nhánh lưu dữ liệu cục bộ để vẫn bán hàng bình thường khi mất kết nối mạng liên tỉnh, đồng thời tổng công ty vẫn tổng hợp được dữ liệu toàn hệ thống. Kiến trúc hệ CSDL nào phù hợp nhất?",
+            options: [
+                "Hệ cơ sở dữ liệu phân tán.",
+                "Hệ cơ sở dữ liệu cá nhân.",
+                "Hệ cơ sở dữ liệu tập trung đơn lẻ.",
+                "Hệ thống lưu trữ tệp văn bản rời."
+            ],
+            correct: 0
+        },
+        {
+            id: "d1_20", type: "single", lesson: "bai13",
+            question: "Để quản lí kết quả học tập, trường THPT X thiết kế bảng <code class=\"code-inline\">BANGDIEM(MaHS, MaMH, DiemTK)</code>, biết rằng mỗi học sinh học nhiều môn và mỗi môn có một điểm tổng kết duy nhất cho từng học sinh. Khóa chính hợp lí nhất của bảng <code class=\"code-inline\">BANGDIEM</code> là gì?",
+            options: [
+                "Chỉ trường <code class=\"code-inline\">MaHS</code>.",
+                "Chỉ trường <code class=\"code-inline\">MaMH</code>.",
+                "Cặp trường <code class=\"code-inline\">(MaHS, MaMH)</code>.",
+                "Cặp trường <code class=\"code-inline\">(MaMH, DiemTK)</code>."
+            ],
+            correct: 2
+        },
+        {
+            id: "d1_21", type: "single", lesson: "bai14",
+            question: "Cho bảng <code class=\"code-inline\">KHACHHANG(MaKH, TenKH)</code> với khóa chính <code class=\"code-inline\">MaKH</code>. Để hoàn thiện câu lệnh tạo bảng <code class=\"code-inline\">HOADON</code> có khóa ngoài <code class=\"code-inline\">MaKH</code> tham chiếu đến bảng <code class=\"code-inline\">KHACHHANG</code>:<div class=\"code-block\"><span class=\"hl-kw\">CREATE TABLE</span> <span class=\"hl-tbl\">HOADON</span> (\n    <span class=\"hl-fld\">MaHD</span> <span class=\"hl-kw\">VARCHAR</span>(<span class=\"hl-num\">10</span>) <span class=\"hl-kw\">PRIMARY KEY</span>,\n    <span class=\"hl-fld\">NgayLap</span> <span class=\"hl-kw\">DATE</span>,\n    <span class=\"hl-fld\">MaKH</span> <span class=\"hl-kw\">VARCHAR</span>(<span class=\"hl-num\">10</span>),\n    ____________________\n);</div>Dòng lệnh nào cần điền vào chỗ trống?",
+            options: [
+                "<code class=\"code-inline\">FOREIGN KEY (MaKH) REFERENCES KHACHHANG(MaKH)</code>",
+                "<code class=\"code-inline\">PRIMARY KEY (MaKH) REFERENCES KHACHHANG(MaKH)</code>",
+                "<code class=\"code-inline\">FOREIGN KEY (MaHD) REFERENCES KHACHHANG(MaKH)</code>",
+                "<code class=\"code-inline\">REFERENCES (MaKH) FOREIGN KEY KHACHHANG(MaKH)</code>"
+            ],
+            correct: 0
+        },
+        {
+            id: "d1_22", type: "single", lesson: "bai14",
+            question: "Cho bảng <code class=\"code-inline\">SANPHAM(MaSP, TenSP, DonGia, MaLoai)</code>. Để giảm <code class=\"code-inline\">DonGia</code> đi 10% (nhân với <code class=\"code-inline\">0.9</code>) cho tất cả sản phẩm thuộc loại có mã <code class=\"code-inline\">'L01'</code>, câu lệnh SQL nào sau đây đúng?",
+            options: [
+                "<code class=\"code-inline\">SELECT SANPHAM SET DonGia = DonGia * 0.9 WHERE MaLoai = 'L01';</code>",
+                "<code class=\"code-inline\">UPDATE SANPHAM SET DonGia = DonGia * 0.9 HAVING MaLoai = 'L01';</code>",
+                "<code class=\"code-inline\">UPDATE SANPHAM SET DonGia = DonGia * 0.9 WHERE MaLoai = 'L01';</code>",
+                "<code class=\"code-inline\">INSERT INTO SANPHAM SET DonGia = DonGia * 0.9 WHERE MaLoai = 'L01';</code>"
+            ],
+            correct: 2
+        },
+        {
+            id: "d1_23", type: "single", lesson: "bai14",
+            question: "Cho hai bảng liên kết <code class=\"code-inline\">LOP(MaLop, TenLop)</code> và <code class=\"code-inline\">HOCSINH(MaHS, HoTen, MaLop)</code>. Để lấy danh sách gồm <code class=\"code-inline\">HoTen</code> và <code class=\"code-inline\">TenLop</code> của các học sinh thuộc lớp <code class=\"code-inline\">'11A2'</code>, cần điền điều kiện nào vào chỗ trống trong câu lệnh sau?<div class=\"code-block\"><span class=\"hl-kw\">SELECT</span> <span class=\"hl-tbl\">HOCSINH</span>.<span class=\"hl-fld\">HoTen</span>, <span class=\"hl-tbl\">LOP</span>.<span class=\"hl-fld\">TenLop</span>\n<span class=\"hl-kw\">FROM</span> <span class=\"hl-tbl\">HOCSINH</span>\n<span class=\"hl-kw\">INNER JOIN</span> <span class=\"hl-tbl\">LOP</span> <span class=\"hl-kw\">ON</span> ____________________\n<span class=\"hl-kw\">WHERE</span> <span class=\"hl-tbl\">LOP</span>.<span class=\"hl-fld\">TenLop</span> = <span class=\"hl-str\">'11A2'</span>;</div>",
+            options: [
+                "<code class=\"code-inline\">HOCSINH.MaHS = LOP.MaLop</code>",
+                "<code class=\"code-inline\">HOCSINH.MaLop = LOP.MaLop</code>",
+                "<code class=\"code-inline\">HOCSINH.HoTen = LOP.TenLop</code>",
+                "<code class=\"code-inline\">HOCSINH.MaLop = LOP.TenLop</code>"
+            ],
+            correct: 1
+        },
+        {
+            id: "d1_24", type: "single", lesson: "bai14",
+            question: "Cho bảng <code class=\"code-inline\">TACGIA(MaTG, TenTG)</code> hiện chỉ có hai mã tác giả là <code class=\"code-inline\">'TG01'</code> và <code class=\"code-inline\">'TG02'</code>, cùng bảng <code class=\"code-inline\">SACH(MaSach, TenSach, MaTG)</code> có <code class=\"code-inline\">MaTG</code> là khóa ngoài tham chiếu đến <code class=\"code-inline\">TACGIA(MaTG)</code>. Điều gì xảy ra khi thực thi câu lệnh sau?<div class=\"code-block\"><span class=\"hl-kw\">INSERT INTO</span> <span class=\"hl-tbl\">SACH</span> <span class=\"hl-kw\">VALUES</span> (<span class=\"hl-str\">'S10'</span>, <span class=\"hl-str\">'Tin hoc 11'</span>, <span class=\"hl-str\">'TG05'</span>);</div>",
+            options: [
+                "Hệ quản trị CSDL tự động thêm mã <code class=\"code-inline\">'TG05'</code> vào bảng <code class=\"code-inline\">TACGIA</code> rồi thêm sách.",
+                "Bản ghi sách mới được thêm thành công và cột <code class=\"code-inline\">MaTG</code> tự đổi thành rỗng.",
+                "Bản ghi sách mới được thêm vào bảng <code class=\"code-inline\">SACH</code> và ghi đè lên mã <code class=\"code-inline\">'TG02'</code>.",
+                "Hệ quản trị CSDL báo lỗi và từ chối thêm do vi phạm khóa ngoài."
+            ],
+            correct: 3
+        },
+        // PHẦN II - ĐỀ 1 (4 CÂU ĐÚNG/SAI)
+        {
+            id: "d1_II_1", type: "tf_cluster",
+            context: "Trong giờ ra chơi, học sinh A nhận được tin nhắn qua mạng xã hội từ một tài khoản có ảnh đại diện giống tài khoản của lớp trưởng, thông báo lớp sắp thu quỹ gấp và gửi kèm một đường liên kết lạ yêu cầu nhập số tài khoản ngân hàng cùng mã OTP để xác nhận miễn phí giao dịch. Đồng thời, trên một nhóm chat khác, có tài khoản ẩn danh đăng hình ảnh chỉnh sửa để chế giễu bạn cùng lớp của học sinh A.",
+            items: [
+                { id: "a", lesson: "bai9", text: "Tin nhắn yêu cầu cung cấp mã OTP qua đường liên kết lạ là dấu hiệu phổ biến của hành vi lừa đảo trên mạng.", correct: true },
+                { id: "b", lesson: "bai9", text: "Việc tài khoản ẩn danh đăng ảnh chỉnh sửa nhằm chế giễu người khác chỉ là trò đùa vô hại nên không thuộc hành vi bắt nạt qua mạng.", correct: false },
+                { id: "c", lesson: "bai9", text: "Để đảm bảo an toàn, học sinh A nên gọi điện trực tiếp hoặc gặp mặt lớp trưởng để kiểm chứng thông tin, tuyệt đối không nhấn vào đường liên kết và không cung cấp mã OTP.", correct: true },
+                { id: "d", lesson: "bai9", text: "Trước bài đăng chế giễu bạn cùng lớp, học sinh A nên chia sẻ lại hình ảnh đó lên trang cá nhân để kêu gọi mọi người vào bình luận công kích lại tài khoản ẩn danh.", correct: false }
+            ]
+        },
+        {
+            id: "d1_II_2", type: "tf_cluster",
+            context: "Một trung tâm tin học ban đầu lưu danh sách học viên, lớp học và thông tin học phí trong nhiều tệp bảng tính rời rạc trên các máy tính khác nhau. Khi mở rộng quy mô, trung tâm gặp tình trạng cùng một học viên có hai số điện thoại khác nhau ở hai tệp và khó kiểm soát quyền truy cập của nhân viên. Ban quản lí quyết định xây dựng hệ cơ sở dữ liệu quan hệ quản lí tập trung trên máy chủ với hai bảng (các trường in đậm là khóa chính): <code class=\"code-inline\">LOPHOC(<b class=\"underline\">MaLop</b>, TenLop, HocPhi)</code> và <code class=\"code-inline\">HOCVIEN(<b class=\"underline\">MaHV</b>, HoTen, NgaySinh, MaLop)</code>.",
+            items: [
+                { id: "a", lesson: "bai13", text: "Trong bảng <code class=\"code-inline\">HOCVIEN</code>, trường <code class=\"code-inline\">MaLop</code> đóng vai trò là khóa chính để liên kết trực tiếp với bảng <code class=\"code-inline\">LOPHOC</code>.", correct: false },
+                { id: "b", lesson: "bai11", text: "Tình trạng cùng một học viên có hai số điện thoại khác nhau ở hai tệp rời rạc là biểu hiện của tính dư thừa và mất nhất quán dữ liệu.", correct: true },
+                { id: "c", lesson: "bai13", text: "Nếu trung tâm cho phép một học viên đăng kí nhiều lớp học cùng lúc, chỉ cần giữ nguyên hai bảng trên và nhập nhiều mã lớp ngăn cách bởi dấu phẩy vào một ô <code class=\"code-inline\">MaLop</code> trong bảng <code class=\"code-inline\">HOCVIEN</code>.", correct: false },
+                { id: "d", lesson: "bai12", text: "Khi dùng hệ quản trị CSDL, người quản trị có thể phân quyền cho nhân viên thu ngân chỉ được xem danh sách lớp và cập nhật học phí nhưng không được phép xóa bảng <code class=\"code-inline\">LOPHOC</code>.", correct: true }
+            ]
+        },
+        {
+            id: "d1_II_3", type: "tf_cluster",
+            context: "Thư viện trường THPT X xây dựng cơ sở dữ liệu quan hệ quản lí mượn – trả sách gồm 3 bảng có liên kết với nhau (các trường in đậm là khóa chính):<ul class=\"list-disc pl-5 mt-2 space-y-1\"><li><code class=\"code-inline\">DOCGIA(<b class=\"underline\">MaDG</b>, HoTen, Lop)</code></li><li><code class=\"code-inline\">SACH(<b class=\"underline\">MaSach</b>, TenSach, TheLoai)</code></li><li><code class=\"code-inline\">MUONTRA(<b class=\"underline\">MaPhieu</b>, MaDG, MaSach, NgayMuon, DaTra)</code> <i>(trong đó <code class=\"code-inline\">MaDG</code> tham chiếu đến <code class=\"code-inline\">DOCGIA(MaDG)</code>, <code class=\"code-inline\">MaSach</code> tham chiếu đến <code class=\"code-inline\">SACH(MaSach)</code>, cột <code class=\"code-inline\">DaTra</code> nhận giá trị <code class=\"code-inline\">0</code> nếu chưa trả và <code class=\"code-inline\">1</code> nếu đã trả).</i></li></ul>",
+            items: [
+                { id: "a", lesson: "bai14", text: "Trong câu lệnh tạo bảng <code class=\"code-inline\">MUONTRA</code>, từ khóa <code class=\"code-inline\">FOREIGN KEY</code> kết hợp với <code class=\"code-inline\">REFERENCES</code> được dùng để khai báo khóa ngoài <code class=\"code-inline\">MaDG</code> và <code class=\"code-inline\">MaSach</code>.", correct: true },
+                { id: "b", lesson: "bai14", text: "Để truy vấn danh sách họ tên độc giả cùng ngày mượn sách, bắt buộc phải kết nối (JOIN) cả ba bảng <code class=\"code-inline\">DOCGIA</code>, <code class=\"code-inline\">MUONTRA</code> và <code class=\"code-inline\">SACH</code>.", correct: false },
+                { id: "c", lesson: "bai14", text: "Để liệt kê họ tên độc giả, lớp và tên sách của các phiếu mượn chưa trả, có thể sử dụng câu lệnh SQL sau:<div class=\"code-block\"><span class=\"hl-kw\">SELECT</span> <span class=\"hl-tbl\">DOCGIA</span>.<span class=\"hl-fld\">HoTen</span>, <span class=\"hl-tbl\">DOCGIA</span>.<span class=\"hl-fld\">Lop</span>, <span class=\"hl-tbl\">SACH</span>.<span class=\"hl-fld\">TenSach</span>\n<span class=\"hl-kw\">FROM</span> <span class=\"hl-tbl\">MUONTRA</span>\n<span class=\"hl-kw\">INNER JOIN</span> <span class=\"hl-tbl\">DOCGIA</span> <span class=\"hl-kw\">ON</span> <span class=\"hl-tbl\">MUONTRA</span>.<span class=\"hl-fld\">MaDG</span> = <span class=\"hl-tbl\">DOCGIA</span>.<span class=\"hl-fld\">MaDG</span>\n<span class=\"hl-kw\">INNER JOIN</span> <span class=\"hl-tbl\">SACH</span> <span class=\"hl-kw\">ON</span> <span class=\"hl-tbl\">MUONTRA</span>.<span class=\"hl-fld\">MaSach</span> = <span class=\"hl-tbl\">SACH</span>.<span class=\"hl-fld\">MaSach</span>\n<span class=\"hl-kw\">WHERE</span> <span class=\"hl-tbl\">MUONTRA</span>.<span class=\"hl-fld\">DaTra</span> = <span class=\"hl-num\">0</span>;</div>", correct: true },
+                { id: "d", lesson: "bai14", text: "Khi bảng <code class=\"code-inline\">MUONTRA</code> vẫn còn bản ghi chứa <code class=\"code-inline\">MaSach = 'S01'</code> (với thiết lập ràng buộc khóa ngoài mặc định), nếu thực thi câu lệnh <code class=\"code-inline\">DELETE FROM SACH WHERE MaSach = 'S01';</code> thì HQT CSDL sẽ tự động xóa bản ghi đó ở bảng <code class=\"code-inline\">SACH</code> và giữ nguyên bảng <code class=\"code-inline\">MUONTRA</code>.", correct: false }
+            ]
+        },
+        {
+            id: "d1_II_4", type: "tf_cluster",
+            context: "Một cửa hàng thiết bị học tập quản lí dữ liệu bán hàng trong MySQL bằng 3 bảng liên kết (các trường in đậm là khóa chính):<ul class=\"list-disc pl-5 mt-2 space-y-1\"><li><code class=\"code-inline\">LOAIHANG(<b class=\"underline\">MaLoai</b>, TenLoai)</code></li><li><code class=\"code-inline\">SANPHAM(<b class=\"underline\">MaSP</b>, TenSP, DonGia, MaLoai)</code> <i>(với <code class=\"code-inline\">MaLoai</code> là khóa ngoài tham chiếu đến <code class=\"code-inline\">LOAIHANG(MaLoai)</code>)</i></li><li><code class=\"code-inline\">HOADON(<b class=\"underline\">MaHD</b>, MaSP, SoLuong, NgayBan)</code> <i>(với <code class=\"code-inline\">MaSP</code> là khóa ngoài tham chiếu đến <code class=\"code-inline\">SANPHAM(MaSP)</code>)</i></li></ul>",
+            items: [
+                { id: "a", lesson: "bai14", text: "Câu lệnh <code class=\"code-inline\">SELECT</code> thuộc nhóm ngôn ngữ thao tác dữ liệu (DML), dùng để truy xuất dữ liệu từ một hoặc nhiều bảng.", correct: true },
+                { id: "b", lesson: "bai14", text: "Khi viết câu lệnh truy vấn nối hai bảng <code class=\"code-inline\">SANPHAM</code> và <code class=\"code-inline\">LOAIHANG</code>, nếu gọi trường <code class=\"code-inline\">MaLoai</code> cần ghi rõ tên bảng phía trước (như <code class=\"code-inline\">SANPHAM.MaLoai</code>) để tránh lỗi nhập nhằng tên cột.", correct: true },
+                { id: "c", lesson: "bai14", text: "Câu lệnh SQL sau đây trả về đúng mã hóa đơn, tên sản phẩm và thành tiền (<code class=\"code-inline\">DonGia * SoLuong</code>) của các hóa đơn thuộc loại <code class=\"code-inline\">'May tinh'</code> và sắp xếp theo đơn giá giảm dần:<div class=\"code-block\"><span class=\"hl-kw\">SELECT</span> <span class=\"hl-tbl\">HOADON</span>.<span class=\"hl-fld\">MaHD</span>, <span class=\"hl-tbl\">SANPHAM</span>.<span class=\"hl-fld\">TenSP</span>, <span class=\"hl-tbl\">SANPHAM</span>.<span class=\"hl-fld\">DonGia</span> * <span class=\"hl-tbl\">HOADON</span>.<span class=\"hl-fld\">SoLuong</span> <span class=\"hl-kw\">AS</span> <span class=\"hl-fld\">ThanhTien</span>\n<span class=\"hl-kw\">FROM</span> <span class=\"hl-tbl\">HOADON</span>\n<span class=\"hl-kw\">INNER JOIN</span> <span class=\"hl-tbl\">SANPHAM</span> <span class=\"hl-kw\">ON</span> <span class=\"hl-tbl\">HOADON</span>.<span class=\"hl-fld\">MaSP</span> = <span class=\"hl-tbl\">SANPHAM</span>.<span class=\"hl-fld\">MaSP</span>\n<span class=\"hl-kw\">INNER JOIN</span> <span class=\"hl-tbl\">LOAIHANG</span> <span class=\"hl-kw\">ON</span> <span class=\"hl-tbl\">SANPHAM</span>.<span class=\"hl-fld\">MaLoai</span> = <span class=\"hl-tbl\">LOAIHANG</span>.<span class=\"hl-fld\">MaLoai</span>\n<span class=\"hl-kw\">WHERE</span> <span class=\"hl-tbl\">LOAIHANG</span>.<span class=\"hl-fld\">TenLoai</span> = <span class=\"hl-str\">'May tinh'</span>\n<span class=\"hl-kw\">ORDER BY</span> <span class=\"hl-tbl\">SANPHAM</span>.<span class=\"hl-fld\">DonGia</span> <span class=\"hl-kw\">ASC</span>;</div>", correct: false },
+                { id: "d", lesson: "bai14", text: "Với ràng buộc khóa ngoài đã thiết lập (và <code class=\"code-inline\">MaLoai</code> không được rỗng), trước khi thực thi lệnh <code class=\"code-inline\">INSERT</code> một sản phẩm mới thuộc nhóm <code class=\"code-inline\">'L05'</code> vào bảng <code class=\"code-inline\">SANPHAM</code>, mã <code class=\"code-inline\">'L05'</code> phải tồn tại trước trong bảng <code class=\"code-inline\">LOAIHANG</code>.", correct: true }
+            ]
+        }
+    ];
+
+    const de2_data = [
+        // PHẦN I - ĐỀ 2 (24 CÂU)
+        {
+            id: "d2_1", type: "single", lesson: "bai9",
+            question: "Hành vi nào sau đây thuộc dạng lừa đảo trực tuyến trên Internet?",
+            options: [
+                "Sử dụng trình duyệt ở chế độ ẩn danh khi dùng máy công cộng.",
+                "Giả mạo trang đăng nhập ngân hàng để đánh cắp mật khẩu.",
+                "Cài đặt phần mềm diệt virus có bản quyền cho máy tính cá nhân.",
+                "Thường xuyên cập nhật bản vá bảo mật cho hệ điều hành máy tính."
+            ],
+            correct: 1
+        },
+        {
+            id: "d2_2", type: "single", lesson: "bai10",
+            question: "Hoạt động khai thác thông tin từ dữ liệu đã lưu trữ gồm những thao tác tiêu biểu nào?",
+            options: [
+                "Thêm mới bản ghi và xóa bản ghi hết hạn.",
+                "Chỉnh sửa số điện thoại và địa chỉ liên hệ.",
+                "Tìm kiếm, sắp xếp và thống kê tổng hợp.",
+                "Sao lưu dữ liệu và cài đặt hệ điều hành."
+            ],
+            correct: 2
+        },
+        {
+            id: "d2_3", type: "single", lesson: "bai11",
+            question: "Thuộc tính cơ bản nào của cơ sở dữ liệu (CSDL) yêu cầu dữ liệu phải chính xác và phản ánh đúng thực tế?",
+            options: [
+                "Tính toàn vẹn dữ liệu.",
+                "Tính độc lập dữ liệu.",
+                "Tính bảo mật dữ liệu.",
+                "Tính không dư thừa."
+            ],
+            correct: 0
+        },
+        {
+            id: "d2_4", type: "single", lesson: "bai12",
+            question: "Hệ cơ sở dữ liệu phân tán có đặc điểm cơ bản nào sau đây?",
+            options: [
+                "Toàn bộ dữ liệu chỉ lưu trữ trên một máy tính cá nhân duy nhất.",
+                "Không cho phép nhiều người dùng truy cập dữ liệu qua mạng máy tính.",
+                "Mỗi người dùng tự lưu bản sao rời rạc mà không có sự liên kết nhau.",
+                "Dữ liệu được lưu trữ trên nhiều máy tính khác nhau có kết nối mạng."
+            ],
+            correct: 3
+        },
+        {
+            id: "d2_5", type: "single", lesson: "bai12",
+            question: "Thao tác tạo bảng và khai báo kiểu dữ liệu cho các cột thuộc nhóm chức năng nào của Hệ quản trị CSDL?",
+            options: [
+                "Nhóm chức năng bảo mật và phân quyền truy cập.",
+                "Nhóm chức năng cập nhật và truy xuất dữ liệu.",
+                "Nhóm chức năng định nghĩa cấu trúc dữ liệu.",
+                "Nhóm chức năng sao lưu và phục hồi sự cố."
+            ],
+            correct: 2
+        },
+        {
+            id: "d2_6", type: "single", lesson: "bai13",
+            question: "Trong mô hình cơ sở dữ liệu quan hệ, tập hợp tất cả các giá trị có thể nhận của một cột (trường) được gọi là gì?",
+            options: [
+                "Một bản ghi (bộ).",
+                "Một miền giá trị.",
+                "Một khóa chính.",
+                "Một khóa ngoài."
+            ],
+            correct: 1
+        },
+        {
+            id: "d2_7", type: "single", lesson: "bai13",
+            question: "Trong một bảng của cơ sở dữ liệu quan hệ, khóa chính (Primary Key) bắt buộc phải thỏa mãn điều kiện nào?",
+            options: [
+                "Giá trị không trùng lặp và không được để trống.",
+                "Giá trị luôn phải là kiểu số nguyên tăng dần.",
+                "Giá trị có thể để trống khi chưa có thông tin.",
+                "Giá trị phải trùng với khóa chính của bảng khác."
+            ],
+            correct: 0
+        },
+        {
+            id: "d2_8", type: "single", lesson: "bai14",
+            question: "Trong ngôn ngữ truy vấn SQL, câu lệnh nào được dùng để xóa các bản ghi thỏa mãn điều kiện khỏi bảng dữ liệu?",
+            options: [
+                "<code class=\"code-inline\">DROP TABLE</code>",
+                "<code class=\"code-inline\">REMOVE FROM</code>",
+                "<code class=\"code-inline\">UPDATE FROM</code>",
+                "<code class=\"code-inline\">DELETE FROM</code>"
+            ],
+            correct: 3
+        },
+        {
+            id: "d2_9", type: "single", lesson: "bai9",
+            question: "Vì sao không nên công khai lịch trình du lịch dài ngày của gia đình theo thời gian thực trên mạng xã hội?",
+            options: [
+                "Các mạng xã hội sẽ tự động khóa tài khoản khi người dùng đăng ảnh du lịch.",
+                "Tốc độ tải trang cá nhân bị chậm đi đáng kể do hiển thị nhiều ảnh chụp mới.",
+                "Các công cụ tìm kiếm sẽ xóa bỏ toàn bộ bài viết cũ của tài khoản cá nhân đó.",
+                "Kẻ xấu có thể biết nhà không có người trông coi để thực hiện hành vi trộm cắp."
+            ],
+            correct: 3
+        },
+        {
+            id: "d2_10", type: "single", lesson: "bai10",
+            question: "Một cửa hàng ghi nhận hóa đơn bán hàng mới và trừ số lượng hàng tồn kho tương ứng trong hệ thống. Hoạt động này thuộc nhóm nào?",
+            options: [
+                "Cập nhật dữ liệu.",
+                "Định nghĩa dữ liệu.",
+                "Khai thác thống kê.",
+                "Bảo mật dữ liệu."
+            ],
+            correct: 0
+        },
+        {
+            id: "d2_11", type: "single", lesson: "bai11",
+            question: "Tính độc lập dữ liệu của cơ sở dữ liệu mang lại lợi ích nào sau đây?",
+            options: [
+                "Cho phép mọi người dùng truy cập CSDL mà không cần nhập mật khẩu bảo vệ.",
+                "Thay đổi cấu trúc lưu trữ dữ liệu mà không phải viết lại phần mềm ứng dụng.",
+                "Giúp máy tính tự động sửa mọi lỗi chính tả do người dùng nhập sai vào bảng.",
+                "Loại bỏ hoàn toàn nhu cầu sao lưu dự phòng dữ liệu trên thiết bị lưu trữ ngoài."
+            ],
+            correct: 1
+        },
+        {
+            id: "d2_12", type: "single", lesson: "bai12",
+            question: "Điểm khác biệt cốt lõi giữa Hệ quản trị CSDL (HQT CSDL) và Phần mềm ứng dụng CSDL là gì?",
+            options: [
+                "HQT CSDL chỉ hoạt động ngoại tuyến còn phần mềm ứng dụng chỉ chạy trên mạng.",
+                "HQT CSDL chỉ dùng cho cá nhân còn phần mềm ứng dụng chỉ dùng cho ngân hàng.",
+                "HQT CSDL quản trị trực tiếp dữ liệu còn phần mềm ứng dụng tạo giao diện nghiệp vụ.",
+                "HQT CSDL không hỗ trợ ngôn ngữ SQL còn phần mềm ứng dụng bắt buộc phải dùng SQL."
+            ],
+            correct: 2
+        },
+        {
+            id: "d2_13", type: "single", lesson: "bai13",
+            question: "Trong bảng <code class=\"code-inline\">NHANVIEN(MaNV, HoTen, CCCD, SoDienThoai, MaPB)</code>, vì sao người thiết kế thường chọn <code class=\"code-inline\">MaNV</code> làm khóa chính thay vì <code class=\"code-inline\">CCCD</code>?",
+            options: [
+                "Số CCCD thường bị trùng lặp giữa nhiều nhân viên làm chung một phòng ban.",
+                "<code class=\"code-inline\">MaNV</code> ngắn gọn, ổn định nội bộ và hạn chế làm lộ thông tin cá nhân nhạy cảm.",
+                "Hệ quản trị CSDL không cho phép đặt dãy chứa chữ số làm khóa chính của bảng.",
+                "Số CCCD bắt buộc phải thay đổi mỗi khi nhân viên chuyển sang phòng ban mới."
+            ],
+            correct: 1
+        },
+        {
+            id: "d2_14", type: "single", lesson: "bai13",
+            question: "Khi tách dữ liệu quản lí thành hai bảng <code class=\"code-inline\">LOP(MaLop, TenLop, GVCN)</code> và <code class=\"code-inline\">HOCSINH(MaHS, HoTen, MaLop)</code> liên kết qua <code class=\"code-inline\">MaLop</code>, lợi ích lớn nhất là gì?",
+            options: [
+                "Tránh lặp lại thông tin tên lớp và giáo viên chủ nhiệm ở mỗi bản ghi học sinh.",
+                "Giảm tổng số bảng trong cơ sở dữ liệu xuống mức ít nhất có thể khi lưu trữ.",
+                "Cho phép nhiều học sinh dùng chung một mã học sinh mà không gây ra xung đột.",
+                "Loại bỏ hoàn toàn việc phải khai báo khóa chính ở cả hai bảng dữ liệu trên."
+            ],
+            correct: 0
+        },
+        {
+            id: "d2_15", type: "single", lesson: "bai14",
+            question: "Nhóm câu lệnh <code class=\"code-inline\">CREATE DATABASE</code>, <code class=\"code-inline\">CREATE TABLE</code>, <code class=\"code-inline\">ALTER TABLE</code> thuộc thành phần nào của ngôn ngữ SQL?",
+            options: [
+                "Ngôn ngữ điều khiển dữ liệu (DCL).",
+                "Ngôn ngữ thao tác dữ liệu (DML).",
+                "Ngôn ngữ định nghĩa dữ liệu (DDL).",
+                "Ngôn ngữ lập trình hướng đối tượng."
+            ],
+            correct: 2
+        },
+        {
+            id: "d2_16", type: "single", lesson: "bai14",
+            question: "Cho câu lệnh truy vấn SQL sau:<div class=\"code-block\"><span class=\"hl-kw\">SELECT</span> <span class=\"hl-fld\">TenSP</span>, <span class=\"hl-fld\">DonGia</span> <span class=\"hl-kw\">FROM</span> <span class=\"hl-tbl\">SANPHAM</span> <span class=\"hl-kw\">WHERE</span> <span class=\"hl-fld\">DonGia</span> &gt;= <span class=\"hl-num\">500000</span>;</div>Mệnh đề <code class=\"code-inline\">WHERE DonGia &gt;= 500000</code> có tác dụng gì?",
+            options: [
+                "Thay đổi đơn giá của tất cả sản phẩm lên đúng bằng 500000.",
+                "Sắp xếp các sản phẩm theo thứ tự đơn giá tăng dần từ 500000.",
+                "Đếm tổng số sản phẩm có đơn giá khác 500000 trong bảng dữ liệu.",
+                "Lọc ra các bản ghi sản phẩm có đơn giá lớn hơn hoặc bằng 500000."
+            ],
+            correct: 3
+        },
+        {
+            id: "d2_17", type: "single", lesson: "bai9",
+            question: "Học sinh M muốn bảo vệ tài khoản email học tập khi cần đăng nhập trên máy tính dùng chung ở phòng thực hành. Cách làm nào sau đây an toàn nhất?",
+            options: [
+                "Dùng ngày sinh làm mật khẩu và chọn lưu mật khẩu trên trình duyệt phòng máy.",
+                "Dùng số điện thoại làm mật khẩu và chỉ đóng cửa sổ trình duyệt khi ra về.",
+                "Dùng mật khẩu mạnh nhiều loại kí tự và đăng xuất tài khoản ngay sau khi dùng.",
+                "Dùng họ tên viết liền làm mật khẩu và bật chế độ tự động đăng nhập cho lần sau."
+            ],
+            correct: 2
+        },
+        {
+            id: "d2_18", type: "single", lesson: "bai11",
+            question: "Một phòng khám lưu thông tin trong một bảng duy nhất <code class=\"code-inline\">KHAMBENH(MaPhieu, NgayKham, MaBN, TenBN, TenBacSi, ChuyenKhoa)</code>. Khi một bác sĩ chuyển sang chuyên khoa mới, nhân viên chỉ sửa ở 3 phiếu gần nhất mà quên sửa ở 50 phiếu cũ. Hậu quả trực tiếp nào đã xảy ra?",
+            options: [
+                "Dữ liệu bị mất tính nhất quán do tổ chức lưu trữ dư thừa.",
+                "Dữ liệu bị mất tính bảo mật do lộ mật khẩu quản trị hệ thống.",
+                "Bảng dữ liệu không còn khả năng sắp xếp theo thứ tự ngày khám.",
+                "Hệ quản trị CSDL tự động xóa toàn bộ 50 phiếu khám cũ còn lại."
+            ],
+            correct: 0
+        },
+        {
+            id: "d2_19", type: "single", lesson: "bai12",
+            question: "Một hệ thống quản lí điểm trực tuyến lưu toàn bộ dữ liệu học sinh và điểm số tại một máy chủ đặt ở trung tâm, còn giáo viên ở các trường truy cập và nhập điểm qua trình duyệt web. Đây là mô hình hệ CSDL nào?",
+            options: [
+                "Hệ cơ sở dữ liệu cá nhân độc lập.",
+                "Hệ cơ sở dữ liệu tập trung khách – chủ.",
+                "Hệ cơ sở dữ liệu phân tán ngang hàng.",
+                "Hệ thống tệp văn bản lưu trên máy cục bộ."
+            ],
+            correct: 1
+        },
+        {
+            id: "d2_20", type: "single", lesson: "bai13",
+            question: "Một câu lạc bộ thể thao quản lí việc mượn dụng cụ qua bảng <code class=\"code-inline\">MUONDUNGCU(MaHV, MaDC, NgayMuon, SoLuong)</code>, biết rằng một hội viên có thể mượn nhiều loại dụng cụ khác nhau, và cùng một dụng cụ có thể mượn lại vào nhiều ngày khác nhau (mỗi ngày tối đa một lần cho mỗi loại dụng cụ). Khóa chính phù hợp nhất của bảng này là gì?",
+            options: [
+                "Chỉ trường <code class=\"code-inline\">MaHV</code>.",
+                "Cặp trường <code class=\"code-inline\">(MaHV, MaDC)</code>.",
+                "Cặp trường <code class=\"code-inline\">(MaDC, NgayMuon)</code>.",
+                "Bộ ba trường <code class=\"code-inline\">(MaHV, MaDC, NgayMuon)</code>."
+            ],
+            correct: 3
+        },
+        {
+            id: "d2_21", type: "single", lesson: "bai14",
+            question: "Cho bảng <code class=\"code-inline\">PHONGBAN(MaPB, TenPB)</code> có khóa chính <code class=\"code-inline\">MaPB</code>. Để hoàn thiện câu lệnh tạo bảng <code class=\"code-inline\">NHANVIEN</code> có khóa ngoài <code class=\"code-inline\">MaPB</code> tham chiếu đến bảng <code class=\"code-inline\">PHONGBAN</code>:<div class=\"code-block\"><span class=\"hl-kw\">CREATE TABLE</span> <span class=\"hl-tbl\">NHANVIEN</span> (\n    <span class=\"hl-fld\">MaNV</span> <span class=\"hl-kw\">VARCHAR</span>(<span class=\"hl-num\">10</span>) <span class=\"hl-kw\">PRIMARY KEY</span>,\n    <span class=\"hl-fld\">HoTen</span> <span class=\"hl-kw\">VARCHAR</span>(<span class=\"hl-num\">50</span>),\n    <span class=\"hl-fld\">MaPB</span> <span class=\"hl-kw\">VARCHAR</span>(<span class=\"hl-num\">10</span>),\n    ____________________\n);</div>Dòng lệnh nào cần điền vào chỗ trống?",
+            options: [
+                "<code class=\"code-inline\">FOREIGN KEY (MaNV) REFERENCES PHONGBAN(MaPB)</code>",
+                "<code class=\"code-inline\">FOREIGN KEY (MaPB) REFERENCES PHONGBAN(MaPB)</code>",
+                "<code class=\"code-inline\">PRIMARY KEY (MaPB) REFERENCES PHONGBAN(MaPB)</code>",
+                "<code class=\"code-inline\">REFERENCES PHONGBAN(MaPB) FOREIGN KEY (MaPB)</code>"
+            ],
+            correct: 1
+        },
+        {
+            id: "d2_22", type: "single", lesson: "bai14",
+            question: "Cho bảng <code class=\"code-inline\">HOCSINH(MaHS, HoTen, DiemTB, MaLop)</code>. Để xóa khỏi bảng tất cả bản ghi học sinh thuộc mã lớp <code class=\"code-inline\">'11A0'</code>, câu lệnh SQL nào sau đây đúng?",
+            options: [
+                "<code class=\"code-inline\">DELETE FROM HOCSINH WHERE MaLop = '11A0';</code>",
+                "<code class=\"code-inline\">DROP TABLE HOCSINH WHERE MaLop = '11A0';</code>",
+                "<code class=\"code-inline\">DELETE HOCSINH SET MaLop = '11A0';</code>",
+                "<code class=\"code-inline\">UPDATE HOCSINH DELETE WHERE MaLop = '11A0';</code>"
+            ],
+            correct: 0
+        },
+        {
+            id: "d2_23", type: "single", lesson: "bai14",
+            question: "Cho hai bảng liên kết <code class=\"code-inline\">KHOA(MaKhoa, TenKhoa)</code> và <code class=\"code-inline\">GIANGVIEN(MaGV, HoTen, MaKhoa)</code>. Để lấy họ tên giảng viên và tên khoa của những giảng viên thuộc khoa <code class=\"code-inline\">'Cong nghe thong tin'</code>, cần điền điều kiện nào vào chỗ trống?<div class=\"code-block\"><span class=\"hl-kw\">SELECT</span> <span class=\"hl-tbl\">GIANGVIEN</span>.<span class=\"hl-fld\">HoTen</span>, <span class=\"hl-tbl\">KHOA</span>.<span class=\"hl-fld\">TenKhoa</span>\n<span class=\"hl-kw\">FROM</span> <span class=\"hl-tbl\">GIANGVIEN</span>\n<span class=\"hl-kw\">INNER JOIN</span> <span class=\"hl-tbl\">KHOA</span> <span class=\"hl-kw\">ON</span> ____________________\n<span class=\"hl-kw\">WHERE</span> <span class=\"hl-tbl\">KHOA</span>.<span class=\"hl-fld\">TenKhoa</span> = <span class=\"hl-str\">'Cong nghe thong tin'</span>;</div>",
+            options: [
+                "<code class=\"code-inline\">GIANGVIEN.MaGV = KHOA.MaKhoa</code>",
+                "<code class=\"code-inline\">GIANGVIEN.HoTen = KHOA.TenKhoa</code>",
+                "<code class=\"code-inline\">GIANGVIEN.MaKhoa = KHOA.MaKhoa</code>",
+                "<code class=\"code-inline\">GIANGVIEN.MaKhoa = KHOA.TenKhoa</code>"
+            ],
+            correct: 2
+        },
+        {
+            id: "d2_24", type: "single", lesson: "bai14",
+            question: "Cho bảng <code class=\"code-inline\">LOP(MaLop, TenLop)</code> đang có bản ghi <code class=\"code-inline\">('11A1', 'Lop 11A1')</code> và bảng <code class=\"code-inline\">HOCSINH(MaHS, HoTen, MaLop)</code> có khóa ngoài <code class=\"code-inline\">MaLop</code> tham chiếu đến <code class=\"code-inline\">LOP(MaLop)</code>, trong đó có 40 học sinh đang mang mã lớp <code class=\"code-inline\">'11A1'</code>. Điều gì xảy ra khi thực thi câu lệnh sau (với ràng buộc khóa ngoài mặc định)?<div class=\"code-block\"><span class=\"hl-kw\">DELETE FROM</span> <span class=\"hl-tbl\">LOP</span> <span class=\"hl-kw\">WHERE</span> <span class=\"hl-fld\">MaLop</span> = <span class=\"hl-str\">'11A1'</span>;</div>",
+            options: [
+                "Lớp <code class=\"code-inline\">'11A1'</code> bị xóa khỏi bảng <code class=\"code-inline\">LOP</code> và 40 học sinh tự động chuyển sang lớp khác.",
+                "Cột <code class=\"code-inline\">MaLop</code> của 40 học sinh trong bảng <code class=\"code-inline\">HOCSINH</code> tự động đổi thành chuỗi <code class=\"code-inline\">'NULL'</code>.",
+                "Câu lệnh xóa thành công bản ghi ở bảng <code class=\"code-inline\">LOP</code> nhưng giữ nguyên bảng <code class=\"code-inline\">HOCSINH</code>.",
+                "Hệ quản trị CSDL báo lỗi và từ chối xóa do vi phạm ràng buộc khóa ngoài."
+            ],
+            correct: 3
+        },
+        // PHẦN II - ĐỀ 2 (4 CÂU ĐÚNG/SAI)
+        {
+            id: "d2_II_1", type: "tf_cluster",
+            context: "Trong dịp nghỉ hè, học sinh B tham gia một nhóm trò chuyện trực tuyến về học tiếng Anh. Một tài khoản lạ trong nhóm nhắn tin riêng tặng khóa học miễn phí trị giá 5 triệu đồng và gửi kèm một tệp cài đặt phần mềm đuôi <code class=\"code-inline\">.exe</code>, yêu cầu học sinh B tắt phần mềm diệt virus trên máy tính để cài đặt. Sau đó, người này tiếp tục hỏi xin ảnh chụp thẻ học sinh và địa chỉ nhà riêng của học sinh B với lí do \"xác minh hồ sơ nhận học bổng\".",
+            items: [
+                { id: "a", lesson: "bai9", text: "Ảnh chụp thẻ học sinh và địa chỉ nhà riêng thuộc nhóm thông tin cá nhân cần được bảo vệ khi giao tiếp trên Internet.", correct: true },
+                { id: "b", lesson: "bai9", text: "Yêu cầu tắt phần mềm diệt virus để cài đặt tệp lạ từ người không quen biết tiềm ẩn nguy cơ lây nhiễm phần mềm độc hại và đánh cắp dữ liệu.", correct: true },
+                { id: "c", lesson: "bai9", text: "Để kiểm tra khóa học có thật hay không, học sinh B nên tải và chạy thử tệp <code class=\"code-inline\">.exe</code> đó trước, nếu thấy bất thường thì mới xóa tệp đi.", correct: false },
+                { id: "d", lesson: "bai9", text: "Học sinh B nên từ chối cung cấp thông tin cá nhân, không tải tệp lạ, đồng thời báo cáo tài khoản đó với quản trị viên nhóm và trao đổi với phụ huynh hoặc giáo viên.", correct: true }
+            ]
+        },
+        {
+            id: "d2_II_2", type: "tf_cluster",
+            context: "Ban tổ chức giải thể thao học đường của một trường THPT ban đầu quản lí danh sách vận động viên và kết quả thi đấu bằng các tệp văn bản rời rạc, khiến việc tìm kiếm thành tích và tổng hợp huy chương mất nhiều thời gian, dễ nhầm lẫn. Nhà trường chuyển sang thiết kế CSDL quan hệ gồm hai bảng (các trường in đậm là khóa chính): <code class=\"code-inline\">MONTHE(<b class=\"underline\">MaMon</b>, TenMon, SoLuongVDV)</code> và <code class=\"code-inline\">VANDONGVIEN(<b class=\"underline\">MaVDV</b>, HoTen, Lop, MaMon)</code> <i>(biết mỗi vận động viên chỉ đăng kí thi đấu một môn).</i>",
+            items: [
+                { id: "a", lesson: "bai13", text: "Trong mô hình CSDL quan hệ trên, mỗi hàng của bảng <code class=\"code-inline\">VANDONGVIEN</code> được gọi là một thuộc tính (trường) của đối tượng cần quản lí.", correct: false },
+                { id: "b", lesson: "bai11", text: "Việc lưu <code class=\"code-inline\">MaMon</code> trong bảng <code class=\"code-inline\">VANDONGVIEN</code> thay vì ghi lặp lại <code class=\"code-inline\">TenMon</code> và <code class=\"code-inline\">SoLuongVDV</code> giúp giảm dư thừa dữ liệu và đảm bảo tính nhất quán khi cập nhật tên môn.", correct: true },
+                { id: "c", lesson: "bai13", text: "Trong bảng <code class=\"code-inline\">VANDONGVIEN</code>, có thể bỏ trường <code class=\"code-inline\">MaVDV</code> và chọn <code class=\"code-inline\">Lop</code> làm khóa chính duy nhất vì mỗi học sinh chỉ thuộc một lớp.", correct: false },
+                { id: "d", lesson: "bai13", text: "Nếu điều lệ giải cho phép mỗi vận động viên thi đấu tối đa 3 môn khác nhau, thiết kế hai bảng trên không còn phù hợp trực tiếp mà cần tách thêm bảng trung gian <code class=\"code-inline\">DANGKI(MaVDV, MaMon)</code> để lưu quan hệ nhiều – nhiều.", correct: true }
+            ]
+        },
+        {
+            id: "d2_II_3", type: "tf_cluster",
+            context: "Một ứng dụng nghe nhạc trực tuyến sử dụng MySQL quản lí kho bài hát qua 3 bảng có liên kết với nhau (các trường in đậm là khóa chính):<ul class=\"list-disc pl-5 mt-2 space-y-1\"><li><code class=\"code-inline\">NHACSI(<b class=\"underline\">idNhacSi</b>, tenNhacSi)</code></li><li><code class=\"code-inline\">CASI(<b class=\"underline\">idCaSi</b>, tenCaSi)</code></li><li><code class=\"code-inline\">BANTHUAM(<b class=\"underline\">idBanThuAm</b>, tenBaiHat, idNhacSi, idCaSi, namPhatHanh)</code> <i>(trong đó <code class=\"code-inline\">idNhacSi</code> là khóa ngoài tham chiếu đến <code class=\"code-inline\">NHACSI(idNhacSi)</code>, <code class=\"code-inline\">idCaSi</code> là khóa ngoài tham chiếu đến <code class=\"code-inline\">CASI(idCaSi)</code>).</i></li></ul>",
+            items: [
+                { id: "a", lesson: "bai14", text: "Trong SQL, mệnh đề <code class=\"code-inline\">INNER JOIN ... ON ...</code> được dùng để kết nối các bản ghi có liên quan từ hai hay nhiều bảng dựa trên điều kiện khóa.", correct: true },
+                { id: "b", lesson: "bai14", text: "Để truy xuất tên bài hát cùng tên nhạc sĩ sáng tác, bắt buộc phải kết nối đồng thời cả ba bảng <code class=\"code-inline\">BANTHUAM</code>, <code class=\"code-inline\">NHACSI</code> và <code class=\"code-inline\">CASI</code>.", correct: false },
+                { id: "c", lesson: "bai14", text: "Để liệt kê tên bài hát, tên nhạc sĩ và tên ca sĩ của các bản thu âm phát hành từ năm 2020 trở lại đây, có thể dùng câu lệnh SQL sau:<div class=\"code-block\"><span class=\"hl-kw\">SELECT</span> <span class=\"hl-tbl\">BANTHUAM</span>.<span class=\"hl-fld\">tenBaiHat</span>, <span class=\"hl-tbl\">NHACSI</span>.<span class=\"hl-fld\">tenNhacSi</span>, <span class=\"hl-tbl\">CASI</span>.<span class=\"hl-fld\">tenCaSi</span>\n<span class=\"hl-kw\">FROM</span> <span class=\"hl-tbl\">BANTHUAM</span>\n<span class=\"hl-kw\">INNER JOIN</span> <span class=\"hl-tbl\">NHACSI</span> <span class=\"hl-kw\">ON</span> <span class=\"hl-tbl\">BANTHUAM</span>.<span class=\"hl-fld\">idNhacSi</span> = <span class=\"hl-tbl\">NHACSI</span>.<span class=\"hl-fld\">idNhacSi</span>\n<span class=\"hl-kw\">INNER JOIN</span> <span class=\"hl-tbl\">CASI</span> <span class=\"hl-kw\">ON</span> <span class=\"hl-tbl\">BANTHUAM</span>.<span class=\"hl-fld\">idCaSi</span> = <span class=\"hl-tbl\">CASI</span>.<span class=\"hl-fld\">idCaSi</span>\n<span class=\"hl-kw\">WHERE</span> <span class=\"hl-tbl\">BANTHUAM</span>.<span class=\"hl-fld\">namPhatHanh</span> &gt;= <span class=\"hl-num\">2020</span>;</div>", correct: true },
+                { id: "d", lesson: "bai14", text: "Khi thực thi lệnh <code class=\"code-inline\">INSERT INTO BANTHUAM VALUES (105, 'Mua thu', 99, 12, 2024);</code>, nếu trong bảng <code class=\"code-inline\">NHACSI</code> chưa có <code class=\"code-inline\">idNhacSi = 99</code> thì MySQL vẫn thêm thành công bản ghi này và tự động tạo mới nhạc sĩ có mã <code class=\"code-inline\">99</code> trong bảng <code class=\"code-inline\">NHACSI</code>.", correct: false }
+            ]
+        },
+        {
+            id: "d2_II_4", type: "tf_cluster",
+            context: "Một phòng khám đa khoa xây dựng CSDL trong MySQL gồm 3 bảng có liên kết với nhau (các trường in đậm là khóa chính):<ul class=\"list-disc pl-5 mt-2 space-y-1\"><li><code class=\"code-inline\">BACSI(<b class=\"underline\">MaBS</b>, HoTenBS, ChuyenKhoa)</code></li><li><code class=\"code-inline\">BENHNHAN(<b class=\"underline\">MaBN</b>, HoTenBN, NamSinh)</code></li><li><code class=\"code-inline\">PHIEUKHAM(<b class=\"underline\">MaPK</b>, MaBS, MaBN, NgayKham, ChiPhi)</code> <i>(trong đó <code class=\"code-inline\">MaBS</code> là khóa ngoài tham chiếu đến <code class=\"code-inline\">BACSI(MaBS)</code>, <code class=\"code-inline\">MaBN</code> là khóa ngoài tham chiếu đến <code class=\"code-inline\">BENHNHAN(MaBN)</code>).</i></li></ul>",
+            items: [
+                { id: "a", lesson: "bai14", text: "Câu lệnh <code class=\"code-inline\">UPDATE</code> kết hợp với từ khóa <code class=\"code-inline\">SET</code> dùng để chỉnh sửa dữ liệu của các bản ghi đã tồn tại trong bảng.", correct: true },
+                { id: "b", lesson: "bai14", text: "Nếu muốn xóa hồ sơ của một bác sĩ khỏi bảng <code class=\"code-inline\">BACSI</code> trong khi bảng <code class=\"code-inline\">PHIEUKHAM</code> vẫn còn các phiếu khám mang mã bác sĩ đó, hệ quản trị CSDL (với ràng buộc mặc định) sẽ báo lỗi để bảo vệ tính toàn vẹn tham chiếu.", correct: true },
+                { id: "c", lesson: "bai14", text: "Để lấy mã phiếu khám, họ tên bệnh nhân và chi phí khám của các bệnh nhân do bác sĩ chuyên khoa <code class=\"code-inline\">'Noi khoa'</code> phụ trách, sắp xếp theo chi phí tăng dần, câu lệnh SQL sau đây thực hiện đúng yêu cầu:<div class=\"code-block\"><span class=\"hl-kw\">SELECT</span> <span class=\"hl-tbl\">PHIEUKHAM</span>.<span class=\"hl-fld\">MaPK</span>, <span class=\"hl-tbl\">BENHNHAN</span>.<span class=\"hl-fld\">HoTenBN</span>, <span class=\"hl-tbl\">PHIEUKHAM</span>.<span class=\"hl-fld\">ChiPhi</span>\n<span class=\"hl-kw\">FROM</span> <span class=\"hl-tbl\">PHIEUKHAM</span>\n<span class=\"hl-kw\">INNER JOIN</span> <span class=\"hl-tbl\">BENHNHAN</span> <span class=\"hl-kw\">ON</span> <span class=\"hl-tbl\">PHIEUKHAM</span>.<span class=\"hl-fld\">MaBN</span> = <span class=\"hl-tbl\">BENHNHAN</span>.<span class=\"hl-fld\">MaBN</span>\n<span class=\"hl-kw\">INNER JOIN</span> <span class=\"hl-tbl\">BACSI</span> <span class=\"hl-kw\">ON</span> <span class=\"hl-tbl\">PHIEUKHAM</span>.<span class=\"hl-fld\">MaBS</span> = <span class=\"hl-tbl\">BACSI</span>.<span class=\"hl-fld\">MaBS</span>\n<span class=\"hl-kw\">WHERE</span> <span class=\"hl-tbl\">BACSI</span>.<span class=\"hl-fld\">ChuyenKhoa</span> = <span class=\"hl-str\">'Noi khoa'</span>\n<span class=\"hl-kw\">ORDER BY</span> <span class=\"hl-tbl\">PHIEUKHAM</span>.<span class=\"hl-fld\">ChiPhi</span> <span class=\"hl-kw\">DESC</span>;</div>", correct: false },
+                { id: "d", lesson: "bai14", text: "Để giảm <code class=\"code-inline\">ChiPhi</code> đi 50000 đồng cho tất cả các phiếu khám diễn ra trong ngày <code class=\"code-inline\">'2026-10-15'</code>, có thể sử dụng câu lệnh:<div class=\"code-block\"><span class=\"hl-kw\">UPDATE</span> <span class=\"hl-tbl\">PHIEUKHAM</span>\n<span class=\"hl-kw\">SET</span> <span class=\"hl-fld\">ChiPhi</span> = <span class=\"hl-fld\">ChiPhi</span> - <span class=\"hl-num\">50000</span>\n<span class=\"hl-kw\">WHERE</span> <span class=\"hl-fld\">NgayKham</span> = <span class=\"hl-str\">'2026-10-15'</span>;</div>", correct: true }
+            ]
+        }
+    ];
+
+    const testBanks = {
+        de1: { tenDe: "Kiểm tra Tin 11 (Bài 9–14) - Đề 1", data: de1_data },
+        de2: { tenDe: "Kiểm tra Tin 11 (Bài 9–14) - Đề 2", data: de2_data }
+    };
+
+    let currentQuestions = [];
+    let deviceId = '';
+    let allScores = [];
+    let currentStudent = {};
+    let userAnswers = {};
+    let timerInterval;
+    let quizStartTime, quizEndTime;
+    let lastSubmittedId = null;
+
+    /*================================================================================================
+      TRỘN NGẪU NHIÊN ĐỀ THI, CÂU HỎI VÀ ĐÁP ÁN (FISHER-YATES)
+    =================================================================================================*/
+    function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function buildRandomizedExam(maDe) {
+        const rawList = JSON.parse(JSON.stringify(testBanks[maDe].data));
+        const part1Raw = rawList.filter(q => q.type === 'single');
+        const part2Raw = rawList.filter(q => q.type === 'tf_cluster');
+
+        // Trộn 24 câu Phần I và trộn 4 phương án A, B, C, D của từng câu
+        const part1Shuffled = shuffleArray(part1Raw).map((q, idx) => {
+            const taggedOpts = q.options.map((text, optIdx) => ({
+                text: text,
+                isCorrect: optIdx === q.correct
+            }));
+            const shuffledOpts = shuffleArray(taggedOpts);
+            const newCorrectIndex = shuffledOpts.findIndex(o => o.isCorrect);
+            return {
+                ...q,
+                displayNum: idx + 1,
+                options: shuffledOpts.map(o => o.text),
+                correct: newCorrectIndex
+            };
+        });
+
+        // Trộn 4 câu Phần II và trộn 4 ý a, b, c, d trong từng câu
+        const letters = ['a', 'b', 'c', 'd'];
+        const part2Shuffled = shuffleArray(part2Raw).map((q, idx) => {
+            const shuffledItems = shuffleArray(q.items).map((item, subIdx) => ({
+                ...item,
+                displayLetter: letters[subIdx]
+            }));
+            return {
+                ...q,
+                displayNum: idx + 1,
+                items: shuffledItems
+            };
+        });
+
+        return [...part1Shuffled, ...part2Shuffled];
+    }
+
+    /*================================================================================================
+      KIỂM SOÁT TÊN HỌC SINH (CHẶN TÊN BẬY, TÊN GIẢ, KÝ TỰ RÁC)
+    =================================================================================================*/
+    function removeVietnameseTones(str) {
+        return str
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d")
+            .replace(/Đ/g, "D")
+            .toLowerCase();
+    }
+
+    function validateStudentInput(rawName, rawClass) {
+        const name = rawName.trim().replace(/\s+/g, ' ');
+        const lop = rawClass.trim().replace(/\s+/g, '').toUpperCase();
+
+        if (!name || !lop) {
+            return { ok: false, msg: "⚠️ Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!" };
+        }
+
+        const validVietnameseNameRegex = /^[a-zA-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠàáâãèéêìíòóôõùúăđĩũơƯĂẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼỀỀỂưăạảấầẩẫậắằẳẵặẹẻẽềềểỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪễệỉịọỏốồổỗộớờởỡợụủứừỬỮỰỲỴÝỶỸửữựỳỵỷỹ\s]+$/;
+        if (!validVietnameseNameRegex.test(name)) {
+            return { ok: false, msg: "⚠️ Họ và tên chỉ được chứa chữ cái tiếng Việt, không nhập số hoặc ký tự đặc biệt!" };
+        }
+
+        const words = name.split(' ');
+        if (words.length < 2 || name.length < 5) {
+            return { ok: false, msg: "⚠️ Vui lòng nhập đầy đủ cả Họ và Tên thật (ít nhất 2 từ)!" };
+        }
+
+        if (/(.)\1{2,}/i.test(name)) {
+            return { ok: false, msg: "⚠️ Họ và tên không hợp lệ! Vui lòng nhập tên thật của em." };
+        }
+
+        const exactBadWordsWithTones = [
+            "địt", "đụ", "đéo", "đệch", "lồn", "cặc", "buồi", "dái", "đĩ", "điếm", "phò",
+            "chó", "ngu", "đần", "khùng", "điên", "rác", "cứt", "ỉa", "đái", "mẹ", "má", "cha", "bố"
+        ];
+        const safeSingleBadNoTones = [
+            "dm", "dkm", "dcm", "dit", "ditme", "duma", "dume", "vcl", "vl", "cl", "cc", "ccc",
+            "lon", "cac", "buoi", "dai", "deo", "dech", "loz", "l0n", "c4c", "dmm", "vkl", "ml",
+            "fuck", "shit", "bitch", "dick", "pussy", "asshole", "wtf", "ngu", "cho", "cut",
+            "admin", "test", "testing", "abc", "xyz", "asdf", "qwerty", "haha", "hihi", "hehe",
+            "huhu", "kkk", "kkkk", "lol", "lmao", "noob", "hacker", "bot", "guest", "user"
+        ];
+        const badPhrasesNoTones = [
+            "khong ten", "an danh", "hoc sinh", "nguoi la", "vo danh", "con cho", "do ngu",
+            "suc vat", "mat day", "bo lao", "tao lao", "du ma", "dit me", "con di", "thang ngu",
+            "con ngu", "cu cai", "cai lon", "con cac", "thang cho", "do khung", "do dien",
+            "khong biet", "chua biet", "test thu", "lam thu", "ten gi", "ai biet", "bo may", "me may", "cha may"
+        ];
+
+        const lowerOriginal = name.toLowerCase();
+        const lowerNoTone = removeVietnameseTones(name);
+        const origTokens = lowerOriginal.split(' ');
+        const noToneTokens = lowerNoTone.split(' ');
+
+        for (const phrase of badPhrasesNoTones) {
+            if (lowerNoTone.includes(phrase)) {
+                return { ok: false, msg: "🚫 Hệ thống phát hiện tên không phù hợp! Vui lòng nhập đúng Họ và Tên thật của em." };
+            }
+        }
+        for (const tok of origTokens) {
+            if (exactBadWordsWithTones.includes(tok)) {
+                return { ok: false, msg: "🚫 Nghiêm cấm nhập từ ngữ thiếu văn hóa! Vui lòng nhập đúng Họ và Tên thật." };
+            }
+        }
+        for (const tok of noToneTokens) {
+            if (safeSingleBadNoTones.includes(tok)) {
+                return { ok: false, msg: "🚫 Tên không hợp lệ hoặc chứa từ ngữ bị cấm! Vui lòng nhập đúng Họ và Tên thật." };
+            }
+        }
+
+        if (lop.length < 2 || lop.length > 10 || !/^[0-9A-Z]+$/.test(lop)) {
+            return { ok: false, msg: "⚠️ Tên lớp không hợp lệ! Ví dụ hợp lệ: 11A2, 11A5, 11A8." };
+        }
+        if (safeSingleBadNoTones.includes(lop.toLowerCase())) {
+            return { ok: false, msg: "🚫 Tên lớp không phù hợp! Vui lòng nhập đúng lớp của em." };
+        }
+
+        const formattedName = words
+            .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+            .join(' ');
+
+        return { ok: true, hoTen: formattedName, lop: lop };
+    }
+
+    /*================================================================================================
+      ĐỒNG BỘ DỮ LIỆU AN TOÀN VỚI CLOUDFLARE D1 QUA WORKER
+    =================================================================================================*/
+    function getLocalScores() {
+        try {
+            return JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
+        } catch(e) { return []; }
+    }
+    function saveLocalScore(rec) {
+        try {
+            const list = getLocalScores();
+            const existsIdx = list.findIndex(x => x.id === rec.id);
+            if (existsIdx >= 0) list[existsIdx] = rec;
+            else list.push(rec);
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(list));
+        } catch(e) {}
+    }
+    function getCachedRemoteScores() {
+        try {
+            return JSON.parse(localStorage.getItem(CACHE_STORAGE_KEY) || '[]');
+        } catch(e) { return []; }
+    }
+    function saveCachedRemoteScores(list) {
+        try {
+            localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(list));
+        } catch(e) {}
+    }
+
+    function mergeScoreLists(remoteList, localList) {
+        const map = new Map();
+        (remoteList || []).forEach(item => {
+            if (item && item.id) map.set(item.id, item);
+        });
+        (localList || []).forEach(item => {
+            if (item && item.id && !map.has(item.id)) map.set(item.id, item);
+        });
+        return Array.from(map.values());
+    }
+
+    async function fetchRemoteScoresFast(timeoutMs = 5000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const res = await fetch(`${WORKER_D1_URL}?maDe=${encodeURIComponent(D1_QUIZ_KEY)}`, {
+                method: 'GET',
+                cache: 'no-store',
+                signal: controller.signal
+            });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error('HTTP_' + res.status);
+            const rows = await res.json();
+            const remoteList = Array.isArray(rows)
+                ? rows.map(row => {
+                    let extra = {};
+                    try {
+                        extra = typeof row.BAI_LAM === 'string'
+                            ? JSON.parse(row.BAI_LAM || '{}')
+                            : (row.BAI_LAM || {});
+                    } catch (e) { extra = {}; }
+
+                    return {
+                        id: extra.recordId || ('d1_' + row.ID),
+                        d1Id: row.ID,
+                        hoTen: row.HO_TEN,
+                        lop: row.LOP,
+                        maDe: extra.maDe || 'de1',
+                        tenDe: extra.tenDe || 'Kiểm tra Tin 11 (Bài 9–14)',
+                        diem: Number(row.DIEM),
+                        diemP1: extra.diemP1,
+                        diemP2: extra.diemP2,
+                        soCauDungP1: extra.soCauDungP1,
+                        soYDungP2: extra.soYDungP2,
+                        thoiGian: extra.thoiGian || null,
+                        ngayThiText: row.NGAY_THI || '--/--/----',
+                        deviceId: extra.deviceId || '',
+                        deviceFingerprint: extra.deviceFingerprint || ''
+                    };
+                })
+                : [];
+            saveCachedRemoteScores(remoteList);
+            return remoteList;
+        } catch (err) {
+            clearTimeout(timer);
+            throw err;
+        }
+    }
+
+    async function pushRemoteScoreFast(recordId, payload, timeoutMs = 6000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const res = await fetch(WORKER_D1_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    maDe: D1_QUIZ_KEY,
+                    hoTen: payload.hoTen,
+                    lop: payload.lop,
+                    diem: payload.diem,
+                    baiLam: {
+                        recordId: recordId,
+                        maDe: payload.maDe,
+                        tenDe: payload.tenDe,
+                        diemP1: payload.diemP1,
+                        diemP2: payload.diemP2,
+                        soCauDungP1: payload.soCauDungP1,
+                        soYDungP2: payload.soYDungP2,
+                        thoiGian: payload.thoiGian,
+                        deviceId: payload.deviceId,
+                        deviceFingerprint: payload.deviceFingerprint,
+                        soLanChuyenTab: payload.soLanChuyenTab || 0,
+                        submitReason: payload.submitReason || 'normal',
+                        answers: payload.answers
+                    }
+                }),
+                signal: controller.signal
+            });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error('HTTP_' + res.status);
+            const data = await res.json();
+            if (!data.success) throw new Error(data.error || 'D1_SAVE_FAILED');
+            return true;
+        } catch (err) {
+            clearTimeout(timer);
+            throw err;
+        }
+    }
+
+    function prefetchScoresInBackground() {
+        allScores = mergeScoreLists(getCachedRemoteScores(), getLocalScores());
+        fetchRemoteScoresFast(5000)
+            .then(remoteList => {
+                allScores = mergeScoreLists(remoteList, getLocalScores());
+                findExistingAttempt('', '', allScores).then(existing => {
+                    if (existing) markDeviceSubmittedLock(existing);
+                });
+                const scoresSection = document.getElementById('scores-section');
+                if (scoresSection && !scoresSection.classList.contains('hidden')) {
+                    window.renderScores();
+                }
+            })
+            .catch(() => {});
+    }
+
+    // BẮT ĐẦU BÀI THI (KIỂM TRA NGẦM KHÓA THIẾT BỊ 1 LẦN DUY NHẤT KỂ CẢ TAB ẨN DANH)
+    window.startQuizAction = async function() {
+        const startBtn = document.getElementById('start-btn');
+        try {
+            const errDiv = document.getElementById('login-error');
+            if(errDiv) errDiv.classList.add('hidden');
+
+            const nameEl = document.getElementById('hoTen');
+            const lopEl = document.getElementById('lop');
+
+            const check = validateStudentInput(nameEl.value, lopEl.value);
+            if (!check.ok) {
+                if(errDiv) {
+                    errDiv.innerText = check.msg;
+                    errDiv.classList.remove('hidden');
+                }
+                return;
+            }
+
+            if (document.activeElement && document.activeElement.blur) {
+                document.activeElement.blur();
+            }
+
+            if (startBtn) {
+                startBtn.disabled = true;
+                startBtn.innerText = "⏳ Đang kiểm tra điều kiện dự thi...";
+            }
+
+            try {
+                const latestRemote = await fetchRemoteScoresFast(4000);
+                allScores = mergeScoreLists(latestRemote, getLocalScores());
+            } catch (e) {
+                allScores = mergeScoreLists(allScores, getLocalScores());
+            }
+
+            const existingAttempt = await findExistingAttempt(
+                check.hoTen.toLowerCase(),
+                check.lop.toUpperCase(),
+                allScores
+            );
+
+            if (existingAttempt) {
+                markDeviceSubmittedLock(existingAttempt);
+                if (errDiv) {
+                    errDiv.innerText = "⚠️ Em đã hoàn thành bài kiểm tra này rồi! Mỗi học sinh chỉ được làm bài 01 lần.";
+                    errDiv.classList.remove('hidden');
+                }
+                if (startBtn) {
+                    startBtn.disabled = false;
+                    startBtn.innerText = "🚀 BẮT ĐẦU LÀM BÀI";
+                }
+                return;
+            }
+
+            const maDe = Math.random() < 0.5 ? 'de1' : 'de2';
+            const tenDe = testBanks[maDe].tenDe;
+            currentStudent = { hoTen: check.hoTen, lop: check.lop, maDe: maDe, tenDe: tenDe };
+            currentQuestions = buildRandomizedExam(maDe);
+            quizStartTime = new Date();
+            examEndTimeMs = Date.now() + EXAM_DURATION_SECONDS * 1000;
+            isQuizStarted = true;
+            isAutoSubmittingByViolation = false;
+            tabSwitchCount = 0;
+            updateTabWarningBadgeUI();
+
+            showSection('quiz');
+
+            const titleEl = document.getElementById('quiz-title');
+            const infoEl = document.getElementById('student-info');
+            if (titleEl) titleEl.innerText = "Kiểm tra Tin học 11 (Bài 9 – Bài 14)";
+            if (infoEl) infoEl.innerText = `${currentStudent.hoTen} • Lớp ${currentStudent.lop}`;
+
+            currentIdx = 0;
+            userAnswers = {};
+            saveActiveExamSession();
+            window.renderQuestion(true);
+            startTimerUntil(examEndTimeMs);
+        } catch (error) {
+            console.error(error);
+        } finally {
+            if (startBtn) {
+                startBtn.disabled = false;
+                startBtn.innerText = "🚀 BẮT ĐẦU LÀM BÀI";
+            }
+        }
+    };
+
+    function isCurrentQuestionAnswered() {
+        const q = currentQuestions[currentIdx];
+        if (!q) return true;
+        if (q.type === 'single') {
+            return userAnswers[q.id] !== undefined;
+        }
+        if (q.type === 'tf_cluster') {
+            return q.items.every(it => userAnswers[q.id + '_' + it.id] !== undefined);
+        }
+        return true;
+    }
+
+    // CHỈ CHO PHÉP TIẾN TỚI CÂU TIẾP THEO (KHÔNG QUAY LẠI CÂU CŨ)
+    window.nextQuestion = function() {
+        if (!isQuizStarted) return;
+        if (currentIdx >= currentQuestions.length - 1) return;
+
+        if (!isCurrentQuestionAnswered()) {
+            const modal = document.getElementById('confirm-next-modal');
+            if (modal) modal.classList.remove('hidden');
+            return;
+        }
+        window.forceNextQuestion();
+    };
+
+    window.closeConfirmNextModal = function() {
+        const modal = document.getElementById('confirm-next-modal');
+        if (modal) modal.classList.add('hidden');
+    };
+
+    window.forceNextQuestion = function() {
+        window.closeConfirmNextModal();
+        if (currentIdx < currentQuestions.length - 1) {
+            currentIdx++;
+            saveActiveExamSession();
+            window.renderQuestion(true);
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+    };
+
+    // MỞ BẢNG XẾP HẠNG
+    window.viewScoresAction = function() {
+        allScores = mergeScoreLists(allScores.length ? allScores : getCachedRemoteScores(), getLocalScores());
+        window.renderScores();
+        showSection('scores');
+
+        const syncIndicator = document.getElementById('scores-sync-indicator');
+        if (syncIndicator) syncIndicator.classList.remove('hidden');
+
+        fetchRemoteScoresFast(5000)
+            .then(remoteList => {
+                allScores = mergeScoreLists(remoteList, getLocalScores());
+                window.renderScores();
+            })
+            .catch(err => {
+                console.warn("Dùng dữ liệu đã lưu cục bộ:", err);
+            })
+            .finally(() => {
+                if (syncIndicator) syncIndicator.classList.add('hidden');
+            });
+    };
+
+    window.goHome = function() {
+        document.body.style.overflow = '';
+        if(document.getElementById('hoTen')) document.getElementById('hoTen').value = '';
+        if(document.getElementById('lop')) document.getElementById('lop').value = '';
+        const errDiv = document.getElementById('login-error');
+        if(errDiv) errDiv.classList.add('hidden');
+        clearInterval(timerInterval);
+        isQuizStarted = false;
+        showSection('login');
+    };
+
+    function getTotalScoreItems() {
+        let count = 0;
+        currentQuestions.forEach(q => {
+            if (q.type === 'tf_cluster') count += q.items.length;
+            else count += 1;
+        });
+        return count;
+    }
+
+    function getAnsweredCount() {
+        return Object.keys(userAnswers).length;
+    }
+
+    // CHỌN ĐÁP ÁN Ở CÂU HIỆN TẠI (CHO PHÉP ĐỔI LẠI ĐÁP ÁN KHI CHƯA BẤM TIẾP THEO)
+    window.selectAnswer = function(qId, val, type) {
+        if (!isQuizStarted) return;
+        if (type === 'tf') {
+            userAnswers[qId] = val;
+            const btnT = document.getElementById(`tf_t_${qId}`);
+            const btnF = document.getElementById(`tf_f_${qId}`);
+            if (btnT && btnF) {
+                btnT.classList.toggle('selected', val === true);
+                btnF.classList.toggle('selected', val === false);
+            }
+            window.updateProgress();
+            saveActiveExamSession();
+        } else if (type === 'single') {
+            userAnswers[qId] = val;
+            window.updateProgress();
+            saveActiveExamSession();
+        }
+    };
+
+    // HIỂN THỊ CÂU HỎI HIỆN TẠI
+    window.renderQuestion = function(animate = false) {
+        if (!currentQuestions || currentQuestions.length === 0) return;
+        const q = currentQuestions[currentIdx];
+        const container = document.getElementById('question-container');
+        if(!container) return;
+
+        let html = `<div class="${animate ? 'soft-appear' : ''} w-full">`;
+
+        if (q.type === 'single') {
+            const uAns = userAnswers[q.id];
+
+            html += `<div class="flex items-center gap-2.5 mb-4 border-b-2 border-blue-100 pb-2.5"><span class="bg-gradient-to-br from-blue-500 to-cyan-500 text-white w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl font-black text-base sm:text-lg shadow flex-shrink-0">I</span><h3 class="text-sm sm:text-xl font-black text-blue-700 tracking-wide uppercase">PHẦN I. TRẮC NGHIỆM 1 LỰA CHỌN</h3></div>`;
+            html += `<div class="mb-4"><div class="w-full safe-text"><div class="text-lg sm:text-xl font-bold text-red-600 leading-relaxed">Câu ${q.displayNum}. ${q.question}</div></div></div>`;
+            html += `<div class="space-y-3 sm:pl-3 mt-3">`;
+            q.options.forEach((opt, i) => {
+                const isChecked = (uAns === i) ? 'checked' : '';
+                html += `<div class="flex items-center">
+                    <input type="radio" id="opt_${i}" name="q_${q.id}" value="${i}" class="hidden single-radio" ${isChecked} onchange="window.selectAnswer('${q.id}', ${i}, 'single')">
+                    <label for="opt_${i}" class="option-label w-full p-3.5 sm:p-4 border-2 border-gray-200 rounded-2xl flex items-start sm:items-center gap-3 sm:gap-4 bg-white shadow-sm font-bold text-base sm:text-lg cursor-pointer">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 border-gray-300 flex items-center justify-center text-sm sm:text-base font-black text-gray-500 flex-shrink-0 bg-gray-50 mt-0.5 sm:mt-0">${String.fromCharCode(65 + i)}</div>
+                        <div class="text-gray-800 leading-relaxed safe-text flex-1">${opt}</div>
+                    </label>
+                </div>`;
+            });
+            html += `</div>`;
+        }
+        else if (q.type === 'tf_cluster') {
+            html += `<div class="flex items-center gap-2.5 mb-4 border-b-2 border-purple-100 pb-2.5"><span class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-xl font-black text-base sm:text-lg shadow flex-shrink-0">II</span><h3 class="text-sm sm:text-xl font-black text-indigo-700 tracking-wide uppercase">PHẦN II. TRẮC NGHIỆM ĐÚNG / SAI</h3></div>`;
+            html += `<div class="bg-red-50 text-red-900 p-3.5 sm:p-5 rounded-2xl font-bold mb-4 border-2 border-red-200 text-base sm:text-lg leading-relaxed safe-text">Câu ${q.displayNum}. ${q.context}</div>`;
+            html += `<div class="space-y-3.5 mt-3">`;
+            q.items.forEach((item) => {
+                const combinedId = q.id + '_' + item.id;
+                let ans = userAnswers[combinedId];
+                let btnT = ans === true ? 'selected' : '';
+                let btnF = ans === false ? 'selected' : '';
+
+                html += `<div class="p-3.5 sm:p-5 border-2 border-gray-200 rounded-2xl bg-white shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+                    <div class="font-bold text-gray-800 flex-1 text-base sm:text-lg leading-relaxed safe-text"><span class="text-indigo-700 font-black">${item.displayLetter})</span> ${item.text}</div>
+                    <div class="grid grid-cols-2 md:flex gap-2.5 shrink-0 w-full md:w-auto">
+                        <button type="button" id="tf_t_${combinedId}" onclick="window.selectAnswer('${combinedId}', true, 'tf')" class="btn-tf w-full md:w-24 py-3 rounded-xl font-extrabold text-base ${btnT}">ĐÚNG</button>
+                        <button type="button" id="tf_f_${combinedId}" onclick="window.selectAnswer('${combinedId}', false, 'tf')" class="btn-tf w-full md:w-24 py-3 rounded-xl font-extrabold text-base ${btnF}">SAI</button>
+                    </div>
+                </div>`;
+            });
+            html += `</div>`;
+        }
+
+        html += `</div>`;
+        container.innerHTML = html;
+        window.updateNav();
+        window.updateProgress();
+    };
+
+    window.updateNav = function() {
+        const nBtn = document.getElementById('next-btn');
+        const sBtn = document.getElementById('submit-btn');
+        const stepTxt = document.getElementById('question-step-text');
+        if (stepTxt) stepTxt.innerText = `Câu ${currentIdx + 1}/${currentQuestions.length}`;
+        if(nBtn) nBtn.style.display = (currentIdx === currentQuestions.length - 1) ? 'none' : 'block';
+        if(sBtn) sBtn.style.display = (currentIdx === currentQuestions.length - 1) ? 'block' : 'none';
+    };
+
+    window.updateProgress = function() {
+        const answered = getAnsweredCount();
+        const total = getTotalScoreItems();
+        const pgText = document.getElementById('progress-text');
+        const pgFill = document.getElementById('progress-bar-fill');
+        if(pgText) pgText.innerText = `${answered}/${total} ý`;
+        if(pgFill) pgFill.style.width = `${Math.round((answered / total) * 100)}%`;
+    };
+
+    function classifyScoreLevel(score) {
+        if (score < 5.0) {
+            return { label: 'Yếu', badgeText: 'YẾU 💪', badgeClass: 'bg-red-100 text-red-700 border-red-300', textClass: 'text-red-600' };
+        } else if (score <= 7.0) {
+            return { label: 'Trung bình', badgeText: 'TRUNG BÌNH 📘', badgeClass: 'bg-amber-100 text-amber-800 border-amber-300', textClass: 'text-amber-700' };
+        } else if (score < 9.0) {
+            return { label: 'Khá giỏi', badgeText: 'KHÁ GIỎI 🎯', badgeClass: 'bg-blue-100 text-blue-800 border-blue-300', textClass: 'text-blue-700' };
+        } else {
+            return { label: 'Xuất sắc', badgeText: 'XUẤT SẮC 🌟', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300', textClass: 'text-emerald-700' };
+        }
+    }
+
+    /*================================================================================================
+      CHẤM ĐIỂM + THỐNG KÊ CÂU SAI & BÀI CẦN ÔN TẬP (KHÔNG LỘ ĐÁP ÁN / KHÔNG XEM LẠI BÀI)
+    =================================================================================================*/
+    function calculateScoreBreakdown(questionsList, answersMap) {
+        let part1Score = 0;
+        let part1CorrectCount = 0;
+        let part1WrongNums = [];
+
+        let part2Score = 0;
+        let part2CorrectItems = 0;
+        let part2WrongClusters = [];
+
+        const weakLessonSet = new Set();
+
+        questionsList.forEach(q => {
+            if (q.type === 'single') {
+                const uAns = answersMap ? answersMap[q.id] : undefined;
+                if (uAns !== undefined && uAns === q.correct) {
+                    part1Score += 0.25;
+                    part1CorrectCount++;
+                } else {
+                    part1WrongNums.push(q.displayNum);
+                    if (q.lesson) weakLessonSet.add(q.lesson);
+                }
+            } else if (q.type === 'tf_cluster') {
+                let c = 0;
+                let wrongLetters = [];
+                q.items.forEach(item => {
+                    const uAns = answersMap ? answersMap[q.id + '_' + item.id] : undefined;
+                    if (uAns !== undefined && uAns === item.correct) {
+                        c++;
+                        part2CorrectItems++;
+                    } else {
+                        wrongLetters.push(item.displayLetter);
+                        if (item.lesson) weakLessonSet.add(item.lesson);
+                    }
+                });
+                let pts = 0;
+                if (c === 1) pts = 0.1;
+                else if (c === 2) pts = 0.25;
+                else if (c === 3) pts = 0.5;
+                else if (c === 4) pts = 1.0;
+                part2Score += pts;
+
+                if (wrongLetters.length > 0) {
+                    part2WrongClusters.push({
+                        num: q.displayNum,
+                        letters: wrongLetters
+                    });
+                }
+            }
+        });
+
+        part1WrongNums.sort((a, b) => a - b);
+        part2WrongClusters.sort((a, b) => a.num - b.num);
+
+        const weakLessons = Array.from(weakLessonSet)
+            .map(k => LESSON_GUIDE[k])
+            .filter(Boolean)
+            .sort((a, b) => a.order - b.order);
+
+        const total = +(part1Score + part2Score).toFixed(2);
+        return {
+            total,
+            part1Score: +part1Score.toFixed(2),
+            part1CorrectCount,
+            part1WrongNums,
+            part2Score: +part2Score.toFixed(2),
+            part2CorrectItems,
+            part2WrongClusters,
+            weakLessons
+        };
+    }
+
+    // XÁC NHẬN TRƯỚC KHI NỘP BÀI
+    window.requestSubmitQuiz = function() {
+        if (!isQuizStarted) return;
+        const answered = getAnsweredCount();
+        const total = getTotalScoreItems();
+        if (answered < total) {
+            const modal = document.getElementById('confirm-submit-modal');
+            const txt = document.getElementById('confirm-submit-text');
+            if (txt) {
+                txt.innerHTML = `Em mới trả lời <b>${answered}/${total} ý</b> (còn <span class="text-red-600 font-black">${total - answered} ý</span> chưa chọn). Em có chắc chắn muốn nộp bài ngay bây giờ không?`;
+            }
+            if (modal) modal.classList.remove('hidden');
+        } else {
+            window.submitQuiz('normal');
+        }
+    };
+
+    window.closeConfirmSubmitModal = function() {
+        const modal = document.getElementById('confirm-submit-modal');
+        if (modal) modal.classList.add('hidden');
+    };
+
+    window.confirmAndSubmitQuiz = function() {
+        window.closeConfirmSubmitModal();
+        window.submitQuiz('normal');
+    };
+
+    // NỘP BÀI + LƯU CLOUDFLARE D1 + KHÓA THIẾT BỊ NGẦM
+    window.submitQuiz = function(submitReason = 'normal') {
+        if (!isQuizStarted) return;
+        isQuizStarted = false;
+        quizEndTime = new Date();
+        clearInterval(timerInterval);
+        document.body.style.overflow = '';
+        window.closeConfirmSubmitModal();
+        window.closeConfirmNextModal();
+        window.closeTabWarningModal();
+        clearActiveExamSession();
+
+        const result = calculateScoreBreakdown(currentQuestions, userAnswers);
+        const scoreStr = result.total.toFixed(2);
+
+        const recordId = 'sub_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+        const recordPayload = {
+            hoTen: currentStudent.hoTen,
+            lop: currentStudent.lop,
+            maDe: currentStudent.maDe,
+            tenDe: currentStudent.tenDe,
+            diem: result.total,
+            diemP1: result.part1Score,
+            diemP2: result.part2Score,
+            soCauDungP1: result.part1CorrectCount,
+            soYDungP2: result.part2CorrectItems,
+            thoiGian: new Date().toISOString(),
+            deviceId: deviceId,
+            deviceFingerprint: deviceFingerprint,
+            soLanChuyenTab: tabSwitchCount,
+            submitReason: submitReason,
+            answers: JSON.parse(JSON.stringify(userAnswers))
+        };
+        const recordWithId = { ...recordPayload, id: recordId };
+
+        lastSubmittedId = recordId;
+        saveLocalScore(recordWithId);
+        allScores = mergeScoreLists(allScores, [recordWithId]);
+        markDeviceSubmittedLock(recordWithId);
+
+        window.showModalResult(scoreStr, result, submitReason);
+
+        pushRemoteScoreFast(recordId, recordPayload, 6000)
+            .then(() => {
+                fetchRemoteScoresFast(5000)
+                    .then(remoteList => { allScores = mergeScoreLists(remoteList, getLocalScores()); })
+                    .catch(() => {});
+            })
+            .catch((err) => {
+                console.warn("Đồng bộ Cloudflare D1 chưa thành công:", err);
+            });
+    };
+
+    // HIỂN THỊ KẾT QUẢ: CHỈ ĐIỂM, CÂU SAI VÀ BÀI CẦN LUYỆN TẬP TẠI NHÀ
+    window.showModalResult = function(score, breakdown, submitReason = 'normal') {
+        showSection('result');
+        const lv = classifyScoreLevel(breakdown.total);
+
+        const violationBannerHtml = submitReason === 'violation_tab_switch'
+            ? `<div class="mb-4 p-4 rounded-2xl bg-red-100 border-2 border-red-400 text-red-800 font-extrabold text-sm sm:text-base text-center">🚨 Hệ thống đã tự động thu bài do em chuyển tab / rời màn hình đủ ${MAX_TAB_SWITCHES} lần!</div>`
+            : '';
+
+        const p1WrongHtml = breakdown.part1WrongNums.length > 0
+            ? `<span class="text-red-600 font-black">Câu ${breakdown.part1WrongNums.join(', Câu ')}</span>`
+            : `<span class="text-emerald-600 font-extrabold">✨ Em làm đúng toàn bộ 24/24 câu Phần I!</span>`;
+
+        const p2WrongHtml = breakdown.part2WrongClusters.length > 0
+            ? `<span class="text-red-600 font-black">${breakdown.part2WrongClusters.map(c => `Câu ${c.num} (ý ${c.letters.join(', ')})`).join('; ')}</span>`
+            : `<span class="text-emerald-600 font-extrabold">✨ Em làm đúng toàn bộ 16/16 ý Phần II!</span>`;
+
+        let practiceHtml = '';
+        if (breakdown.weakLessons.length === 0) {
+            practiceHtml = `
+                <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-emerald-800 font-bold text-base sm:text-lg">
+                    🌟 Chúc mừng em đạt điểm tuyệt đối! Em đã nắm vững toàn bộ kiến thức từ Bài 9 đến Bài 14.
+                </div>
+            `;
+        } else {
+            practiceHtml = `
+                <ul class="space-y-3">
+                    ${breakdown.weakLessons.map(ls => `
+                        <li class="p-3.5 sm:p-4 rounded-2xl bg-amber-50/80 border-2 border-amber-200">
+                            <div class="font-black text-amber-900 text-base sm:text-lg">📖 ${ls.title}</div>
+                            <div class="text-slate-700 font-medium text-sm sm:text-base mt-1 leading-relaxed">${ls.advice}</div>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+        }
+
+        const contentEl = document.getElementById('result-content');
+        if(contentEl) contentEl.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+            <button type="button" onclick="window.goHome()" class="px-3.5 py-2 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 text-sm flex items-center gap-1.5">🏠 Trang chủ</button>
+            <span class="text-xs font-extrabold text-slate-400 uppercase">Kiểm tra Tin học 11</span>
+        </div>
+
+        ${violationBannerHtml}
+
+        <div class="text-center">
+            <div class="text-5xl sm:text-6xl mb-2">${breakdown.total >= 5 ? '🎉' : '💪'}</div>
+            <h3 class="text-2xl sm:text-3xl font-black ${breakdown.total >= 5 ? 'text-emerald-600' : 'text-red-600'} mb-1">Hoàn thành bài kiểm tra!</h3>
+            <p class="text-gray-600 mb-4 mt-1">
+                <span class="font-extrabold text-blue-700 text-lg sm:text-xl uppercase tracking-wider">${currentStudent.hoTen} - Lớp ${currentStudent.lop}</span>
+            </p>
+        </div>
+
+        <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl sm:rounded-3xl p-5 sm:p-6 mb-5 shadow-inner text-center">
+            <div class="text-xs sm:text-sm text-blue-600 font-extrabold mb-1 uppercase tracking-widest">TỔNG ĐIỂM CỦA EM</div>
+            <div class="text-5xl sm:text-6xl font-black ${lv.textClass} drop-shadow-sm">${score} <span class="text-2xl text-gray-400">/ 10</span></div>
+            <div class="mt-2">
+                <span class="inline-block px-4 py-1 rounded-full border-2 font-black text-sm sm:text-base ${lv.badgeClass}">Xếp loại: ${lv.badgeText}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mt-4 max-w-md mx-auto">
+                <div class="bg-white rounded-2xl p-3 border border-blue-100 shadow-sm">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Phần I (24 câu)</div>
+                    <div class="text-lg font-black text-blue-600">${breakdown.part1Score} điểm</div>
+                    <div class="text-xs sm:text-sm text-gray-500 font-semibold">Đúng ${breakdown.part1CorrectCount}/24 câu</div>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-purple-100 shadow-sm">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Phần II (Đúng/Sai)</div>
+                    <div class="text-lg font-black text-indigo-600">${breakdown.part2Score} điểm</div>
+                    <div class="text-xs sm:text-sm text-gray-500 font-semibold">Đúng ${breakdown.part2CorrectItems}/16 ý</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- THÔNG BÁO CÂU SAI -->
+        <div class="mb-5 p-4 sm:p-5 rounded-2xl border-2 border-red-200 bg-red-50/60 text-left">
+            <h4 class="text-base sm:text-lg font-black text-red-700 uppercase mb-3">📌 Các câu em làm sai hoặc chưa làm:</h4>
+            <div class="space-y-2.5 text-base sm:text-lg leading-relaxed">
+                <div class="bg-white p-3.5 rounded-xl border border-red-100">
+                    <span class="font-extrabold text-slate-700">• Phần I (Trắc nghiệm 1 lựa chọn): </span>${p1WrongHtml}
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-red-100">
+                    <span class="font-extrabold text-slate-700">• Phần II (Trắc nghiệm Đúng / Sai): </span>${p2WrongHtml}
+                </div>
+            </div>
+        </div>
+
+        <!-- GỢI Ý PHẦN VỀ NHÀ LUYỆN TẬP -->
+        <div class="mb-6 p-4 sm:p-5 rounded-2xl border-2 border-indigo-200 bg-white text-left shadow-sm">
+            <h4 class="text-base sm:text-lg font-black text-indigo-700 uppercase mb-3">📚 Về nhà em cần ôn tập &amp; luyện thêm phần sau:</h4>
+            ${practiceHtml}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="window.viewScoresAction()" class="w-full py-3.5 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">🏆 Xem Bảng xếp hạng</button>
+            <button type="button" onclick="window.goHome()" class="w-full py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 rounded-xl font-extrabold shadow-sm text-base sm:text-lg">🏠 Quay về Trang chủ</button>
+        </div>`;
+    };
+
+    /*================================================================================================
+      BẢNG XẾP HẠNG (KHÔNG CHO XEM LẠI BÀI LÀM)
+    =================================================================================================*/
+    function getVietnameseGivenName(fullName) {
+        if (!fullName) return '';
+        const parts = fullName.trim().split(/\s+/);
+        return parts[parts.length - 1] || '';
+    }
+
+    function compareByClassAndName(a, b) {
+        const classCmp = (a.lop || '').localeCompare(b.lop || '', 'vi', { numeric: true, sensitivity: 'base' });
+        if (classCmp !== 0) return classCmp;
+        const givenA = getVietnameseGivenName(a.hoTen);
+        const givenB = getVietnameseGivenName(b.hoTen);
+        const givenCmp = givenA.localeCompare(givenB, 'vi', { sensitivity: 'base' });
+        if (givenCmp !== 0) return givenCmp;
+        return (a.hoTen || '').localeCompare(b.hoTen || '', 'vi', { sensitivity: 'base' });
+    }
+
+    window.renderScores = function() {
+        const tbody = document.getElementById('scores-tbody');
+        const noScore = document.getElementById('no-scores');
+        const studentCard = document.getElementById('leaderboard-student-card');
+
+        if (!tbody) return;
+
+        const sortedList = [...allScores].sort((a, b) => {
+            if (b.diem !== a.diem) return b.diem - a.diem;
+            return compareByClassAndName(a, b);
+        });
+
+        const rankMap = {};
+        let currentRank = 0;
+        let prevScore = null;
+        sortedList.forEach((item, index) => {
+            if (prevScore === null || item.diem < prevScore) {
+                currentRank = index + 1;
+                prevScore = item.diem;
+            }
+            rankMap[item.id] = currentRank;
+        });
+
+        if (studentCard) {
+            let myRecord = null;
+            if (lastSubmittedId) {
+                myRecord = sortedList.find(s => s.id === lastSubmittedId);
+            }
+            if (!myRecord) {
+                const myRecords = sortedList.filter(s => s.deviceId === deviceId || (deviceFingerprint && s.deviceFingerprint === deviceFingerprint));
+                if (myRecords.length > 0) myRecord = myRecords[0];
+            }
+
+            const totalStudents = sortedList.length;
+            if (myRecord) {
+                studentCard.innerHTML = `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-pink-50 via-rose-50 to-orange-50 border-2 border-pink-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                        <div>
+                            <div class="text-xs font-extrabold text-pink-600 uppercase tracking-wider">👤 Học sinh thi</div>
+                            <div class="text-lg sm:text-2xl font-black text-slate-800 mt-0.5 leading-snug break-words">${myRecord.hoTen} <span class="text-blue-600 whitespace-nowrap">(${myRecord.lop})</span></div>
+                            <div class="text-sm sm:text-base font-bold text-slate-600 mt-1.5">
+                                Điểm: <span class="text-emerald-600 font-black text-base sm:text-lg">${Number(myRecord.diem).toFixed(2)}</span>
+                                <span class="mx-2 text-slate-300">|</span>
+                                Hạng: <span class="text-red-600 font-black text-base sm:text-lg">${rankMap[myRecord.id]} / ${totalStudents}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                studentCard.innerHTML = '';
+            }
+        }
+
+        if (sortedList.length === 0) {
+            tbody.innerHTML = '';
+            if (noScore) noScore.classList.remove('hidden');
+            return;
+        }
+        if (noScore) noScore.classList.add('hidden');
+
+        tbody.innerHTML = sortedList.map((s, idx) => {
+            const isMine = (s.id === lastSubmittedId) || (s.deviceId === deviceId) || (deviceFingerprint && s.deviceFingerprint === deviceFingerprint);
+            const dateDisplay = s.thoiGian
+                ? new Date(s.thoiGian).toLocaleDateString('vi-VN')
+                : (s.ngayThiText || '--/--/----');
+
+            return `
+            <tr class="${isMine ? 'my-score-row' : 'hover:bg-slate-50'} transition-colors border-b border-slate-100">
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center font-black text-slate-600">${idx + 1}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center font-black text-blue-600">${s.lop}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 font-extrabold text-slate-800">${s.hoTen} ${isMine ? '<span class="ml-1.5 bg-pink-500 text-white text-[11px] px-2 py-0.5 rounded-md">Em</span>' : ''}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center"><span class="font-black text-base sm:text-lg ${s.diem >= 5 ? 'text-emerald-600' : 'text-red-600'}">${Number(s.diem).toFixed(2)}</span></td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center text-sm text-slate-500 font-bold">${dateDisplay}</td>
+            </tr>`;
+        }).join('');
+    };
+
+    function showSection(id) {
+        ['login', 'quiz', 'scores', 'result'].forEach(s => {
+            const el = document.getElementById(s + '-section');
+            if(el) el.classList.add('hidden');
+        });
+        const tgt = document.getElementById(id + '-section');
+        if(tgt) tgt.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function startTimerUntil(endMs) {
+        clearInterval(timerInterval);
+        const display = document.getElementById('timer');
+        if(!display) return;
+        function tick() {
+            const remaining = Math.max(0, Math.ceil((endMs - Date.now()) / 1000));
+            const m = Math.floor(remaining / 60).toString().padStart(2, '0');
+            const s = (remaining % 60).toString().padStart(2, '0');
+            display.innerText = `${m}:${s}`;
+            if (remaining <= 0) {
+                clearInterval(timerInterval);
+                window.submitQuiz('timeout');
+            }
+        }
+        tick();
+        timerInterval = setInterval(tick, 1000);
+    }
+
+    try {
+        if (!localStorage.getItem('deviceId')) localStorage.setItem('deviceId', 'dev_' + Math.random().toString(36).substr(2) + Date.now());
+        deviceId = localStorage.getItem('deviceId');
+    } catch (e) { deviceId = 'dev_temp_' + Math.random().toString(36).substr(2); }
+
+    deviceFingerprint = computeDeviceFingerprint();
+
+    function clearLoginFields() {
+        const h = document.getElementById('hoTen');
+        const l = document.getElementById('lop');
+        if (h) h.value = '';
+        if (l) l.value = '';
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+        clearLoginFields();
+        readIndexedDBLock().then(idbLock => {
+            if (idbLock) markDeviceSubmittedLock(idbLock);
+        });
+        tryRestoreActiveExamSession();
+    });
+    window.addEventListener('pageshow', clearLoginFields);
+    setTimeout(clearLoginFields, 150);
+
+    prefetchScoresInBackground();
+  </script>
+  <script src="/ictspark-student-validator.js"></script>
+ </body>
+</html>
