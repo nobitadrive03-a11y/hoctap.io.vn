@@ -11,6 +11,10 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+  <!-- Firebase App & Realtime Database SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CXMQ1SFHQS"></script>
   <script>
@@ -68,7 +72,7 @@
       }
     }
 
-    /* Chỉ cho phép nhập liệu ở ô Họ tên và Lớp */
+    /* Chỉ cho phép nhập liệu ở ô Họ tên, Lớp và Mật khẩu */
     input, select, textarea {
       font-size: 16px !important;
       -webkit-user-select: text !important;
@@ -170,7 +174,8 @@
 
     #confirm-submit-modal,
     #confirm-next-modal,
-    #tab-warning-modal {
+    #tab-warning-modal,
+    #scores-password-modal {
       z-index: 9999;
     }
 
@@ -326,9 +331,31 @@
      </form>
 
      <div class="mt-5 text-center pb-4 sm:pb-0">
-         <button onclick="window.viewScoresAction()" id="view-scores-btn" type="button" class="text-red-600 font-extrabold hover:text-red-800 py-2 px-4 rounded-xl text-base sm:text-lg">🏆 Xem bảng xếp hạng</button>
+         <button onclick="window.requestScoresPassword()" id="view-scores-btn" type="button" class="text-red-600 font-extrabold hover:text-red-800 py-2 px-4 rounded-xl text-base sm:text-lg">🏆 Xem bảng xếp hạng</button>
      </div>
     </div>
+   </div>
+
+   <!-- POPUP MẬT KHẨU XEM BẢNG XẾP HẠNG (NÚT BÊN NGOÀI) -->
+   <div id="scores-password-modal" class="fixed inset-0 hidden flex items-center justify-center bg-black/70 p-4">
+       <div class="bg-white border-4 border-orange-400 rounded-3xl w-full max-w-sm shadow-2xl p-6 text-center">
+           <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-3xl shadow-sm">🔒</div>
+           <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-1.5">Xác thực quyền truy cập</h3>
+           <p class="text-slate-600 font-semibold text-sm sm:text-base mb-4">Vui lòng nhập mật khẩu để xem Bảng xếp hạng</p>
+           <form onsubmit="event.preventDefault(); window.verifyScoresPassword();" class="space-y-3">
+               <div class="relative">
+                   <input type="password" id="scores-password-input" inputmode="numeric" maxlength="20" autocomplete="off" class="w-full px-4 py-3.5 pr-12 border-2 border-gray-200 rounded-xl focus:border-orange-500 focus:ring-4 focus:ring-orange-100 outline-none text-center font-black tracking-widest text-lg" placeholder="••••••">
+                   <button type="button" onclick="window.toggleScoresPasswordVisibility()" id="toggle-pw-btn" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800 font-bold text-lg px-1.5" title="Hiện/Ẩn mật khẩu">👁️</button>
+               </div>
+               <div id="scores-password-error" class="hidden bg-red-100 border border-red-300 text-red-700 font-bold text-xs sm:text-sm py-2 px-3 rounded-xl">
+                   ❌ Mật khẩu không chính xác! Vui lòng thử lại.
+               </div>
+               <div class="flex gap-3 pt-1">
+                   <button type="button" onclick="window.closeScoresPasswordModal()" class="flex-1 py-3 bg-gray-100 text-gray-700 font-extrabold rounded-xl border border-gray-300 text-sm sm:text-base">Hủy</button>
+                   <button type="submit" class="flex-1 py-3 bg-gradient-to-r from-orange-500 to-red-600 text-white font-extrabold rounded-xl shadow-md text-sm sm:text-base">Mở BXH</button>
+               </div>
+           </form>
+       </div>
    </div>
 
    <!-- PHẦN LÀM BÀI THI -->
@@ -428,7 +455,7 @@
     <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-green-500 bg-white relative" id="result-content"></div>
    </div>
 
-   <!-- TRANG BẢNG XẾP HẠNG (KHÔNG CÓ CỘT XEM LẠI BÀI) -->
+   <!-- TRANG BẢNG XẾP HẠNG (SẮP XẾP THEO LỚP -> TÊN) -->
    <div id="scores-section" class="w-full max-w-5xl mx-auto hidden">
     <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-orange-500 bg-white w-full max-w-full relative">
 
@@ -437,7 +464,10 @@
           <button type="button" onclick="window.goHome()" class="px-3.5 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 flex items-center gap-1.5 text-sm sm:text-base">🏠 Trang chủ</button>
           <span id="scores-sync-indicator" class="hidden text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1.5 rounded-full border border-blue-200">🔄 Đang đồng bộ...</span>
       </div>
-      <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 Bảng xếp hạng</h2>
+      <div class="text-right">
+          <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 Bảng xếp hạng</h2>
+          <div class="text-xs font-bold text-slate-500 mt-0.5">Sắp xếp theo Lớp &rarr; Tên</div>
+      </div>
      </div>
 
      <div id="leaderboard-student-card" class="mb-4 sm:mb-5"></div>
@@ -465,21 +495,33 @@
  </div>
 
   <script>
-    // CẤU HÌNH KẾT NỐI CLOUDFLARE D1 QUA WORKER
-    const WORKER_D1_URL = "https://api-diem-thi.thithpttin12.workers.dev";
-    function getAutoD1QuizKey() {
-        let path = decodeURIComponent(window.location.pathname || "");
-        path = path.replace(/^\/+|\/+$/g, "").replace(/\.html?$/i, "");
-        if (path && path !== "index") {
-            return path.replace(/[^a-zA-Z0-9_-]+/g, "_");
+    // CẤU HÌNH KẾT NỐI FIREBASE REALTIME DATABASE
+    let database = null;
+    let scoresRef = null;
+    try {
+        const firebaseConfig = {
+            apiKey: "AIzaSyBQ9Pos8awlh9j041qDWTPFRsVIjF-kPnk",
+            authDomain: "hoctap-91691.firebaseapp.com",
+            databaseURL: "https://hoctap-91691-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "hoctap-91691",
+            storageBucket: "hoctap-91691.firebasestorage.app",
+            messagingSenderId: "1004553425319",
+            appId: "1:1004553425319:web:45d15cbae393f614c56682",
+            measurementId: "G-Q6X1TL9PRV"
+        };
+        if (typeof firebase !== 'undefined') {
+            if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+            database = firebase.database();
+            scoresRef = database.ref('bxh_tin_11_1');
         }
-        return "tin11_kt_tx2_bai9_14";
-    }
-    const D1_QUIZ_KEY = getAutoD1QuizKey();
-    const LOCAL_STORAGE_KEY = "local_bxh_" + D1_QUIZ_KEY;
-    const CACHE_STORAGE_KEY = "cached_bxh_" + D1_QUIZ_KEY;
-    const DEVICE_LOCK_KEY = "submitted_lock_" + D1_QUIZ_KEY;
-    const ACTIVE_SESSION_KEY = "active_exam_session_" + D1_QUIZ_KEY;
+    } catch(err) { console.error("Lỗi Firebase:", err); }
+
+    const FIREBASE_NODE_KEY = "bxh_tin_11_1";
+    const LOCAL_STORAGE_KEY = "local_" + FIREBASE_NODE_KEY;
+    const CACHE_STORAGE_KEY = "cached_" + FIREBASE_NODE_KEY;
+    const DEVICE_LOCK_KEY = "submitted_lock_" + FIREBASE_NODE_KEY;
+    const ACTIVE_SESSION_KEY = "active_exam_session_" + FIREBASE_NODE_KEY;
+    const SCORES_PASSWORD = "135135";
     const EXAM_DURATION_SECONDS = 20 * 60; // 20 phút
     const MAX_TAB_SWITCHES = 3;
 
@@ -490,6 +532,63 @@
     let isAutoSubmittingByViolation = false;
     let examEndTimeMs = 0;
     let deviceFingerprint = '';
+
+    /*================================================================================================
+      MẬT KHẨU XEM BẢNG XẾP HẠNG TỪ NÚT BÊN NGOÀI (135135)
+    =================================================================================================*/
+    window.requestScoresPassword = function() {
+        const modal = document.getElementById('scores-password-modal');
+        const input = document.getElementById('scores-password-input');
+        const err = document.getElementById('scores-password-error');
+        const toggleBtn = document.getElementById('toggle-pw-btn');
+        if (err) err.classList.add('hidden');
+        if (input) {
+            input.value = '';
+            input.type = 'password';
+        }
+        if (toggleBtn) toggleBtn.innerText = '👁️';
+        if (modal) modal.classList.remove('hidden');
+        setTimeout(() => {
+            if (input) input.focus();
+        }, 80);
+    };
+
+    window.closeScoresPasswordModal = function() {
+        const modal = document.getElementById('scores-password-modal');
+        const input = document.getElementById('scores-password-input');
+        if (input) input.value = '';
+        if (modal) modal.classList.add('hidden');
+    };
+
+    window.toggleScoresPasswordVisibility = function() {
+        const input = document.getElementById('scores-password-input');
+        const toggleBtn = document.getElementById('toggle-pw-btn');
+        if (!input) return;
+        if (input.type === 'password') {
+            input.type = 'text';
+            if (toggleBtn) toggleBtn.innerText = '🙈';
+        } else {
+            input.type = 'password';
+            if (toggleBtn) toggleBtn.innerText = '👁️';
+        }
+        input.focus();
+    };
+
+    window.verifyScoresPassword = function() {
+        const input = document.getElementById('scores-password-input');
+        const err = document.getElementById('scores-password-error');
+        const entered = input ? input.value.trim() : '';
+        if (entered === SCORES_PASSWORD) {
+            window.closeScoresPasswordModal();
+            window.viewScoresAction();
+        } else {
+            if (err) err.classList.remove('hidden');
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+        }
+    };
 
     /*================================================================================================
       CHỐNG SAO CHÉP TOÀN DIỆN (CHUỘT PHẢI, BÔI ĐEN, PHÍM TẮT)
@@ -617,7 +716,7 @@
             req.onsuccess = function(ev) {
                 const db = ev.target.result;
                 const tx = db.transaction('locks', 'readwrite');
-                tx.objectStore('locks').put({ quizKey: D1_QUIZ_KEY, ...lockObj });
+                tx.objectStore('locks').put({ quizKey: FIREBASE_NODE_KEY, ...lockObj });
             };
         } catch (e) {}
     }
@@ -636,7 +735,7 @@
                 req.onsuccess = function(ev) {
                     const db = ev.target.result;
                     const tx = db.transaction('locks', 'readonly');
-                    const getReq = tx.objectStore('locks').get(D1_QUIZ_KEY);
+                    const getReq = tx.objectStore('locks').get(FIREBASE_NODE_KEY);
                     getReq.onsuccess = () => resolve(getReq.result || null);
                     getReq.onerror = () => resolve(null);
                 };
@@ -1645,7 +1744,7 @@
     }
 
     /*================================================================================================
-      ĐỒNG BỘ DỮ LIỆU AN TOÀN VỚI CLOUDFLARE D1 QUA WORKER
+      ĐỒNG BỘ DỮ LIỆU AN TOÀN VỚI FIREBASE REALTIME DATABASE (bxh_tin_11_1)
     =================================================================================================*/
     function getLocalScores() {
         try {
@@ -1683,93 +1782,69 @@
         return Array.from(map.values());
     }
 
-    async function fetchRemoteScoresFast(timeoutMs = 5000) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), timeoutMs);
-        try {
-            const res = await fetch(`${WORKER_D1_URL}?maDe=${encodeURIComponent(D1_QUIZ_KEY)}`, {
-                method: 'GET',
-                cache: 'no-store',
-                signal: controller.signal
-            });
-            clearTimeout(timer);
-            if (!res.ok) throw new Error('HTTP_' + res.status);
-            const rows = await res.json();
-            const remoteList = Array.isArray(rows)
-                ? rows.map(row => {
-                    let extra = {};
-                    try {
-                        extra = typeof row.BAI_LAM === 'string'
-                            ? JSON.parse(row.BAI_LAM || '{}')
-                            : (row.BAI_LAM || {});
-                    } catch (e) { extra = {}; }
+    function normalizeFirebaseRow(key, row) {
+        if (!row || typeof row !== 'object') return null;
+        return {
+            id: row.id || key,
+            hoTen: row.hoTen || row.HO_TEN || '',
+            lop: row.lop || row.LOP || '',
+            maDe: row.maDe || 'de1',
+            tenDe: row.tenDe || 'Kiểm tra Tin 11 (Bài 9–14)',
+            diem: Number(row.diem !== undefined ? row.diem : (row.DIEM || 0)),
+            diemP1: row.diemP1,
+            diemP2: row.diemP2,
+            soCauDungP1: row.soCauDungP1,
+            soYDungP2: row.soYDungP2,
+            thoiGian: row.thoiGian || null,
+            ngayThiText: row.ngayThiText || row.NGAY_THI || '--/--/----',
+            deviceId: row.deviceId || '',
+            deviceFingerprint: row.deviceFingerprint || ''
+        };
+    }
 
-                    return {
-                        id: extra.recordId || ('d1_' + row.ID),
-                        d1Id: row.ID,
-                        hoTen: row.HO_TEN,
-                        lop: row.LOP,
-                        maDe: extra.maDe || 'de1',
-                        tenDe: extra.tenDe || 'Kiểm tra Tin 11 (Bài 9–14)',
-                        diem: Number(row.DIEM),
-                        diemP1: extra.diemP1,
-                        diemP2: extra.diemP2,
-                        soCauDungP1: extra.soCauDungP1,
-                        soYDungP2: extra.soYDungP2,
-                        thoiGian: extra.thoiGian || null,
-                        ngayThiText: row.NGAY_THI || '--/--/----',
-                        deviceId: extra.deviceId || '',
-                        deviceFingerprint: extra.deviceFingerprint || ''
-                    };
-                })
-                : [];
-            saveCachedRemoteScores(remoteList);
-            return remoteList;
-        } catch (err) {
-            clearTimeout(timer);
-            throw err;
+    async function fetchRemoteScoresFast(timeoutMs = 5000) {
+        if (!scoresRef) throw new Error('FIREBASE_NOT_READY');
+        const timeoutPromise = new Promise((_, reject) =>
+            setTimeout(() => reject(new Error('FIREBASE_TIMEOUT')), timeoutMs)
+        );
+        const snap = await Promise.race([scoresRef.once('value'), timeoutPromise]);
+        const val = snap ? snap.val() : null;
+        let remoteList = [];
+        if (val && typeof val === 'object') {
+            remoteList = Object.keys(val)
+                .map(k => normalizeFirebaseRow(k, val[k]))
+                .filter(item => item && item.hoTen);
         }
+        saveCachedRemoteScores(remoteList);
+        return remoteList;
     }
 
     async function pushRemoteScoreFast(recordId, payload, timeoutMs = 6000) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), timeoutMs);
-        try {
-            const res = await fetch(WORKER_D1_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    maDe: D1_QUIZ_KEY,
-                    hoTen: payload.hoTen,
-                    lop: payload.lop,
-                    diem: payload.diem,
-                    baiLam: {
-                        recordId: recordId,
-                        maDe: payload.maDe,
-                        tenDe: payload.tenDe,
-                        diemP1: payload.diemP1,
-                        diemP2: payload.diemP2,
-                        soCauDungP1: payload.soCauDungP1,
-                        soYDungP2: payload.soYDungP2,
-                        thoiGian: payload.thoiGian,
-                        deviceId: payload.deviceId,
-                        deviceFingerprint: payload.deviceFingerprint,
-                        soLanChuyenTab: payload.soLanChuyenTab || 0,
-                        submitReason: payload.submitReason || 'normal',
-                        answers: payload.answers
-                    }
-                }),
-                signal: controller.signal
-            });
-            clearTimeout(timer);
-            if (!res.ok) throw new Error('HTTP_' + res.status);
-            const data = await res.json();
-            if (!data.success) throw new Error(data.error || 'D1_SAVE_FAILED');
-            return true;
-        } catch (err) {
-            clearTimeout(timer);
-            throw err;
-        }
+        if (!scoresRef) throw new Error('FIREBASE_NOT_READY');
+        const timeoutPromise = new Promise((_, reject) =>
+            setTimeout(() => reject(new Error('FIREBASE_SAVE_TIMEOUT')), timeoutMs)
+        );
+        const firebaseRecord = {
+            id: recordId,
+            hoTen: payload.hoTen,
+            lop: payload.lop,
+            maDe: payload.maDe,
+            tenDe: payload.tenDe,
+            diem: Number(payload.diem),
+            diemP1: payload.diemP1,
+            diemP2: payload.diemP2,
+            soCauDungP1: payload.soCauDungP1,
+            soYDungP2: payload.soYDungP2,
+            thoiGian: payload.thoiGian,
+            ngayThiText: new Date().toLocaleDateString('vi-VN'),
+            deviceId: payload.deviceId,
+            deviceFingerprint: payload.deviceFingerprint,
+            soLanChuyenTab: payload.soLanChuyenTab || 0,
+            submitReason: payload.submitReason || 'normal',
+            answers: payload.answers
+        };
+        await Promise.race([scoresRef.child(recordId).set(firebaseRecord), timeoutPromise]);
+        return true;
     }
 
     function prefetchScoresInBackground() {
@@ -2166,7 +2241,7 @@
         window.submitQuiz('normal');
     };
 
-    // NỘP BÀI + LƯU CLOUDFLARE D1 + KHÓA THIẾT BỊ NGẦM
+    // NỘP BÀI + LƯU FIREBASE REALTIME DATABASE + KHÓA THIẾT BỊ NGẦM
     window.submitQuiz = function(submitReason = 'normal') {
         if (!isQuizStarted) return;
         isQuizStarted = false;
@@ -2215,7 +2290,7 @@
                     .catch(() => {});
             })
             .catch((err) => {
-                console.warn("Đồng bộ Cloudflare D1 chưa thành công:", err);
+                console.warn("Đồng bộ Firebase chưa thành công:", err);
             });
     };
 
@@ -2319,7 +2394,7 @@
     };
 
     /*================================================================================================
-      BẢNG XẾP HẠNG (KHÔNG CHO XEM LẠI BÀI LÀM)
+      BẢNG XẾP HẠNG (SẮP XẾP THEO LỚP -> SAU ĐÓ SẮP XẾP THEO TÊN)
     =================================================================================================*/
     function getVietnameseGivenName(fullName) {
         if (!fullName) return '';
@@ -2344,15 +2419,15 @@
 
         if (!tbody) return;
 
-        const sortedList = [...allScores].sort((a, b) => {
-            if (b.diem !== a.diem) return b.diem - a.diem;
-            return compareByClassAndName(a, b);
-        });
+        // Sắp xếp bảng theo Lớp -> Tên
+        const sortedList = [...allScores].sort((a, b) => compareByClassAndName(a, b));
 
+        // Tính thứ hạng theo điểm để hiển thị trên thẻ cá nhân (nếu học sinh vừa thi xong)
+        const rankByScoreList = [...allScores].sort((a, b) => b.diem - a.diem);
         const rankMap = {};
         let currentRank = 0;
         let prevScore = null;
-        sortedList.forEach((item, index) => {
+        rankByScoreList.forEach((item, index) => {
             if (prevScore === null || item.diem < prevScore) {
                 currentRank = index + 1;
                 prevScore = item.diem;
@@ -2380,7 +2455,7 @@
                             <div class="text-sm sm:text-base font-bold text-slate-600 mt-1.5">
                                 Điểm: <span class="text-emerald-600 font-black text-base sm:text-lg">${Number(myRecord.diem).toFixed(2)}</span>
                                 <span class="mx-2 text-slate-300">|</span>
-                                Hạng: <span class="text-red-600 font-black text-base sm:text-lg">${rankMap[myRecord.id]} / ${totalStudents}</span>
+                                Hạng điểm: <span class="text-red-600 font-black text-base sm:text-lg">${rankMap[myRecord.id]} / ${totalStudents}</span>
                             </div>
                         </div>
                     </div>
