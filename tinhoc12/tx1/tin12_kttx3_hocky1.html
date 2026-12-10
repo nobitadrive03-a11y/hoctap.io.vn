@@ -68,7 +68,7 @@
       }
     }
 
-    /* Chỉ cho phép nhập liệu ở ô Họ tên và Lớp */
+    /* Chỉ cho phép nhập liệu ở ô Họ tên, Lớp và Mật khẩu */
     input, select, textarea {
       font-size: 16px !important;
       -webkit-user-select: text !important;
@@ -170,7 +170,8 @@
 
     #confirm-submit-modal,
     #confirm-next-modal,
-    #tab-warning-modal {
+    #tab-warning-modal,
+    #leaderboard-pass-modal {
       z-index: 9999;
     }
 
@@ -220,7 +221,7 @@
       line-height: 1.6;
     }
 
-    /* KHỐI BLOCK SQL: NỀN XANH NHẠT, TÊN BẢNG MÀU ĐỎ, CÁC TRƯỜNG & TỪ KHÓA MÀU XANH */
+    /* KHỐI BLOCK MÃ NGUỒN */
     .code-block {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       background-color: #e0f2fe;
@@ -290,7 +291,7 @@
           <span class="text-white font-black text-3xl sm:text-4xl tracking-tighter">HS</span>
       </div>
       <h2 class="text-2xl sm:text-3xl font-black text-red-600 mb-1.5 leading-tight">KIỂM TRA TX LẦN 3<br>TIN HỌC 12.</h2>
-      <p class="sr-only">Đề kiểm tra môn Tin học 12  có phát đề ngẫu nhiên và chấm điểm tự động.</p>
+      <p class="sr-only">Đề kiểm tra môn Tin học 12 có phát đề ngẫu nhiên và chấm điểm tự động.</p>
      </div>
 
      <form id="login-form" autocomplete="off" onsubmit="event.preventDefault(); window.startQuizAction();" class="space-y-4">
@@ -326,7 +327,7 @@
      </form>
 
      <div class="mt-5 text-center pb-4 sm:pb-0">
-         <button onclick="window.viewScoresAction()" id="view-scores-btn" type="button" class="text-red-600 font-extrabold hover:text-red-800 py-2 px-4 rounded-xl text-base sm:text-lg">🏆 Xem bảng xếp hạng</button>
+         <button onclick="window.viewScoresAction()" id="view-scores-btn" type="button" class="text-red-600 font-extrabold hover:text-red-800 py-2 px-4 rounded-xl text-base sm:text-lg">🔒 Xem bảng xếp hạng</button>
      </div>
     </div>
    </div>
@@ -385,6 +386,30 @@
     </div>
    </div>
 
+   <!-- POPUP KHÓA MẬT KHẨU BẢNG XẾP HẠNG -->
+   <div id="leaderboard-pass-modal" class="fixed inset-0 hidden flex items-center justify-center bg-black/70 p-4">
+       <div class="bg-white border-4 border-orange-400 rounded-3xl w-full max-w-md shadow-2xl p-6 text-center">
+           <div class="text-5xl mb-3">🔒</div>
+           <h3 class="text-xl sm:text-2xl font-black text-slate-800 mb-1.5">Bảng xếp hạng được khóa</h3>
+           <p class="text-slate-600 font-semibold text-sm sm:text-base mb-4 leading-relaxed">
+               Vui lòng nhập mật khẩu để xem danh sách điểm các lớp.
+           </p>
+           <form onsubmit="event.preventDefault(); window.submitLeaderboardPassword();" class="space-y-3">
+               <div class="relative">
+                   <input type="password" id="leaderboard-pass-input" inputmode="numeric" maxlength="20" autocomplete="off" placeholder="Nhập mật khẩu..." class="w-full px-4 py-3.5 pr-12 border-2 border-gray-200 rounded-xl focus:border-orange-500 focus:ring-4 focus:ring-orange-100 outline-none text-center font-black text-lg tracking-widest">
+                   <button type="button" onclick="window.toggleLeaderboardPassVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-800 text-lg px-1" title="Hiện hoặc ẩn mật khẩu">👁️</button>
+               </div>
+               <div id="leaderboard-pass-error" class="hidden bg-red-100 border border-red-300 text-red-700 font-bold text-sm p-2.5 rounded-xl">
+                   ❌ Mật khẩu không chính xác! Vui lòng thử lại.
+               </div>
+               <div class="flex gap-3 pt-1">
+                   <button type="button" onclick="window.closeLeaderboardPassModal()" class="flex-1 py-3.5 bg-gray-100 text-gray-700 font-extrabold rounded-xl border border-gray-300 text-sm sm:text-base">Đóng</button>
+                   <button type="submit" class="flex-1 py-3.5 bg-gradient-to-r from-orange-500 to-red-600 text-white font-extrabold rounded-xl shadow-md text-sm sm:text-base">🔓 Mở khóa</button>
+               </div>
+           </form>
+       </div>
+   </div>
+
    <!-- POPUP CẢNH BÁO CHUYỂN TAB / RỜI MÀN HÌNH -->
    <div id="tab-warning-modal" class="fixed inset-0 hidden flex items-center justify-center bg-black/75 p-4">
        <div class="bg-white border-4 border-red-500 rounded-3xl w-full max-w-md shadow-2xl p-6 text-center">
@@ -428,7 +453,7 @@
     <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-green-500 bg-white relative" id="result-content"></div>
    </div>
 
-   <!-- TRANG BẢNG XẾP HẠNG (KHÔNG CÓ CỘT XEM LẠI BÀI) -->
+   <!-- TRANG BẢNG XẾP HẠNG (SẮP XẾP THEO LỚP -> THEO TÊN, ĐÃ KHÓA MẬT KHẨU) -->
    <div id="scores-section" class="w-full max-w-5xl mx-auto hidden">
     <div class="glass-card rounded-none sm:rounded-3xl p-4 sm:p-8 border-t-8 border-orange-500 bg-white w-full max-w-full relative">
 
@@ -437,10 +462,23 @@
           <button type="button" onclick="window.goHome()" class="px-3.5 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 flex items-center gap-1.5 text-sm sm:text-base">🏠 Trang chủ</button>
           <span id="scores-sync-indicator" class="hidden text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1.5 rounded-full border border-blue-200">🔄 Đang đồng bộ...</span>
       </div>
-      <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 Bảng xếp hạng</h2>
+      <h2 class="text-xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-600">🏆 Bảng điểm theo Lớp</h2>
      </div>
 
      <div id="leaderboard-student-card" class="mb-4 sm:mb-5"></div>
+
+     <!-- BỘ LỌC THEO LỚP & THỐNG KÊ SĨ SỐ -->
+     <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+         <div class="flex items-center gap-2">
+             <label for="scores-class-filter" class="text-xs sm:text-sm font-extrabold text-slate-700 whitespace-nowrap">🏫 Lọc lớp:</label>
+             <select id="scores-class-filter" onchange="window.renderScores()" class="px-3 py-1.5 bg-white border-2 border-blue-200 rounded-xl font-extrabold text-blue-700 text-sm outline-none focus:border-blue-500">
+                 <option value="ALL">Tất cả các lớp</option>
+             </select>
+         </div>
+         <div id="scores-count-badge" class="text-xs sm:text-sm font-extrabold text-slate-600 bg-white px-3 py-1.5 rounded-xl border border-slate-200">
+             Tổng: 0 học sinh
+         </div>
+     </div>
 
      <div class="sm:hidden text-xs font-bold text-slate-400 text-right mb-1.5">← Vuốt ngang bảng để xem đầy đủ →</div>
      <div class="overflow-x-auto table-scroll-touch rounded-xl border border-slate-200 shadow-inner bg-white/60 w-full">
@@ -482,9 +520,11 @@
     const ACTIVE_SESSION_KEY = "active_exam_session_" + D1_QUIZ_KEY;
     const EXAM_DURATION_SECONDS = 20 * 60; // 20 phút
     const MAX_TAB_SWITCHES = 3;
+    const LEADERBOARD_PASSWORD = "135135";
 
     let currentIdx = 0;
     let isQuizStarted = false;
+    let isLeaderboardUnlocked = false;
     let tabSwitchCount = 0;
     let lastBlurTimestamp = 0;
     let isAutoSubmittingByViolation = false;
@@ -837,7 +877,7 @@
     });
 
     /*================================================================================================
-      DANH MỤC CÁC BÀI HỌC ĐỂ GỢI Ý ÔN TẬP TẠI NHÀ (BÀI 9 – BÀI 14 TIN HỌC 11)
+      DANH MỤC CÁC BÀI HỌC ĐỂ GỢI Ý ÔN TẬP TẠI NHÀ (BÀI 7 – BÀI 14 TIN HỌC 12)
     =================================================================================================*/
     const LESSON_GUIDE = {
         "bai7": {
@@ -883,7 +923,7 @@
     };
 
     /*================================================================================================
-      NGÂN HÀNG 2 ĐỀ KIỂM TRA CHÍNH XÁC 100% TỪ FILE ĐỀ KIỂM TRA TIN HỌC 11 (BÀI 9 – BÀI 14)
+      NGÂN HÀNG 2 ĐỀ KIỂM TRA CHÍNH XÁC 100% TỪ FILE ĐỀ KIỂM TRA TIN HỌC 12 (BÀI 7 – BÀI 14)
     =================================================================================================*/
     const de1_data = [
         {
@@ -1671,7 +1711,7 @@
         {
                 "id": "d2_II_2",
                 "type": "tf_cluster",
-                "context": "Cho đoạn mã HTML thiết kế bảng lịch trực nhật lớp và liên kết như sau:<div class=\"code-block\"><span class=\"hl-tag\">&lt;table</span> <span class=\"hl-attr\">border</span>=<span class=\"hl-str\">&quot;1&quot;</span><span class=\"hl-tag\">&gt;</span>\n    <span class=\"hl-tag\">&lt;tr</span><span class=\"hl-tag\">&gt;</span>\n        <span class=\"hl-tag\">&lt;th</span><span class=\"hl-tag\">&gt;</span>Buổi<span class=\"hl-tag\">&lt;/th&gt;</span>\n        <span class=\"hl-tag\">&lt;th</span><span class=\"hl-tag\">&gt;</span>Tổ trực<span class=\"hl-tag\">&lt;/th&gt;</span>\n        <span class=\"hl-tag\">&lt;th</span><span class=\"hl-tag\">&gt;</span>Nhiệm vụ chính<span class=\"hl-tag\">&lt;/th&gt;</span>\n    <span class=\"hl-tag\">&lt;/tr&gt;</span>\n    <span class=\"hl-tag\">&lt;tr</span><span class=\"hl-tag\">&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span> <span class=\"hl-attr\">rowspan</span>=<span class=\"hl-str\">&quot;2&quot;</span><span class=\"hl-tag\">&gt;</span>Thứ Hai<span class=\"hl-tag\">&lt;/td&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span><span class=\"hl-tag\">&gt;</span>Tổ 1<span class=\"hl-tag\">&lt;/td&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span><span class=\"hl-tag\">&gt;</span>Quét lớp và lau bảng<span class=\"hl-tag\">&lt;/td&gt;</span>\n    <span class=\"hl-tag\">&lt;/tr&gt;</span>\n    <span class=\"hl-tag\">&lt;tr</span><span class=\"hl-tag\">&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span><span class=\"hl-tag\">&gt;</span>Tổ 2<span class=\"hl-tag\">&lt;/td&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span><span class=\"hl-tag\">&gt;</span>Chăm sóc bồn hoa<span class=\"hl-tag\">&lt;/td&gt;</span>\n    <span class=\"hl-tag\">&lt;/tr&gt;</span>\n<span class=\"hl-tag\">&lt;/table&gt;</span>\n<span class=\"hl-tag\">&lt;p</span><span class=\"hl-tag\">&gt;</span>Xem phân công chi tiết tại <span class=\"hl-tag\">&lt;a</span> <span class=\"hl-attr\">href</span>=<span class=\"hl-str\">&quot;phancong.html&quot;</span><span class=\"hl-tag\">&gt;</span>Bảng phân công<span class=\"hl-tag\">&lt;/a&gt;</span>.<span class=\"hl-tag\">&lt;/p&gt;</span></div>",
+                "context": "Cho đoạn mã HTML thiết kế bảng lịch trực nhật lớp và liên kết như sau:<div class=\"code-block\"><span class=\"hl-tag\">&lt;table</span> <span class=\"hl-attr\">border</span>=<span class=\"hl-str\">&quot;1&quot;</span><span class=\"hl-tag\">&gt;</span>\n    <span class=\"hl-tag\">&lt;tr</span><span class=\"hl-tag\">&gt;</span>\n        <span class=\"hl-tag\">&lt;th</span><span class=\"hl-tag\">&gt;</span>Buổi<span class=\"hl-tag\">&lt;/th&gt;</span>\n        <span class=\"hl-tag\">&lt;th</span><span class=\"hl-tag\">&gt;</span>Tổ trực<span class=\"hl-tag\">&lt;/th&gt;</span>\n        <span class=\"hl-tag\">&lt;th</span><span class=\"hl-tag\">&gt;</span>Nhiệm vụ chính<span class=\"hl-tag\">&lt;/th&gt;</span>\n    <span class=\"hl-tag\">&lt;/tr&gt;</span>\n    <span class=\"hl-tag\">&lt;tr</span><span class=\"hl-tag\">&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span> <span class=\"hl-attr\">rowspan</span>=<span class=\"hl-str\">&quot;2&quot;</span><span class=\"hl-tag\">&gt;</span>Thứ Hai<span class=\"hl-tag\">&lt;/td&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span><span class=\"hl-tag\">&gt;</span>Tổ 1<span class=\"hl-tag\">&lt;/td&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span><span class=\"hl-tag\">&gt;</span>Quét lớp và lau bảng<span class=\"hl-tag\">&lt;/td&gt;</span>\n    <span class=\"hl-tag\">&lt;/tr&gt;</span>\n    <span class=\"hl-tag\">&lt;tr</span><span class=\"hl-tag\">&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span><span class=\"hl-tag\">&gt;</span>Tổ 2<span class=\"hl-tag\">&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span><span class=\"hl-tag\">&gt;</span>Chăm sóc bồn hoa<span class=\"hl-tag\">&lt;/td&gt;</span>\n    <span class=\"hl-tag\">&lt;/tr&gt;</span>\n<span class=\"hl-tag\">&lt;/table&gt;</span>\n<span class=\"hl-tag\">&lt;p</span><span class=\"hl-tag\">&gt;</span>Xem phân công chi tiết tại <span class=\"hl-tag\">&lt;a</span> <span class=\"hl-attr\">href</span>=<span class=\"hl-str\">&quot;phancong.html&quot;</span><span class=\"hl-tag\">&gt;</span>Bảng phân công<span class=\"hl-tag\">&lt;/a&gt;</span>.<span class=\"hl-tag\">&lt;/p&gt;</span></div>",
                 "items": [
                         {
                                 "id": "a",
@@ -2185,9 +2225,65 @@
         }
     };
 
-    // MỞ BẢNG XẾP HẠNG
+    /*================================================================================================
+      KHÓA MẬT KHẨU BẢNG XẾP HẠNG (MẬT KHẨU: 135135)
+    =================================================================================================*/
+    window.openLeaderboardPassModal = function() {
+        const modal = document.getElementById('leaderboard-pass-modal');
+        const input = document.getElementById('leaderboard-pass-input');
+        const err = document.getElementById('leaderboard-pass-error');
+        if (err) err.classList.add('hidden');
+        if (input) {
+            input.type = 'password';
+            input.value = '';
+        }
+        if (modal) modal.classList.remove('hidden');
+        setTimeout(() => {
+            if (input) input.focus();
+        }, 80);
+    };
+
+    window.closeLeaderboardPassModal = function() {
+        const modal = document.getElementById('leaderboard-pass-modal');
+        if (modal) modal.classList.add('hidden');
+    };
+
+    window.toggleLeaderboardPassVisibility = function() {
+        const input = document.getElementById('leaderboard-pass-input');
+        if (!input) return;
+        input.type = (input.type === 'password') ? 'text' : 'password';
+        input.focus();
+    };
+
+    window.submitLeaderboardPassword = function() {
+        const input = document.getElementById('leaderboard-pass-input');
+        const err = document.getElementById('leaderboard-pass-error');
+        const entered = input ? input.value.trim() : '';
+        if (entered === LEADERBOARD_PASSWORD) {
+            isLeaderboardUnlocked = true;
+            window.closeLeaderboardPassModal();
+            window.openScoresScreen();
+        } else {
+            if (err) err.classList.remove('hidden');
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+        }
+    };
+
     window.viewScoresAction = function() {
+        if (!isLeaderboardUnlocked) {
+            window.openLeaderboardPassModal();
+            return;
+        }
+        window.openScoresScreen();
+    };
+
+    window.openScoresScreen = function() {
         allScores = mergeScoreLists(allScores.length ? allScores : getCachedRemoteScores(), getLocalScores());
+        const classFilter = document.getElementById('scores-class-filter');
+        if (classFilter) classFilter.value = 'ALL';
         window.renderScores();
         showSection('scores');
 
@@ -2215,6 +2311,8 @@
         if(errDiv) errDiv.classList.add('hidden');
         clearInterval(timerInterval);
         isQuizStarted = false;
+        isLeaderboardUnlocked = false;
+        window.closeLeaderboardPassModal();
         showSection('login');
     };
 
@@ -2583,13 +2681,13 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button type="button" onclick="window.viewScoresAction()" class="w-full py-3.5 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">🏆 Xem Bảng xếp hạng</button>
+            <button type="button" onclick="window.viewScoresAction()" class="w-full py-3.5 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">🔒 Xem Bảng xếp hạng</button>
             <button type="button" onclick="window.goHome()" class="w-full py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 rounded-xl font-extrabold shadow-sm text-base sm:text-lg">🏠 Quay về Trang chủ</button>
         </div>`;
     };
 
     /*================================================================================================
-      BẢNG XẾP HẠNG (KHÔNG CHO XEM LẠI BÀI LÀM)
+      BẢNG XẾP HẠNG (SẮP XẾP THEO LỚP -> SAU ĐÓ THEO TÊN)
     =================================================================================================*/
     function getVietnameseGivenName(fullName) {
         if (!fullName) return '';
@@ -2604,17 +2702,22 @@
         const givenB = getVietnameseGivenName(b.hoTen);
         const givenCmp = givenA.localeCompare(givenB, 'vi', { sensitivity: 'base' });
         if (givenCmp !== 0) return givenCmp;
-        return (a.hoTen || '').localeCompare(b.hoTen || '', 'vi', { sensitivity: 'base' });
+        const fullCmp = (a.hoTen || '').localeCompare(b.hoTen || '', 'vi', { sensitivity: 'base' });
+        if (fullCmp !== 0) return fullCmp;
+        return (a.thoiGian || '').localeCompare(b.thoiGian || '');
     }
 
     window.renderScores = function() {
         const tbody = document.getElementById('scores-tbody');
         const noScore = document.getElementById('no-scores');
         const studentCard = document.getElementById('leaderboard-student-card');
+        const classFilterEl = document.getElementById('scores-class-filter');
+        const countBadgeEl = document.getElementById('scores-count-badge');
 
         if (!tbody) return;
 
-        const sortedList = [...allScores].sort((a, b) => {
+        // Tính thứ hạng theo điểm để hiển thị thông tin tổng quan nếu cần
+        const rankByScoreList = [...allScores].sort((a, b) => {
             if (b.diem !== a.diem) return b.diem - a.diem;
             return compareByClassAndName(a, b);
         });
@@ -2622,13 +2725,49 @@
         const rankMap = {};
         let currentRank = 0;
         let prevScore = null;
-        sortedList.forEach((item, index) => {
+        rankByScoreList.forEach((item, index) => {
             if (prevScore === null || item.diem < prevScore) {
                 currentRank = index + 1;
                 prevScore = item.diem;
             }
             rankMap[item.id] = currentRank;
         });
+
+        // Sắp xếp danh sách chính theo LỚP trước, sau đó theo TÊN
+        const sortedList = [...allScores].sort(compareByClassAndName);
+
+        // Cập nhật danh sách các lớp trong bộ lọc
+        let selectedClass = 'ALL';
+        if (classFilterEl) {
+            selectedClass = classFilterEl.value || 'ALL';
+            const uniqueClasses = Array.from(
+                new Set(sortedList.map(item => (item.lop || '').trim().toUpperCase()).filter(Boolean))
+            ).sort((a, b) => a.localeCompare(b, 'vi', { numeric: true, sensitivity: 'base' }));
+
+            const optionsHtml = [
+                `<option value="ALL">Tất cả các lớp (${sortedList.length})</option>`,
+                ...uniqueClasses.map(cls => {
+                    const cnt = sortedList.filter(s => (s.lop || '').trim().toUpperCase() === cls).length;
+                    return `<option value="${cls}">Lớp ${cls} (${cnt})</option>`;
+                })
+            ].join('');
+
+            classFilterEl.innerHTML = optionsHtml;
+            if (selectedClass !== 'ALL' && uniqueClasses.includes(selectedClass)) {
+                classFilterEl.value = selectedClass;
+            } else {
+                selectedClass = 'ALL';
+                classFilterEl.value = 'ALL';
+            }
+        }
+
+        const displayList = selectedClass === 'ALL'
+            ? sortedList
+            : sortedList.filter(s => (s.lop || '').trim().toUpperCase() === selectedClass);
+
+        if (countBadgeEl) {
+            countBadgeEl.innerText = `Hiển thị: ${displayList.length} học sinh`;
+        }
 
         if (studentCard) {
             let myRecord = null;
@@ -2645,12 +2784,12 @@
                 studentCard.innerHTML = `
                     <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-pink-50 via-rose-50 to-orange-50 border-2 border-pink-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
                         <div>
-                            <div class="text-xs font-extrabold text-pink-600 uppercase tracking-wider">👤 Học sinh thi</div>
+                            <div class="text-xs font-extrabold text-pink-600 uppercase tracking-wider">👤 Học sinh thi trên thiết bị này</div>
                             <div class="text-lg sm:text-2xl font-black text-slate-800 mt-0.5 leading-snug break-words">${myRecord.hoTen} <span class="text-blue-600 whitespace-nowrap">(${myRecord.lop})</span></div>
                             <div class="text-sm sm:text-base font-bold text-slate-600 mt-1.5">
                                 Điểm: <span class="text-emerald-600 font-black text-base sm:text-lg">${Number(myRecord.diem).toFixed(2)}</span>
                                 <span class="mx-2 text-slate-300">|</span>
-                                Hạng: <span class="text-red-600 font-black text-base sm:text-lg">${rankMap[myRecord.id]} / ${totalStudents}</span>
+                                Hạng điểm: <span class="text-red-600 font-black text-base sm:text-lg">${rankMap[myRecord.id]} / ${totalStudents}</span>
                             </div>
                         </div>
                     </div>
@@ -2660,14 +2799,14 @@
             }
         }
 
-        if (sortedList.length === 0) {
+        if (displayList.length === 0) {
             tbody.innerHTML = '';
             if (noScore) noScore.classList.remove('hidden');
             return;
         }
         if (noScore) noScore.classList.add('hidden');
 
-        tbody.innerHTML = sortedList.map((s, idx) => {
+        tbody.innerHTML = displayList.map((s, idx) => {
             const isMine = (s.id === lastSubmittedId) || (s.deviceId === deviceId) || (deviceFingerprint && s.deviceFingerprint === deviceFingerprint);
             const dateDisplay = s.thoiGian
                 ? new Date(s.thoiGian).toLocaleDateString('vi-VN')
