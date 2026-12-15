@@ -722,7 +722,22 @@
         return null;
     }
 
-    async function findExistingAttempt(studentNameNorm, studentClassNorm, scoresList) {
+    function normalizeNameForCompare(str) {
+        return removeVietnameseTones((str || '').normalize('NFC'))
+            .replace(/[^a-z0-9\s]/g, ' ')
+            .trim()
+            .replace(/\s+/g, ' ');
+    }
+
+    function normalizeClassForCompare(str) {
+        return (str || '')
+            .normalize('NFC')
+            .toUpperCase()
+            .replace(/[^0-9A-Z]/g, '')
+            .replace(/([A-Z])0+([1-9])/g, '$1$2'); // Chuẩn hóa 12A02 -> 12A2
+    }
+
+    async function findExistingAttempt(studentNameRaw, studentClassRaw, scoresList) {
         const localLock = getLocalDeviceLockSync();
         if (localLock) return localLock;
 
@@ -731,6 +746,9 @@
             markDeviceSubmittedLock(idbLock);
             return idbLock;
         }
+
+        const targetNameNoTone = normalizeNameForCompare(studentNameRaw);
+        const targetClassNorm = normalizeClassForCompare(studentClassRaw);
 
         const list = Array.isArray(scoresList) ? scoresList : [];
         for (const rec of list) {
@@ -741,10 +759,10 @@
             if (deviceId && rec.deviceId && rec.deviceId === deviceId) {
                 return rec;
             }
-            if (studentNameNorm && studentClassNorm) {
-                const rName = (rec.hoTen || '').trim().replace(/\s+/g, ' ').toLowerCase();
-                const rClass = (rec.lop || '').trim().replace(/\s+/g, '').toUpperCase();
-                if (rName === studentNameNorm && rClass === studentClassNorm) {
+            if (targetNameNoTone && targetClassNorm) {
+                const rNameNoTone = normalizeNameForCompare(rec.hoTen);
+                const rClassNorm = normalizeClassForCompare(rec.lop);
+                if (rNameNoTone === targetNameNoTone && rClassNorm === targetClassNorm) {
                     return rec;
                 }
             }
@@ -2127,10 +2145,18 @@
             }
 
             try {
-                const latestRemote = await fetchRemoteScoresFast(4000);
+                const latestRemote = await fetchRemoteScoresFast(6000);
                 allScores = mergeScoreLists(latestRemote, getLocalScores());
             } catch (e) {
-                allScores = mergeScoreLists(allScores, getLocalScores());
+                if (errDiv) {
+                    errDiv.innerText = "⚠️ Không thể kết nối máy chủ để kiểm tra lượt thi! Vui lòng kiểm tra lại mạng Internet và thử lại.";
+                    errDiv.classList.remove('hidden');
+                }
+                if (startBtn) {
+                    startBtn.disabled = false;
+                    startBtn.innerText = "🚀 BẮT ĐẦU LÀM BÀI";
+                }
+                return;
             }
 
             const existingAttempt = await findExistingAttempt(
@@ -2877,6 +2903,6 @@
 
     prefetchScoresInBackground();
   </script>
-  <script src="/ictspark-student-validator.js"></script>
+  <script src="/ictspark-student-validator.js?v=2.1"></script>
  </body>
 </html>
