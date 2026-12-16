@@ -536,7 +536,7 @@
     const ACTIVE_SESSION_KEY = "active_exam_session_" + FIREBASE_NODE;
     const EXAM_DURATION_SECONDS = 20 * 60; // 20 phút
     const MAX_TAB_SWITCHES = 3;
-    const MAX_EXAM_ATTEMPTS = 2;
+    const MAX_EXAM_ATTEMPTS = Infinity; // Không giới hạn số lần làm bài
     const LEADERBOARD_PASSWORD = "135135";
 
     let currentIdx = 0;
@@ -705,44 +705,10 @@
     }
 
     function markDeviceSubmittedLock(info, attemptCountOverride) {
-        const existingLocal = getLocalDeviceLockSync();
-        const prevCount = existingLocal ? Number(existingLocal.attemptCount || 1) : 0;
-        const resolvedCount = attemptCountOverride !== undefined
-            ? Math.max(Number(attemptCountOverride) || 1, prevCount)
-            : Math.max(Number(info && info.attemptCount) || 1, prevCount);
-
-        const lockData = {
-            hoTen: (info && info.hoTen) || '',
-            lop: (info && info.lop) || '',
-            diem: (info && info.diem !== undefined) ? Number(info.diem).toFixed(2) : '',
-            attemptCount: resolvedCount,
-            deviceId: deviceId,
-            deviceFingerprint: deviceFingerprint,
-            lockedAt: new Date().toISOString()
-        };
-        try {
-            localStorage.setItem(DEVICE_LOCK_KEY, JSON.stringify(lockData));
-        } catch (e) {}
-        try {
-            document.cookie = `${DEVICE_LOCK_KEY}=${encodeURIComponent(JSON.stringify({ hoTen: lockData.hoTen, lop: lockData.lop, diem: lockData.diem, attemptCount: lockData.attemptCount }))}; max-age=31536000; path=/; SameSite=Lax`;
-        } catch (e) {}
-        saveIndexedDBLock(lockData);
+        // Đã tắt khóa thiết bị để cho phép làm bài không giới hạn số lần
     }
 
     function getLocalDeviceLockSync() {
-        try {
-            const raw = localStorage.getItem(DEVICE_LOCK_KEY);
-            if (raw) return JSON.parse(raw);
-        } catch (e) {}
-        try {
-            const cookies = document.cookie.split(';');
-            for (const c of cookies) {
-                const [k, v] = c.trim().split('=');
-                if (k === DEVICE_LOCK_KEY && v) {
-                    return JSON.parse(decodeURIComponent(v));
-                }
-            }
-        } catch (e) {}
         return null;
     }
 
@@ -762,48 +728,7 @@
     }
 
     async function findExistingAttempt(studentNameRaw, studentClassRaw, scoresList) {
-        const localLock = getLocalDeviceLockSync();
-        const idbLock = await readIndexedDBLock();
-
-        const localCount = localLock ? Number(localLock.attemptCount || 1) : 0;
-        const idbCount = idbLock ? Number(idbLock.attemptCount || 1) : 0;
-        if (idbLock && idbCount > localCount) {
-            markDeviceSubmittedLock(idbLock, idbCount);
-        }
-
-        const targetNameNoTone = normalizeNameForCompare(studentNameRaw);
-        const targetClassNorm = normalizeClassForCompare(studentClassRaw);
-
-        const list = Array.isArray(scoresList) ? scoresList : [];
-        let remoteDeviceCount = 0;
-        let remoteStudentCount = 0;
-        let lastMatchedRec = localLock || idbLock || null;
-
-        for (const rec of list) {
-            if (!rec) continue;
-            const sameDevice = (deviceFingerprint && rec.deviceFingerprint && rec.deviceFingerprint === deviceFingerprint)
-                || (deviceId && rec.deviceId && rec.deviceId === deviceId);
-            if (sameDevice) {
-                remoteDeviceCount++;
-                lastMatchedRec = rec;
-            }
-            if (targetNameNoTone && targetClassNorm) {
-                const rNameNoTone = normalizeNameForCompare(rec.hoTen);
-                const rClassNorm = normalizeClassForCompare(rec.lop);
-                if (rNameNoTone === targetNameNoTone && rClassNorm === targetClassNorm) {
-                    remoteStudentCount++;
-                    lastMatchedRec = rec;
-                }
-            }
-        }
-
-        const deviceAttemptCount = Math.max(localCount, idbCount, remoteDeviceCount);
-        const totalAttemptCount = Math.max(deviceAttemptCount, remoteStudentCount);
-
-        if (totalAttemptCount >= MAX_EXAM_ATTEMPTS) {
-            return { ...(lastMatchedRec || {}), attemptCount: totalAttemptCount, deviceAttemptCount };
-        }
-        return null;
+        return null; // Không giới hạn số lần làm bài
     }
 
     /*================================================================================================
@@ -2127,7 +2052,7 @@
             .catch(() => {});
     }
 
-    // BẮT ĐẦU BÀI THI (GIỚI HẠN TỐI ĐA 2 LẦN LÀM BÀI / THIẾT BỊ)
+    // BẮT ĐẦU BÀI THI (KHÔNG GIỚI HẠN SỐ LẦN LÀM BÀI)
     window.startQuizAction = async function() {
         const startBtn = document.getElementById('start-btn');
         try {
@@ -2148,45 +2073,6 @@
 
             if (document.activeElement && document.activeElement.blur) {
                 document.activeElement.blur();
-            }
-
-            if (startBtn) {
-                startBtn.disabled = true;
-                startBtn.innerText = "⏳ Đang kiểm tra điều kiện dự thi...";
-            }
-
-            try {
-                const latestRemote = await fetchRemoteScoresFast(6000);
-                allScores = mergeScoreLists(latestRemote, getLocalScores());
-            } catch (e) {
-                if (errDiv) {
-                    errDiv.innerText = "⚠️ Không thể kết nối máy chủ để kiểm tra lượt thi! Vui lòng kiểm tra lại mạng Internet và thử lại.";
-                    errDiv.classList.remove('hidden');
-                }
-                if (startBtn) {
-                    startBtn.disabled = false;
-                    startBtn.innerText = "🚀 BẮT ĐẦU LÀM BÀI";
-                }
-                return;
-            }
-
-            const existingAttempt = await findExistingAttempt(
-                check.hoTen.toLowerCase(),
-                check.lop.toUpperCase(),
-                allScores
-            );
-
-            if (existingAttempt) {
-                markDeviceSubmittedLock(existingAttempt, existingAttempt.attemptCount);
-                if (errDiv) {
-                    errDiv.innerText = `⚠️ Em đã hoàn thành đủ ${MAX_EXAM_ATTEMPTS} lượt làm bài kiểm tra này rồi! Mỗi học sinh chỉ được làm tối đa 0${MAX_EXAM_ATTEMPTS} lần.`;
-                    errDiv.classList.remove('hidden');
-                }
-                if (startBtn) {
-                    startBtn.disabled = false;
-                    startBtn.innerText = "🚀 BẮT ĐẦU LÀM BÀI";
-                }
-                return;
             }
 
             const maDe = Math.random() < 0.5 ? 'de1' : 'de2';
@@ -2609,10 +2495,7 @@
         lastSubmittedId = recordId;
         saveLocalScore(recordWithId);
         allScores = mergeScoreLists(allScores, [recordWithId]);
-        const prevLockInfo = getLocalDeviceLockSync();
-        const prevLockCount = prevLockInfo ? Number(prevLockInfo.attemptCount || 1) : 0;
-        const remoteSameDeviceCount = allScores.filter(s => s && ((deviceFingerprint && s.deviceFingerprint === deviceFingerprint) || (deviceId && s.deviceId === deviceId))).length;
-        markDeviceSubmittedLock(recordWithId, Math.max(prevLockCount + 1, remoteSameDeviceCount));
+        // Không khóa thiết bị sau khi nộp bài
 
         window.showModalResult(scoreStr, result, submitReason);
 
