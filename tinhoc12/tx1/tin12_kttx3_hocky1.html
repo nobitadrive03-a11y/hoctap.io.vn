@@ -536,7 +536,7 @@
     const ACTIVE_SESSION_KEY = "active_exam_session_" + FIREBASE_NODE;
     const EXAM_DURATION_SECONDS = 20 * 60; // 20 phút
     const MAX_TAB_SWITCHES = 3;
-    const MAX_EXAM_ATTEMPTS = Infinity; // Không giới hạn số lần làm bài
+    const MAX_EXAM_ATTEMPTS = 1; // Chỉ cho phép mỗi học sinh & mỗi máy làm 01 lần duy nhất (riêng bài thi này)
     const LEADERBOARD_PASSWORD = "135135";
 
     let currentIdx = 0;
@@ -705,10 +705,42 @@
     }
 
     function markDeviceSubmittedLock(info, attemptCountOverride) {
-        // Đã tắt khóa thiết bị để cho phép làm bài không giới hạn số lần
+        const lockData = {
+            quizKey: D1_QUIZ_KEY,
+            hoTen: (info && info.hoTen) || '',
+            lop: (info && info.lop) || '',
+            diem: (info && info.diem !== undefined) ? Number(info.diem).toFixed(2) : '',
+            deviceId: deviceId,
+            deviceFingerprint: deviceFingerprint,
+            attemptCount: attemptCountOverride || 1,
+            lockedAt: new Date().toISOString()
+        };
+        try {
+            localStorage.setItem(DEVICE_LOCK_KEY, JSON.stringify(lockData));
+        } catch (e) {}
+        try {
+            document.cookie = `${DEVICE_LOCK_KEY}=${encodeURIComponent(JSON.stringify({ hoTen: lockData.hoTen, lop: lockData.lop, diem: lockData.diem }))}; max-age=31536000; path=/; SameSite=Lax`;
+        } catch (e) {}
+        saveIndexedDBLock(lockData);
     }
 
     function getLocalDeviceLockSync() {
+        try {
+            const raw = localStorage.getItem(DEVICE_LOCK_KEY);
+            if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        try {
+            const cookies = document.cookie.split(';');
+            for (const c of cookies) {
+                const idx = c.indexOf('=');
+                if (idx === -1) continue;
+                const k = c.slice(0, idx).trim();
+                const v = c.slice(idx + 1).trim();
+                if (k === DEVICE_LOCK_KEY && v) {
+                    return JSON.parse(decodeURIComponent(v));
+                }
+            }
+        } catch (e) {}
         return null;
     }
 
@@ -728,7 +760,42 @@
     }
 
     async function findExistingAttempt(studentNameRaw, studentClassRaw, scoresList) {
-        return null; // Không giới hạn số lần làm bài
+        // 1. Kiểm tra khóa cục bộ riêng cho bài thi này (localStorage & Cookie)
+        const localLock = getLocalDeviceLockSync();
+        if (localLock) return localLock;
+
+        // 2. Kiểm tra khóa IndexedDB riêng theo quizKey của bài thi này
+        const idbLock = await readIndexedDBLock();
+        if (idbLock) {
+            markDeviceSubmittedLock(idbLock, Number(idbLock.attemptCount || 1));
+            return idbLock;
+        }
+
+        // 3. Kiểm tra dữ liệu trên Firebase (riêng node của bài thi này):
+        //    - Chặn theo dấu vân tay thiết bị (kể cả khi mở tab ẩn danh)
+        //    - Chặn theo mã thiết bị (deviceId)
+        //    - Chặn theo Họ tên + Lớp (kể cả khi đổi máy khác)
+        const targetNameNoTone = normalizeNameForCompare(studentNameRaw);
+        const targetClassNorm = normalizeClassForCompare(studentClassRaw);
+
+        const list = Array.isArray(scoresList) ? scoresList : [];
+        for (const rec of list) {
+            if (!rec) continue;
+            if (deviceFingerprint && rec.deviceFingerprint && rec.deviceFingerprint === deviceFingerprint) {
+                return rec;
+            }
+            if (deviceId && rec.deviceId && rec.deviceId === deviceId) {
+                return rec;
+            }
+            if (targetNameNoTone && targetClassNorm) {
+                const rNameNoTone = normalizeNameForCompare(rec.hoTen);
+                const rClassNorm = normalizeClassForCompare(rec.lop);
+                if (rNameNoTone === targetNameNoTone && rClassNorm === targetClassNorm) {
+                    return rec;
+                }
+            }
+        }
+        return null;
     }
 
     /*================================================================================================
@@ -2052,7 +2119,7 @@
             .catch(() => {});
     }
 
-    // BẮT ĐẦU BÀI THI (KHÔNG GIỚI HẠN SỐ LẦN LÀM BÀI)
+    // BẮT ĐẦU BÀI THI (KIỂM TRA KHÓA 1 LẦN DUY NHẤT CHO BÀI THI NÀY: MỖI HỌC SINH & MỖI MÁY KỂ CẢ TAB ẨN DANH)
     window.startQuizAction = async function() {
         const startBtn = document.getElementById('start-btn');
         try {
@@ -2073,6 +2140,45 @@
 
             if (document.activeElement && document.activeElement.blur) {
                 document.activeElement.blur();
+            }
+
+            if (startBtn) {
+                startBtn.disabled = true;
+                startBtn.innerText = "⏳ Đang kiểm tra điều kiện dự thi...";
+            }
+
+            try {
+                const latestRemote = await fetchRemoteScoresFast(6000);
+                allScores = mergeScoreLists(latestRemote, getLocalScores());
+            } catch (e) {
+                if (errDiv) {
+                    errDiv.innerText = "⚠️ Không thể kết nối máy chủ để kiểm tra lượt thi! Vui lòng kiểm tra lại mạng Internet và thử lại.";
+                    errDiv.classList.remove('hidden');
+                }
+                if (startBtn) {
+                    startBtn.disabled = false;
+                    startBtn.innerText = "🚀 BẮT ĐẦU LÀM BÀI";
+                }
+                return;
+            }
+
+            const existingAttempt = await findExistingAttempt(
+                check.hoTen,
+                check.lop,
+                allScores
+            );
+
+            if (existingAttempt) {
+                markDeviceSubmittedLock(existingAttempt);
+                if (errDiv) {
+                    errDiv.innerText = "⚠️ Em hoặc thiết bị này đã hoàn thành bài kiểm tra này rồi! Mỗi học sinh và mỗi máy chỉ được làm bài 01 lần.";
+                    errDiv.classList.remove('hidden');
+                }
+                if (startBtn) {
+                    startBtn.disabled = false;
+                    startBtn.innerText = "🚀 BẮT ĐẦU LÀM BÀI";
+                }
+                return;
             }
 
             const maDe = Math.random() < 0.5 ? 'de1' : 'de2';
@@ -2495,19 +2601,26 @@
         lastSubmittedId = recordId;
         saveLocalScore(recordWithId);
         allScores = mergeScoreLists(allScores, [recordWithId]);
-        // Không khóa thiết bị sau khi nộp bài
+        markDeviceSubmittedLock(recordWithId, 1);
 
         window.showModalResult(scoreStr, result, submitReason);
 
-        pushRemoteScoreFast(recordId, recordPayload, 6000)
-            .then(() => {
-                fetchRemoteScoresFast(5000)
-                    .then(remoteList => { allScores = mergeScoreLists(remoteList, getLocalScores()); })
-                    .catch(() => {});
-            })
-            .catch((err) => {
-                console.warn("Đồng bộ Firebase chưa thành công:", err);
-            });
+        (async function syncScoreWithRetry(maxAttempts = 3) {
+            for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+                try {
+                    await pushRemoteScoreFast(recordId, recordPayload, 6000);
+                    fetchRemoteScoresFast(5000)
+                        .then(remoteList => { allScores = mergeScoreLists(remoteList, getLocalScores()); })
+                        .catch(() => {});
+                    return;
+                } catch (err) {
+                    console.warn(`Đồng bộ Firebase lần ${attempt} chưa thành công:`, err);
+                    if (attempt < maxAttempts) {
+                        await new Promise(r => setTimeout(r, 1500));
+                    }
+                }
+            }
+        })();
     };
 
     // HIỂN THỊ KẾT QUẢ: CHỈ ĐIỂM, CÂU SAI VÀ BÀI CẦN LUYỆN TẬP TẠI NHÀ
