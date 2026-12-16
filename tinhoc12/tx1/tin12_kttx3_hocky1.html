@@ -536,6 +536,7 @@
     const ACTIVE_SESSION_KEY = "active_exam_session_" + FIREBASE_NODE;
     const EXAM_DURATION_SECONDS = 20 * 60; // 20 phút
     const MAX_TAB_SWITCHES = 3;
+    const MAX_EXAM_ATTEMPTS = 2;
     const LEADERBOARD_PASSWORD = "135135";
 
     let currentIdx = 0;
@@ -703,11 +704,18 @@
         });
     }
 
-    function markDeviceSubmittedLock(info) {
+    function markDeviceSubmittedLock(info, attemptCountOverride) {
+        const existingLocal = getLocalDeviceLockSync();
+        const prevCount = existingLocal ? Number(existingLocal.attemptCount || 1) : 0;
+        const resolvedCount = attemptCountOverride !== undefined
+            ? Math.max(Number(attemptCountOverride) || 1, prevCount)
+            : Math.max(Number(info && info.attemptCount) || 1, prevCount);
+
         const lockData = {
-            hoTen: info.hoTen || '',
-            lop: info.lop || '',
-            diem: info.diem !== undefined ? Number(info.diem).toFixed(2) : '',
+            hoTen: (info && info.hoTen) || '',
+            lop: (info && info.lop) || '',
+            diem: (info && info.diem !== undefined) ? Number(info.diem).toFixed(2) : '',
+            attemptCount: resolvedCount,
             deviceId: deviceId,
             deviceFingerprint: deviceFingerprint,
             lockedAt: new Date().toISOString()
@@ -716,7 +724,7 @@
             localStorage.setItem(DEVICE_LOCK_KEY, JSON.stringify(lockData));
         } catch (e) {}
         try {
-            document.cookie = `${DEVICE_LOCK_KEY}=${encodeURIComponent(JSON.stringify({ hoTen: lockData.hoTen, lop: lockData.lop, diem: lockData.diem }))}; max-age=31536000; path=/; SameSite=Lax`;
+            document.cookie = `${DEVICE_LOCK_KEY}=${encodeURIComponent(JSON.stringify({ hoTen: lockData.hoTen, lop: lockData.lop, diem: lockData.diem, attemptCount: lockData.attemptCount }))}; max-age=31536000; path=/; SameSite=Lax`;
         } catch (e) {}
         saveIndexedDBLock(lockData);
     }
@@ -755,33 +763,45 @@
 
     async function findExistingAttempt(studentNameRaw, studentClassRaw, scoresList) {
         const localLock = getLocalDeviceLockSync();
-        if (localLock) return localLock;
-
         const idbLock = await readIndexedDBLock();
-        if (idbLock) {
-            markDeviceSubmittedLock(idbLock);
-            return idbLock;
+
+        const localCount = localLock ? Number(localLock.attemptCount || 1) : 0;
+        const idbCount = idbLock ? Number(idbLock.attemptCount || 1) : 0;
+        if (idbLock && idbCount > localCount) {
+            markDeviceSubmittedLock(idbLock, idbCount);
         }
 
         const targetNameNoTone = normalizeNameForCompare(studentNameRaw);
         const targetClassNorm = normalizeClassForCompare(studentClassRaw);
 
         const list = Array.isArray(scoresList) ? scoresList : [];
+        let remoteDeviceCount = 0;
+        let remoteStudentCount = 0;
+        let lastMatchedRec = localLock || idbLock || null;
+
         for (const rec of list) {
             if (!rec) continue;
-            if (deviceFingerprint && rec.deviceFingerprint && rec.deviceFingerprint === deviceFingerprint) {
-                return rec;
-            }
-            if (deviceId && rec.deviceId && rec.deviceId === deviceId) {
-                return rec;
+            const sameDevice = (deviceFingerprint && rec.deviceFingerprint && rec.deviceFingerprint === deviceFingerprint)
+                || (deviceId && rec.deviceId && rec.deviceId === deviceId);
+            if (sameDevice) {
+                remoteDeviceCount++;
+                lastMatchedRec = rec;
             }
             if (targetNameNoTone && targetClassNorm) {
                 const rNameNoTone = normalizeNameForCompare(rec.hoTen);
                 const rClassNorm = normalizeClassForCompare(rec.lop);
                 if (rNameNoTone === targetNameNoTone && rClassNorm === targetClassNorm) {
-                    return rec;
+                    remoteStudentCount++;
+                    lastMatchedRec = rec;
                 }
             }
+        }
+
+        const deviceAttemptCount = Math.max(localCount, idbCount, remoteDeviceCount);
+        const totalAttemptCount = Math.max(deviceAttemptCount, remoteStudentCount);
+
+        if (totalAttemptCount >= MAX_EXAM_ATTEMPTS) {
+            return { ...(lastMatchedRec || {}), attemptCount: totalAttemptCount, deviceAttemptCount };
         }
         return null;
     }
@@ -2097,7 +2117,7 @@
             .then(remoteList => {
                 allScores = mergeScoreLists(remoteList, getLocalScores());
                 findExistingAttempt('', '', allScores).then(existing => {
-                    if (existing) markDeviceSubmittedLock(existing);
+                    if (existing) markDeviceSubmittedLock(existing, existing.attemptCount);
                 });
                 const scoresSection = document.getElementById('scores-section');
                 if (scoresSection && !scoresSection.classList.contains('hidden')) {
@@ -2107,7 +2127,7 @@
             .catch(() => {});
     }
 
-    // BẮT ĐẦU BÀI THI (KIỂM TRA NGẦM KHÓA THIẾT BỊ 1 LẦN DUY NHẤT KỂ CẢ TAB ẨN DANH)
+    // BẮT ĐẦU BÀI THI (GIỚI HẠN TỐI ĐA 2 LẦN LÀM BÀI / THIẾT BỊ)
     window.startQuizAction = async function() {
         const startBtn = document.getElementById('start-btn');
         try {
@@ -2157,9 +2177,9 @@
             );
 
             if (existingAttempt) {
-                markDeviceSubmittedLock(existingAttempt);
+                markDeviceSubmittedLock(existingAttempt, existingAttempt.attemptCount);
                 if (errDiv) {
-                    errDiv.innerText = "⚠️ Em đã hoàn thành bài kiểm tra này rồi! Mỗi học sinh chỉ được làm bài 01 lần.";
+                    errDiv.innerText = `⚠️ Em đã hoàn thành đủ ${MAX_EXAM_ATTEMPTS} lượt làm bài kiểm tra này rồi! Mỗi học sinh chỉ được làm tối đa 0${MAX_EXAM_ATTEMPTS} lần.`;
                     errDiv.classList.remove('hidden');
                 }
                 if (startBtn) {
@@ -2589,7 +2609,10 @@
         lastSubmittedId = recordId;
         saveLocalScore(recordWithId);
         allScores = mergeScoreLists(allScores, [recordWithId]);
-        markDeviceSubmittedLock(recordWithId);
+        const prevLockInfo = getLocalDeviceLockSync();
+        const prevLockCount = prevLockInfo ? Number(prevLockInfo.attemptCount || 1) : 0;
+        const remoteSameDeviceCount = allScores.filter(s => s && ((deviceFingerprint && s.deviceFingerprint === deviceFingerprint) || (deviceId && s.deviceId === deviceId))).length;
+        markDeviceSubmittedLock(recordWithId, Math.max(prevLockCount + 1, remoteSameDeviceCount));
 
         window.showModalResult(scoreStr, result, submitReason);
 
@@ -2885,7 +2908,7 @@
     window.addEventListener('DOMContentLoaded', function() {
         clearLoginFields();
         readIndexedDBLock().then(idbLock => {
-            if (idbLock) markDeviceSubmittedLock(idbLock);
+            if (idbLock) markDeviceSubmittedLock(idbLock, Number(idbLock.attemptCount || 1));
         });
         tryRestoreActiveExamSession();
     });
