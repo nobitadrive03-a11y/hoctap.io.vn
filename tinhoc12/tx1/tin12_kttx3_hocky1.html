@@ -9,6 +9,9 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Đề kiểm tra môn Tin học 12 (Bài 7 đến Bài 14) có trộn đề, trộn đáp án và chấm điểm tự động.">
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Firebase SDK (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Google tag (gtag.js) -->
@@ -503,21 +506,34 @@
  </div>
 
   <script>
-    // CẤU HÌNH KẾT NỐI CLOUDFLARE D1 QUA WORKER
-    const WORKER_D1_URL = "https://api-diem-thi.thithpttin12.workers.dev";
-    function getAutoD1QuizKey() {
-        let path = decodeURIComponent(window.location.pathname || "");
-        path = path.replace(/^\/+|\/+$/g, "").replace(/\.html?$/i, "");
-        if (path && path !== "index") {
-            return path.replace(/[^a-zA-Z0-9_-]+/g, "_");
+    // CẤU HÌNH KẾT NỐI FIREBASE REALTIME DATABASE
+    let database = null;
+    let scoresRef = null;
+    const FIREBASE_NODE = 'bxh_tx_12_11';
+
+    try {
+        const firebaseConfig = {
+            apiKey: "AIzaSyBQ9Pos8awlh9j041qDWTPFRsVIjF-kPnk",
+            authDomain: "hoctap-91691.firebaseapp.com",
+            databaseURL: "https://hoctap-91691-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "hoctap-91691",
+            storageBucket: "hoctap-91691.firebasestorage.app",
+            messagingSenderId: "1004553425319",
+            appId: "1:1004553425319:web:45d15cbae393f614c56682",
+            measurementId: "G-Q6X1TL9PRV"
+        };
+        if (typeof firebase !== 'undefined') {
+            if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+            database = firebase.database();
+            scoresRef = database.ref(FIREBASE_NODE);
         }
-        return "tin12_kt_bai7_14";
-    }
-    const D1_QUIZ_KEY = getAutoD1QuizKey();
-    const LOCAL_STORAGE_KEY = "local_bxh_" + D1_QUIZ_KEY;
-    const CACHE_STORAGE_KEY = "cached_bxh_" + D1_QUIZ_KEY;
-    const DEVICE_LOCK_KEY = "submitted_lock_" + D1_QUIZ_KEY;
-    const ACTIVE_SESSION_KEY = "active_exam_session_" + D1_QUIZ_KEY;
+    } catch(err) { console.error("Lỗi Firebase:", err); }
+
+    const D1_QUIZ_KEY = FIREBASE_NODE;
+    const LOCAL_STORAGE_KEY = "local_bxh_" + FIREBASE_NODE;
+    const CACHE_STORAGE_KEY = "cached_bxh_" + FIREBASE_NODE;
+    const DEVICE_LOCK_KEY = "submitted_lock_" + FIREBASE_NODE;
+    const ACTIVE_SESSION_KEY = "active_exam_session_" + FIREBASE_NODE;
     const EXAM_DURATION_SECONDS = 20 * 60; // 20 phút
     const MAX_TAB_SWITCHES = 3;
     const LEADERBOARD_PASSWORD = "135135";
@@ -1973,7 +1989,7 @@
     }
 
     /*================================================================================================
-      ĐỒNG BỘ DỮ LIỆU AN TOÀN VỚI CLOUDFLARE D1 QUA WORKER
+      ĐỒNG BỘ DỮ LIỆU AN TOÀN VỚI FIREBASE REALTIME DATABASE
     =================================================================================================*/
     function getLocalScores() {
         try {
@@ -2012,92 +2028,67 @@
     }
 
     async function fetchRemoteScoresFast(timeoutMs = 5000) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), timeoutMs);
-        try {
-            const res = await fetch(`${WORKER_D1_URL}?maDe=${encodeURIComponent(D1_QUIZ_KEY)}`, {
-                method: 'GET',
-                cache: 'no-store',
-                signal: controller.signal
-            });
-            clearTimeout(timer);
-            if (!res.ok) throw new Error('HTTP_' + res.status);
-            const rows = await res.json();
-            const remoteList = Array.isArray(rows)
-                ? rows.map(row => {
-                    let extra = {};
-                    try {
-                        extra = typeof row.BAI_LAM === 'string'
-                            ? JSON.parse(row.BAI_LAM || '{}')
-                            : (row.BAI_LAM || {});
-                    } catch (e) { extra = {}; }
-
-                    return {
-                        id: extra.recordId || ('d1_' + row.ID),
-                        d1Id: row.ID,
-                        hoTen: row.HO_TEN,
-                        lop: row.LOP,
-                        maDe: extra.maDe || 'de1',
-                        tenDe: extra.tenDe || 'Kiểm tra Tin 12 (Bài 7–14)',
-                        diem: Number(row.DIEM),
-                        diemP1: extra.diemP1,
-                        diemP2: extra.diemP2,
-                        soCauDungP1: extra.soCauDungP1,
-                        soYDungP2: extra.soYDungP2,
-                        thoiGian: extra.thoiGian || null,
-                        ngayThiText: row.NGAY_THI || '--/--/----',
-                        deviceId: extra.deviceId || '',
-                        deviceFingerprint: extra.deviceFingerprint || ''
-                    };
-                })
-                : [];
+        if (!scoresRef) throw new Error('FIREBASE_NOT_INITIALIZED');
+        const timeoutPromise = new Promise((_, reject) =>
+            setTimeout(() => reject(new Error('FIREBASE_TIMEOUT')), timeoutMs)
+        );
+        const fetchPromise = scoresRef.once('value').then(snapshot => {
+            const val = snapshot.val();
+            const remoteList = [];
+            if (val && typeof val === 'object') {
+                Object.keys(val).forEach(key => {
+                    const row = val[key];
+                    if (!row) return;
+                    remoteList.push({
+                        id: row.id || key,
+                        hoTen: row.hoTen || '',
+                        lop: row.lop || '',
+                        maDe: row.maDe || 'de1',
+                        tenDe: row.tenDe || 'Kiểm tra Tin 12 (Bài 7–14)',
+                        diem: Number(row.diem || 0),
+                        diemP1: row.diemP1,
+                        diemP2: row.diemP2,
+                        soCauDungP1: row.soCauDungP1,
+                        soYDungP2: row.soYDungP2,
+                        thoiGian: row.thoiGian || null,
+                        ngayThiText: row.ngayThiText || '--/--/----',
+                        deviceId: row.deviceId || '',
+                        deviceFingerprint: row.deviceFingerprint || ''
+                    });
+                });
+            }
             saveCachedRemoteScores(remoteList);
             return remoteList;
-        } catch (err) {
-            clearTimeout(timer);
-            throw err;
-        }
+        });
+        return Promise.race([fetchPromise, timeoutPromise]);
     }
 
     async function pushRemoteScoreFast(recordId, payload, timeoutMs = 6000) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), timeoutMs);
-        try {
-            const res = await fetch(WORKER_D1_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    maDe: D1_QUIZ_KEY,
-                    hoTen: payload.hoTen,
-                    lop: payload.lop,
-                    diem: payload.diem,
-                    baiLam: {
-                        recordId: recordId,
-                        maDe: payload.maDe,
-                        tenDe: payload.tenDe,
-                        diemP1: payload.diemP1,
-                        diemP2: payload.diemP2,
-                        soCauDungP1: payload.soCauDungP1,
-                        soYDungP2: payload.soYDungP2,
-                        thoiGian: payload.thoiGian,
-                        deviceId: payload.deviceId,
-                        deviceFingerprint: payload.deviceFingerprint,
-                        soLanChuyenTab: payload.soLanChuyenTab || 0,
-                        submitReason: payload.submitReason || 'normal',
-                        answers: payload.answers
-                    }
-                }),
-                signal: controller.signal
-            });
-            clearTimeout(timer);
-            if (!res.ok) throw new Error('HTTP_' + res.status);
-            const data = await res.json();
-            if (!data.success) throw new Error(data.error || 'D1_SAVE_FAILED');
-            return true;
-        } catch (err) {
-            clearTimeout(timer);
-            throw err;
-        }
+        if (!scoresRef) throw new Error('FIREBASE_NOT_INITIALIZED');
+        const timeoutPromise = new Promise((_, reject) =>
+            setTimeout(() => reject(new Error('FIREBASE_TIMEOUT')), timeoutMs)
+        );
+        const dataToSave = {
+            id: recordId,
+            hoTen: payload.hoTen,
+            lop: payload.lop,
+            maDe: payload.maDe,
+            tenDe: payload.tenDe,
+            diem: payload.diem,
+            diemP1: payload.diemP1,
+            diemP2: payload.diemP2,
+            soCauDungP1: payload.soCauDungP1,
+            soYDungP2: payload.soYDungP2,
+            thoiGian: payload.thoiGian,
+            ngayThiText: new Date().toLocaleDateString('vi-VN'),
+            deviceId: payload.deviceId,
+            deviceFingerprint: payload.deviceFingerprint,
+            soLanChuyenTab: payload.soLanChuyenTab || 0,
+            submitReason: payload.submitReason || 'normal',
+            answers: payload.answers || {}
+        };
+        const pushPromise = scoresRef.child(recordId).set(dataToSave).then(() => true);
+        return Promise.race([pushPromise, timeoutPromise]);
     }
 
     function prefetchScoresInBackground() {
@@ -2560,7 +2551,7 @@
         window.submitQuiz('normal');
     };
 
-    // NỘP BÀI + LƯU CLOUDFLARE D1 + KHÓA THIẾT BỊ NGẦM
+    // NỘP BÀI + LƯU FIREBASE + KHÓA THIẾT BỊ NGẦM
     window.submitQuiz = function(submitReason = 'normal') {
         if (!isQuizStarted) return;
         isQuizStarted = false;
@@ -2609,7 +2600,7 @@
                     .catch(() => {});
             })
             .catch((err) => {
-                console.warn("Đồng bộ Cloudflare D1 chưa thành công:", err);
+                console.warn("Đồng bộ Firebase chưa thành công:", err);
             });
     };
 
