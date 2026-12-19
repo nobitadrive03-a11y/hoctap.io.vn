@@ -294,6 +294,9 @@
           <span class="text-white font-black text-3xl sm:text-4xl tracking-tighter">HS</span>
       </div>
       <h2 class="text-2xl sm:text-3xl font-black text-red-600 mb-1.5 leading-tight">KIỂM TRA TX LẦN 3<br>TIN HỌC 12.</h2>
+      <div class="inline-block mt-1 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 font-extrabold text-xs sm:text-sm">
+          📌 Mỗi học sinh được làm tối đa 2 lần
+      </div>
       <p class="sr-only">Đề kiểm tra môn Tin học 12 có phát đề ngẫu nhiên và chấm điểm tự động.</p>
      </div>
 
@@ -324,6 +327,7 @@
         </div>
       </div>
 
+      <div id="login-info-banner" class="hidden bg-emerald-50 border-2 border-emerald-300 text-emerald-800 font-bold text-sm p-3.5 rounded-xl text-center shadow-sm leading-snug"></div>
       <div id="login-error" class="hidden bg-red-100 border-2 border-red-300 text-red-700 font-bold text-sm p-3.5 rounded-xl text-center shadow-sm leading-snug"></div>
 
       <button type="submit" id="start-btn" class="w-full py-4 mt-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-extrabold rounded-2xl shadow-xl text-lg sm:text-xl tracking-wide"> 🚀 BẮT ĐẦU LÀM BÀI </button>
@@ -470,13 +474,22 @@
 
      <div id="leaderboard-student-card" class="mb-4 sm:mb-5"></div>
 
-     <!-- BỘ LỌC THEO LỚP & THỐNG KÊ SĨ SỐ -->
+     <!-- BỘ LỌC THEO LỚP, CHẾ ĐỘ XEM & THỐNG KÊ SĨ SỐ -->
      <div class="mb-3.5 flex flex-wrap items-center justify-between gap-2.5 bg-slate-50 p-3 rounded-2xl border border-slate-200">
-         <div class="flex items-center gap-2">
-             <label for="scores-class-filter" class="text-xs sm:text-sm font-extrabold text-slate-700 whitespace-nowrap">🏫 Lọc lớp:</label>
-             <select id="scores-class-filter" onchange="window.renderScores()" class="px-3 py-1.5 bg-white border-2 border-blue-200 rounded-xl font-extrabold text-blue-700 text-sm outline-none focus:border-blue-500">
-                 <option value="ALL">Tất cả các lớp</option>
-             </select>
+         <div class="flex flex-wrap items-center gap-2.5">
+             <div class="flex items-center gap-2">
+                 <label for="scores-class-filter" class="text-xs sm:text-sm font-extrabold text-slate-700 whitespace-nowrap">🏫 Lọc lớp:</label>
+                 <select id="scores-class-filter" onchange="window.renderScores()" class="px-3 py-1.5 bg-white border-2 border-blue-200 rounded-xl font-extrabold text-blue-700 text-sm outline-none focus:border-blue-500">
+                     <option value="ALL">Tất cả các lớp</option>
+                 </select>
+             </div>
+             <div class="flex items-center gap-2">
+                 <label for="scores-view-mode" class="text-xs sm:text-sm font-extrabold text-slate-700 whitespace-nowrap">📋 Chế độ:</label>
+                 <select id="scores-view-mode" onchange="window.renderScores()" class="px-3 py-1.5 bg-white border-2 border-orange-200 rounded-xl font-extrabold text-orange-700 text-sm outline-none focus:border-orange-500">
+                     <option value="BEST">Điểm cao nhất mỗi HS</option>
+                     <option value="ALL">Tất cả các lượt thi</option>
+                 </select>
+             </div>
          </div>
          <div id="scores-count-badge" class="text-xs sm:text-sm font-extrabold text-slate-600 bg-white px-3 py-1.5 rounded-xl border border-slate-200">
              Tổng: 0 học sinh
@@ -491,6 +504,7 @@
          <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">STT</th>
          <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Lớp</th>
          <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-left font-extrabold">Họ và tên</th>
+         <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Lần thi</th>
          <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Điểm</th>
          <th class="px-3 sm:px-4 py-3.5 sm:py-4 text-center font-extrabold">Ngày thi</th>
         </tr>
@@ -532,11 +546,11 @@
     const D1_QUIZ_KEY = FIREBASE_NODE;
     const LOCAL_STORAGE_KEY = "local_bxh_" + FIREBASE_NODE;
     const CACHE_STORAGE_KEY = "cached_bxh_" + FIREBASE_NODE;
-    const DEVICE_LOCK_KEY = "submitted_lock_" + FIREBASE_NODE;
+    const LEGACY_DEVICE_LOCK_KEY = "submitted_lock_" + FIREBASE_NODE;
     const ACTIVE_SESSION_KEY = "active_exam_session_" + FIREBASE_NODE;
     const EXAM_DURATION_SECONDS = 20 * 60; // 20 phút
     const MAX_TAB_SWITCHES = 3;
-    const MAX_EXAM_ATTEMPTS = 1; // Chỉ cho phép mỗi học sinh & mỗi máy làm 01 lần duy nhất (riêng bài thi này)
+    const MAX_EXAM_ATTEMPTS = 2; // Cho phép mỗi học sinh làm tối đa 02 lần
     const LEADERBOARD_PASSWORD = "135135";
 
     let currentIdx = 0;
@@ -546,7 +560,6 @@
     let lastBlurTimestamp = 0;
     let isAutoSubmittingByViolation = false;
     let examEndTimeMs = 0;
-    let deviceFingerprint = '';
 
     /*================================================================================================
       CHỐNG SAO CHÉP TOÀN DIỆN (CHUỘT PHẢI, BÔI ĐEN, PHÍM TẮT)
@@ -593,96 +606,18 @@
     });
 
     /*================================================================================================
-      NHẬN DIỆN THIẾT BỊ ĐA TẦNG (CHẶN LÀM LẠI LẦN 2 KỂ CẢ KHI MỞ TAB ẨN DANH)
+      DỌN DẸP KHÓA THIẾT BỊ CŨ (KHẮC PHỤC LỖI BÁO OAN DO TRÙNG FINGERPRINT / KHÓA CHUNG MÁY)
+      & ĐẾM SỐ LƯỢT THI CHÍNH XÁC THEO TỪNG HỌC SINH (HỌ TÊN + LỚP)
     =================================================================================================*/
-    function simpleHashStr(str) {
-        let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
-        for (let i = 0; i < str.length; i++) {
-            const ch = str.charCodeAt(i);
-            h1 = Math.imul(h1 ^ ch, 2654435761);
-            h2 = Math.imul(h2 ^ ch, 1597334677);
-        }
-        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-        return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
-    }
-
-    function computeDeviceFingerprint() {
+    function clearLegacyDeviceLocks() {
         try {
-            const signals = [];
-            signals.push(navigator.userAgent || '');
-            signals.push(navigator.platform || '');
-            signals.push(navigator.language || '');
-            signals.push((navigator.languages || []).join(','));
-            signals.push(String(navigator.hardwareConcurrency || ''));
-            signals.push(String(navigator.deviceMemory || ''));
-            signals.push(String(navigator.maxTouchPoints || ''));
-            signals.push(`${screen.width}x${screen.height}x${screen.colorDepth}x${window.devicePixelRatio || 1}`);
-            try {
-                signals.push(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
-            } catch (e) {}
-
-            // Canvas 2D Fingerprint
-            try {
-                const canvas = document.createElement('canvas');
-                canvas.width = 240;
-                canvas.height = 60;
-                const ctx = canvas.getContext('2d');
-                if (ctx) {
-                    ctx.textBaseline = 'top';
-                    ctx.font = '14px Arial';
-                    ctx.fillStyle = '#f60';
-                    ctx.fillRect(10, 10, 80, 30);
-                    ctx.fillStyle = '#069';
-                    ctx.fillText('ICTSpark_Tin12_HS_2026', 14, 16);
-                    ctx.strokeStyle = 'rgba(102, 204, 0, 0.7)';
-                    ctx.arc(120, 30, 18, 0, Math.PI * 2, true);
-                    ctx.stroke();
-                    signals.push(canvas.toDataURL());
-                }
-            } catch (e) {}
-
-            // WebGL GPU Fingerprint
-            try {
-                const glCanvas = document.createElement('canvas');
-                const gl = glCanvas.getContext('webgl') || glCanvas.getContext('experimental-webgl');
-                if (gl) {
-                    const dbgInfo = gl.getExtension('WEBGL_debug_renderer_info');
-                    if (dbgInfo) {
-                        signals.push(gl.getParameter(dbgInfo.UNMASKED_VENDOR_WEBGL) || '');
-                        signals.push(gl.getParameter(dbgInfo.UNMASKED_RENDERER_WEBGL) || '');
-                    }
-                }
-            } catch (e) {}
-
-            return 'fp_' + simpleHashStr(signals.join('||'));
-        } catch (e) {
-            return 'fp_fallback_' + simpleHashStr((navigator.userAgent || '') + screen.width + 'x' + screen.height);
-        }
-    }
-
-    function saveIndexedDBLock(lockObj) {
-        try {
-            if (!window.indexedDB) return;
-            const req = indexedDB.open('ictspark_exam_guard_db', 1);
-            req.onupgradeneeded = function(ev) {
-                const db = ev.target.result;
-                if (!db.objectStoreNames.contains('locks')) {
-                    db.createObjectStore('locks', { keyPath: 'quizKey' });
-                }
-            };
-            req.onsuccess = function(ev) {
-                const db = ev.target.result;
-                const tx = db.transaction('locks', 'readwrite');
-                tx.objectStore('locks').put({ quizKey: D1_QUIZ_KEY, ...lockObj });
-            };
+            localStorage.removeItem(LEGACY_DEVICE_LOCK_KEY);
         } catch (e) {}
-    }
-
-    function readIndexedDBLock() {
-        return new Promise((resolve) => {
-            try {
-                if (!window.indexedDB) return resolve(null);
+        try {
+            document.cookie = `${LEGACY_DEVICE_LOCK_KEY}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax`;
+        } catch (e) {}
+        try {
+            if (window.indexedDB) {
                 const req = indexedDB.open('ictspark_exam_guard_db', 1);
                 req.onupgradeneeded = function(ev) {
                     const db = ev.target.result;
@@ -691,57 +626,14 @@
                     }
                 };
                 req.onsuccess = function(ev) {
-                    const db = ev.target.result;
-                    const tx = db.transaction('locks', 'readonly');
-                    const getReq = tx.objectStore('locks').get(D1_QUIZ_KEY);
-                    getReq.onsuccess = () => resolve(getReq.result || null);
-                    getReq.onerror = () => resolve(null);
+                    try {
+                        const db = ev.target.result;
+                        const tx = db.transaction('locks', 'readwrite');
+                        tx.objectStore('locks').delete(D1_QUIZ_KEY);
+                    } catch (err) {}
                 };
-                req.onerror = () => resolve(null);
-            } catch (e) {
-                resolve(null);
-            }
-        });
-    }
-
-    function markDeviceSubmittedLock(info, attemptCountOverride) {
-        const lockData = {
-            quizKey: D1_QUIZ_KEY,
-            hoTen: (info && info.hoTen) || '',
-            lop: (info && info.lop) || '',
-            diem: (info && info.diem !== undefined) ? Number(info.diem).toFixed(2) : '',
-            deviceId: deviceId,
-            deviceFingerprint: deviceFingerprint,
-            attemptCount: attemptCountOverride || 1,
-            lockedAt: new Date().toISOString()
-        };
-        try {
-            localStorage.setItem(DEVICE_LOCK_KEY, JSON.stringify(lockData));
-        } catch (e) {}
-        try {
-            document.cookie = `${DEVICE_LOCK_KEY}=${encodeURIComponent(JSON.stringify({ hoTen: lockData.hoTen, lop: lockData.lop, diem: lockData.diem }))}; max-age=31536000; path=/; SameSite=Lax`;
-        } catch (e) {}
-        saveIndexedDBLock(lockData);
-    }
-
-    function getLocalDeviceLockSync() {
-        try {
-            const raw = localStorage.getItem(DEVICE_LOCK_KEY);
-            if (raw) return JSON.parse(raw);
-        } catch (e) {}
-        try {
-            const cookies = document.cookie.split(';');
-            for (const c of cookies) {
-                const idx = c.indexOf('=');
-                if (idx === -1) continue;
-                const k = c.slice(0, idx).trim();
-                const v = c.slice(idx + 1).trim();
-                if (k === DEVICE_LOCK_KEY && v) {
-                    return JSON.parse(decodeURIComponent(v));
-                }
             }
         } catch (e) {}
-        return null;
     }
 
     function normalizeNameForCompare(str) {
@@ -759,43 +651,24 @@
             .replace(/([A-Z])0+([1-9])/g, '$1$2'); // Chuẩn hóa 12A02 -> 12A2
     }
 
-    async function findExistingAttempt(studentNameRaw, studentClassRaw, scoresList) {
-        // 1. Kiểm tra khóa cục bộ riêng cho bài thi này (localStorage & Cookie)
-        const localLock = getLocalDeviceLockSync();
-        if (localLock) return localLock;
+    function getStudentKey(hoTen, lop) {
+        return `${normalizeNameForCompare(hoTen)}||${normalizeClassForCompare(lop)}`;
+    }
 
-        // 2. Kiểm tra khóa IndexedDB riêng theo quizKey của bài thi này
-        const idbLock = await readIndexedDBLock();
-        if (idbLock) {
-            markDeviceSubmittedLock(idbLock, Number(idbLock.attemptCount || 1));
-            return idbLock;
-        }
-
-        // 3. Kiểm tra dữ liệu trên Firebase (riêng node của bài thi này):
-        //    - Chặn theo dấu vân tay thiết bị (kể cả khi mở tab ẩn danh)
-        //    - Chặn theo mã thiết bị (deviceId)
-        //    - Chặn theo Họ tên + Lớp (kể cả khi đổi máy khác)
+    function getStudentAttempts(studentNameRaw, studentClassRaw, scoresList) {
         const targetNameNoTone = normalizeNameForCompare(studentNameRaw);
         const targetClassNorm = normalizeClassForCompare(studentClassRaw);
+        if (!targetNameNoTone || !targetClassNorm) return [];
 
         const list = Array.isArray(scoresList) ? scoresList : [];
-        for (const rec of list) {
-            if (!rec) continue;
-            if (deviceFingerprint && rec.deviceFingerprint && rec.deviceFingerprint === deviceFingerprint) {
-                return rec;
-            }
-            if (deviceId && rec.deviceId && rec.deviceId === deviceId) {
-                return rec;
-            }
-            if (targetNameNoTone && targetClassNorm) {
+        return list
+            .filter(rec => {
+                if (!rec) return false;
                 const rNameNoTone = normalizeNameForCompare(rec.hoTen);
                 const rClassNorm = normalizeClassForCompare(rec.lop);
-                if (rNameNoTone === targetNameNoTone && rClassNorm === targetClassNorm) {
-                    return rec;
-                }
-            }
-        }
-        return null;
+                return rNameNoTone === targetNameNoTone && rClassNorm === targetClassNorm;
+            })
+            .sort((a, b) => (a.thoiGian || '').localeCompare(b.thoiGian || ''));
     }
 
     /*================================================================================================
@@ -832,6 +705,7 @@
             }
             const remainingSec = Math.floor((sess.examEndTimeMs - Date.now()) / 1000);
             currentStudent = sess.currentStudent;
+            if (!currentStudent.lanThi) currentStudent.lanThi = 1;
             currentQuestions = sess.currentQuestions;
             currentIdx = Math.min(Math.max(0, sess.currentIdx || 0), currentQuestions.length - 1);
             userAnswers = sess.userAnswers || {};
@@ -843,7 +717,7 @@
             const titleEl = document.getElementById('quiz-title');
             const infoEl = document.getElementById('student-info');
             if (titleEl) titleEl.innerText = "Kiểm tra Tin học 12";
-            if (infoEl) infoEl.innerText = `${currentStudent.hoTen} • Lớp ${currentStudent.lop}`;
+            if (infoEl) infoEl.innerText = `${currentStudent.hoTen} • Lớp ${currentStudent.lop} • Lần ${currentStudent.lanThi}/${MAX_EXAM_ATTEMPTS}`;
             updateTabWarningBadgeUI();
 
             if (remainingSec <= 0 || tabSwitchCount >= MAX_TAB_SWITCHES) {
@@ -1757,7 +1631,7 @@
         {
                 "id": "d2_II_2",
                 "type": "tf_cluster",
-                "context": "Cho đoạn mã HTML thiết kế bảng lịch trực nhật lớp và liên kết như sau:<div class=\"code-block\"><span class=\"hl-tag\">&lt;table</span> <span class=\"hl-attr\">border</span>=<span class=\"hl-str\">&quot;1&quot;</span><span class=\"hl-tag\">&gt;</span>\n    <span class=\"hl-tag\">&lt;tr</span><span class=\"hl-tag\">&gt;</span>\n        <span class=\"hl-tag\">&lt;th</span><span class=\"hl-tag\">&gt;</span>Buổi<span class=\"hl-tag\">&lt;/th&gt;</span>\n        <span class=\"hl-tag\">&lt;th</span><span class=\"hl-tag\">&gt;</span>Tổ trực<span class=\"hl-tag\">&lt;/th&gt;</span>\n        <span class=\"hl-tag\">&lt;th</span><span class=\"hl-tag\">&gt;</span>Nhiệm vụ chính<span class=\"hl-tag\">&lt;/th&gt;</span>\n    <span class=\"hl-tag\">&lt;/tr&gt;</span>\n    <span class=\"hl-tag\">&lt;tr</span><span class=\"hl-tag\">&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span> <span class=\"hl-attr\">rowspan</span>=<span class=\"hl-str\">&quot;2&quot;</span><span class=\"hl-tag\">&gt;</span>Thứ Hai<span class=\"hl-tag\">&lt;/td&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span><span class=\"hl-tag\">&gt;</span>Tổ 1<span class=\"hl-tag\">&lt;/td&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span><span class=\"hl-tag\">&gt;</span>Quét lớp và lau bảng<span class=\"hl-tag\">&lt;/td&gt;</span>\n    <span class=\"hl-tag\">&lt;/tr&gt;</span>\n    <span class=\"hl-tag\">&lt;tr</span><span class=\"hl-tag\">&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span><span class=\"hl-tag\">&gt;</span>Tổ 2<span class=\"hl-tag\">&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span><span class=\"hl-tag\">&gt;</span>Chăm sóc bồn hoa<span class=\"hl-tag\">&lt;/td&gt;</span>\n    <span class=\"hl-tag\">&lt;/tr&gt;</span>\n<span class=\"hl-tag\">&lt;/table&gt;</span>\n<span class=\"hl-tag\">&lt;p</span><span class=\"hl-tag\">&gt;</span>Xem phân công chi tiết tại <span class=\"hl-tag\">&lt;a</span> <span class=\"hl-attr\">href</span>=<span class=\"hl-str\">&quot;phancong.html&quot;</span><span class=\"hl-tag\">&gt;</span>Bảng phân công<span class=\"hl-tag\">&lt;/a&gt;</span>.<span class=\"hl-tag\">&lt;/p&gt;</span></div>",
+                "context": "Cho đoạn mã HTML thiết kế bảng lịch trực nhật lớp và liên kết như sau:<div class=\"code-block\"><span class=\"hl-tag\">&lt;table</span> <span class=\"hl-attr\">border</span>=<span class=\"hl-str\">&quot;1&quot;</span><span class=\"hl-tag\">&gt;</span>\n    <span class=\"hl-tag\">&lt;tr</span><span class=\"hl-tag\">&gt;</span>\n        <span class=\"hl-tag\">&lt;th</span><span class=\"hl-tag\">&gt;</span>Buổi<span class=\"hl-tag\">&lt;/th&gt;</span>\n        <span class=\"hl-tag\">&lt;th</span><span class=\"hl-tag\">&gt;</span>Tổ trực<span class=\"hl-tag\">&lt;/th&gt;</span>\n        <span class=\"hl-tag\">&lt;th</span><span class=\"hl-tag\">&gt;</span>Nhiệm vụ chính<span class=\"hl-tag\">&lt;/th&gt;</span>\n    <span class=\"hl-tag\">&lt;/tr&gt;</span>\n    <span class=\"hl-tag\">&lt;tr</span><span class=\"hl-tag\">&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span> <span class=\"hl-attr\">rowspan</span>=<span class=\"hl-str\">&quot;2&quot;</span><span class=\"hl-tag\">&gt;</span>Thứ Hai<span class=\"hl-tag\">&lt;/td&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span><span class=\"hl-tag\">&gt;</span>Tổ 1<span class=\"hl-tag\">&lt;/td&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span><span class=\"hl-tag\">&gt;</span>Quét lớp và lau bảng<span class=\"hl-tag\">&lt;/td&gt;</span>\n    <span class=\"hl-tag\">&lt;/tr&gt;</span>\n    <span class=\"hl-tag\">&lt;tr</span><span class=\"hl-tag\">&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span><span class=\"hl-tag\">&gt;</span>Tổ 2<span class=\"hl-tag\">&lt;/td&gt;</span>\n        <span class=\"hl-tag\">&lt;td</span><span class=\"hl-tag\">&gt;</span>Chăm sóc bồn hoa<span class=\"hl-tag\">&lt;/td&gt;</span>\n    <span class=\"hl-tag\">&lt;/tr&gt;</span>\n<span class=\"hl-tag\">&lt;/table&gt;</span>\n<span class=\"hl-tag\">&lt;p</span><span class=\"hl-tag\">&gt;</span>Xem phân công chi tiết tại <span class=\"hl-tag\">&lt;a</span> <span class=\"hl-attr\">href</span>=<span class=\"hl-str\">&quot;phancong.html&quot;</span><span class=\"hl-tag\">&gt;</span>Bảng phân công<span class=\"hl-tag\">&lt;/a&gt;</span>.<span class=\"hl-tag\">&lt;/p&gt;</span></div>",
                 "items": [
                         {
                                 "id": "a",
@@ -1917,7 +1791,7 @@
       KIỂM SOÁT TÊN HỌC SINH (CHẶN TÊN BẬY, TÊN GIẢ, KÝ TỰ RÁC)
     =================================================================================================*/
     function removeVietnameseTones(str) {
-        return str
+        return (str || '')
             .normalize("NFD")
             .replace(/[\u0300-\u036f]/g, "")
             .replace(/đ/g, "d")
@@ -1926,8 +1800,8 @@
     }
 
     function validateStudentInput(rawName, rawClass) {
-        const name = rawName.trim().replace(/\s+/g, ' ');
-        const lop = rawClass.trim().replace(/\s+/g, '').toUpperCase();
+        const name = (rawName || '').normalize('NFC').trim().replace(/\s+/g, ' ');
+        const lop = (rawClass || '').normalize('NFC').trim().replace(/\s+/g, '').toUpperCase();
 
         if (!name || !lop) {
             return { ok: false, msg: "⚠️ Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu!" };
@@ -2057,6 +1931,7 @@
                         lop: row.lop || '',
                         maDe: row.maDe || 'de1',
                         tenDe: row.tenDe || 'Kiểm tra Tin 12 (Bài 7–14)',
+                        lanThi: row.lanThi ? Number(row.lanThi) : null,
                         diem: Number(row.diem || 0),
                         diemP1: row.diemP1,
                         diemP2: row.diemP2,
@@ -2064,8 +1939,7 @@
                         soYDungP2: row.soYDungP2,
                         thoiGian: row.thoiGian || null,
                         ngayThiText: row.ngayThiText || '--/--/----',
-                        deviceId: row.deviceId || '',
-                        deviceFingerprint: row.deviceFingerprint || ''
+                        deviceId: row.deviceId || ''
                     });
                 });
             }
@@ -2086,6 +1960,7 @@
             lop: payload.lop,
             maDe: payload.maDe,
             tenDe: payload.tenDe,
+            lanThi: payload.lanThi || 1,
             diem: payload.diem,
             diemP1: payload.diemP1,
             diemP2: payload.diemP2,
@@ -2094,7 +1969,6 @@
             thoiGian: payload.thoiGian,
             ngayThiText: new Date().toLocaleDateString('vi-VN'),
             deviceId: payload.deviceId,
-            deviceFingerprint: payload.deviceFingerprint,
             soLanChuyenTab: payload.soLanChuyenTab || 0,
             submitReason: payload.submitReason || 'normal',
             answers: payload.answers || {}
@@ -2108,9 +1982,6 @@
         fetchRemoteScoresFast(5000)
             .then(remoteList => {
                 allScores = mergeScoreLists(remoteList, getLocalScores());
-                findExistingAttempt('', '', allScores).then(existing => {
-                    if (existing) markDeviceSubmittedLock(existing, existing.attemptCount);
-                });
                 const scoresSection = document.getElementById('scores-section');
                 if (scoresSection && !scoresSection.classList.contains('hidden')) {
                     window.renderScores();
@@ -2119,12 +1990,14 @@
             .catch(() => {});
     }
 
-    // BẮT ĐẦU BÀI THI (KIỂM TRA KHÓA 1 LẦN DUY NHẤT CHO BÀI THI NÀY: MỖI HỌC SINH & MỖI MÁY KỂ CẢ TAB ẨN DANH)
+    // BẮT ĐẦU BÀI THI (KIỂM TRA ĐÚNG 2 LƯỢT THI THEO HỌ TÊN + LỚP, KHÔNG KHÓA OAN THEO MÁY)
     window.startQuizAction = async function() {
         const startBtn = document.getElementById('start-btn');
         try {
             const errDiv = document.getElementById('login-error');
+            const infoBanner = document.getElementById('login-info-banner');
             if(errDiv) errDiv.classList.add('hidden');
+            if(infoBanner) infoBanner.classList.add('hidden');
 
             const nameEl = document.getElementById('hoTen');
             const lopEl = document.getElementById('lop');
@@ -2144,7 +2017,7 @@
 
             if (startBtn) {
                 startBtn.disabled = true;
-                startBtn.innerText = "⏳ Đang kiểm tra điều kiện dự thi...";
+                startBtn.innerText = "⏳ Đang kiểm tra lượt thi...";
             }
 
             try {
@@ -2162,16 +2035,18 @@
                 return;
             }
 
-            const existingAttempt = await findExistingAttempt(
+            const studentAttempts = getStudentAttempts(
                 check.hoTen,
                 check.lop,
                 allScores
             );
 
-            if (existingAttempt) {
-                markDeviceSubmittedLock(existingAttempt);
+            if (studentAttempts.length >= MAX_EXAM_ATTEMPTS) {
+                const scoreSummary = studentAttempts
+                    .map((r, i) => `Lần ${i + 1}: ${Number(r.diem).toFixed(2)}đ`)
+                    .join(' • ');
                 if (errDiv) {
-                    errDiv.innerText = "⚠️ Em hoặc thiết bị này đã hoàn thành bài kiểm tra này rồi! Mỗi học sinh và mỗi máy chỉ được làm bài 01 lần.";
+                    errDiv.innerText = `⚠️ Em ${check.hoTen} (Lớp ${check.lop}) đã hoàn thành đủ ${MAX_EXAM_ATTEMPTS}/${MAX_EXAM_ATTEMPTS} lượt thi rồi! (${scoreSummary})`;
                     errDiv.classList.remove('hidden');
                 }
                 if (startBtn) {
@@ -2181,9 +2056,16 @@
                 return;
             }
 
+            const currentAttemptNumber = studentAttempts.length + 1;
             const maDe = Math.random() < 0.5 ? 'de1' : 'de2';
             const tenDe = testBanks[maDe].tenDe;
-            currentStudent = { hoTen: check.hoTen, lop: check.lop, maDe: maDe, tenDe: tenDe };
+            currentStudent = {
+                hoTen: check.hoTen,
+                lop: check.lop,
+                maDe: maDe,
+                tenDe: tenDe,
+                lanThi: currentAttemptNumber
+            };
             currentQuestions = buildRandomizedExam(maDe);
             quizStartTime = new Date();
             examEndTimeMs = Date.now() + EXAM_DURATION_SECONDS * 1000;
@@ -2197,7 +2079,7 @@
             const titleEl = document.getElementById('quiz-title');
             const infoEl = document.getElementById('student-info');
             if (titleEl) titleEl.innerText = "Kiểm tra Tin học 12 (Bài 7 – Bài 14)";
-            if (infoEl) infoEl.innerText = `${currentStudent.hoTen} • Lớp ${currentStudent.lop}`;
+            if (infoEl) infoEl.innerText = `${currentStudent.hoTen} • Lớp ${currentStudent.lop} • Lần ${currentAttemptNumber}/${MAX_EXAM_ATTEMPTS}`;
 
             currentIdx = 0;
             userAnswers = {};
@@ -2211,6 +2093,22 @@
                 startBtn.disabled = false;
                 startBtn.innerText = "🚀 BẮT ĐẦU LÀM BÀI";
             }
+        }
+    };
+
+    // LÀM LẠI LẦN 2 (ĐIỀN SẴN HỌ TÊN & LỚP ĐỂ HỌC SINH BẤM BẮT ĐẦU NGAY)
+    window.prepareSecondAttempt = function() {
+        const savedName = currentStudent.hoTen || '';
+        const savedClass = currentStudent.lop || '';
+        window.goHome();
+        const nameEl = document.getElementById('hoTen');
+        const lopEl = document.getElementById('lop');
+        const infoBanner = document.getElementById('login-info-banner');
+        if (nameEl) nameEl.value = savedName;
+        if (lopEl) lopEl.value = savedClass;
+        if (infoBanner) {
+            infoBanner.innerText = `✨ Em ${savedName} (Lớp ${savedClass}) còn 1 lượt thi nữa! Bấm "BẮT ĐẦU LÀM BÀI" để làm Lần 2/${MAX_EXAM_ATTEMPTS}.`;
+            infoBanner.classList.remove('hidden');
         }
     };
 
@@ -2337,7 +2235,9 @@
         if(document.getElementById('hoTen')) document.getElementById('hoTen').value = '';
         if(document.getElementById('lop')) document.getElementById('lop').value = '';
         const errDiv = document.getElementById('login-error');
+        const infoBanner = document.getElementById('login-info-banner');
         if(errDiv) errDiv.classList.add('hidden');
+        if(infoBanner) infoBanner.classList.add('hidden');
         clearInterval(timerInterval);
         isQuizStarted = false;
         isLeaderboardUnlocked = false;
@@ -2563,7 +2463,7 @@
         window.submitQuiz('normal');
     };
 
-    // NỘP BÀI + LƯU FIREBASE + KHÓA THIẾT BỊ NGẦM
+    // NỘP BÀI + LƯU FIREBASE
     window.submitQuiz = function(submitReason = 'normal') {
         if (!isQuizStarted) return;
         isQuizStarted = false;
@@ -2577,6 +2477,7 @@
 
         const result = calculateScoreBreakdown(currentQuestions, userAnswers);
         const scoreStr = result.total.toFixed(2);
+        const lanThi = currentStudent.lanThi || 1;
 
         const recordId = 'sub_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
         const recordPayload = {
@@ -2584,6 +2485,7 @@
             lop: currentStudent.lop,
             maDe: currentStudent.maDe,
             tenDe: currentStudent.tenDe,
+            lanThi: lanThi,
             diem: result.total,
             diemP1: result.part1Score,
             diemP2: result.part2Score,
@@ -2591,7 +2493,6 @@
             soYDungP2: result.part2CorrectItems,
             thoiGian: new Date().toISOString(),
             deviceId: deviceId,
-            deviceFingerprint: deviceFingerprint,
             soLanChuyenTab: tabSwitchCount,
             submitReason: submitReason,
             answers: JSON.parse(JSON.stringify(userAnswers))
@@ -2601,9 +2502,8 @@
         lastSubmittedId = recordId;
         saveLocalScore(recordWithId);
         allScores = mergeScoreLists(allScores, [recordWithId]);
-        markDeviceSubmittedLock(recordWithId, 1);
 
-        window.showModalResult(scoreStr, result, submitReason);
+        window.showModalResult(scoreStr, result, submitReason, lanThi);
 
         (async function syncScoreWithRetry(maxAttempts = 3) {
             for (let attempt = 1; attempt <= maxAttempts; attempt++) {
@@ -2623,14 +2523,19 @@
         })();
     };
 
-    // HIỂN THỊ KẾT QUẢ: CHỈ ĐIỂM, CÂU SAI VÀ BÀI CẦN LUYỆN TẬP TẠI NHÀ
-    window.showModalResult = function(score, breakdown, submitReason = 'normal') {
+    // HIỂN THỊ KẾT QUẢ: CHỈ ĐIỂM, LẦN THI, CÂU SAI VÀ BÀI CẦN LUYỆN TẬP TẠI NHÀ
+    window.showModalResult = function(score, breakdown, submitReason = 'normal', lanThi = 1) {
         showSection('result');
         const lv = classifyScoreLevel(breakdown.total);
+        const remainingAttempts = Math.max(0, MAX_EXAM_ATTEMPTS - lanThi);
 
         const violationBannerHtml = submitReason === 'violation_tab_switch'
             ? `<div class="mb-4 p-4 rounded-2xl bg-red-100 border-2 border-red-400 text-red-800 font-extrabold text-sm sm:text-base text-center">🚨 Hệ thống đã tự động thu bài do em chuyển tab / rời màn hình đủ ${MAX_TAB_SWITCHES} lần!</div>`
             : '';
+
+        const attemptStatusHtml = remainingAttempts > 0
+            ? `<div class="inline-block mt-2 px-3.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 font-extrabold text-xs sm:text-sm">Lượt thi: Lần ${lanThi}/${MAX_EXAM_ATTEMPTS} • Em còn ${remainingAttempts} lượt làm lại để cải thiện điểm</div>`
+            : `<div class="inline-block mt-2 px-3.5 py-1 rounded-full bg-slate-100 border border-slate-300 text-slate-700 font-extrabold text-xs sm:text-sm">Lượt thi: Lần ${lanThi}/${MAX_EXAM_ATTEMPTS} (Đã hoàn thành đủ lượt thi)</div>`;
 
         const p1WrongHtml = breakdown.part1WrongNums.length > 0
             ? `<span class="text-red-600 font-black">Câu ${breakdown.part1WrongNums.join(', Câu ')}</span>`
@@ -2660,11 +2565,15 @@
             `;
         }
 
+        const retryBtnHtml = remainingAttempts > 0
+            ? `<button type="button" onclick="window.prepareSecondAttempt()" class="w-full py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg sm:col-span-2">🔄 Làm lại Lần ${lanThi + 1}/${MAX_EXAM_ATTEMPTS} để cải thiện điểm</button>`
+            : '';
+
         const contentEl = document.getElementById('result-content');
         if(contentEl) contentEl.innerHTML = `
         <div class="flex items-center justify-between mb-4">
             <button type="button" onclick="window.goHome()" class="px-3.5 py-2 bg-gray-100 text-gray-700 rounded-xl font-bold shadow-sm border border-gray-200 text-sm flex items-center gap-1.5">🏠 Trang chủ</button>
-            <span class="text-xs font-extrabold text-slate-400 uppercase">Kiểm tra Tin học 12</span>
+            <span class="text-xs font-extrabold text-slate-400 uppercase">Kiểm tra Tin học 12 • Lần ${lanThi}/${MAX_EXAM_ATTEMPTS}</span>
         </div>
 
         ${violationBannerHtml}
@@ -2672,13 +2581,14 @@
         <div class="text-center">
             <div class="text-5xl sm:text-6xl mb-2">${breakdown.total >= 5 ? '🎉' : '💪'}</div>
             <h3 class="text-2xl sm:text-3xl font-black ${breakdown.total >= 5 ? 'text-emerald-600' : 'text-red-600'} mb-1">Hoàn thành bài kiểm tra!</h3>
-            <p class="text-gray-600 mb-4 mt-1">
+            <p class="text-gray-600 mt-1">
                 <span class="font-extrabold text-blue-700 text-lg sm:text-xl uppercase tracking-wider">${currentStudent.hoTen} - Lớp ${currentStudent.lop}</span>
             </p>
+            <div class="mb-4">${attemptStatusHtml}</div>
         </div>
 
         <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl sm:rounded-3xl p-5 sm:p-6 mb-5 shadow-inner text-center">
-            <div class="text-xs sm:text-sm text-blue-600 font-extrabold mb-1 uppercase tracking-widest">TỔNG ĐIỂM CỦA EM</div>
+            <div class="text-xs sm:text-sm text-blue-600 font-extrabold mb-1 uppercase tracking-widest">TỔNG ĐIỂM LẦN ${lanThi} CỦA EM</div>
             <div class="text-5xl sm:text-6xl font-black ${lv.textClass} drop-shadow-sm">${score} <span class="text-2xl text-gray-400">/ 10</span></div>
             <div class="mt-2">
                 <span class="inline-block px-4 py-1 rounded-full border-2 font-black text-sm sm:text-base ${lv.badgeClass}">Xếp loại: ${lv.badgeText}</span>
@@ -2717,13 +2627,14 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${retryBtnHtml}
             <button type="button" onclick="window.viewScoresAction()" class="w-full py-3.5 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl font-extrabold shadow-md text-base sm:text-lg">🔒 Xem Bảng xếp hạng</button>
             <button type="button" onclick="window.goHome()" class="w-full py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 rounded-xl font-extrabold shadow-sm text-base sm:text-lg">🏠 Quay về Trang chủ</button>
         </div>`;
     };
 
     /*================================================================================================
-      BẢNG XẾP HẠNG (SẮP XẾP THEO LỚP -> SAU ĐÓ THEO TÊN)
+      BẢNG XẾP HẠNG (SẮP XẾP THEO LỚP -> SAU ĐÓ THEO TÊN, HỖ TRỢ XEM ĐIỂM CAO NHẤT HOẶC TẤT CẢ LƯỢT)
     =================================================================================================*/
     function getVietnameseGivenName(fullName) {
         if (!fullName) return '';
@@ -2743,22 +2654,71 @@
         return (a.thoiGian || '').localeCompare(b.thoiGian || '');
     }
 
+    function buildEnrichedScoreLists(rawScores) {
+        const byStudent = new Map();
+        const sortedChrono = [...(rawScores || [])].sort((a, b) => (a.thoiGian || '').localeCompare(b.thoiGian || ''));
+
+        sortedChrono.forEach(item => {
+            if (!item) return;
+            const key = getStudentKey(item.hoTen, item.lop);
+            if (!byStudent.has(key)) byStudent.set(key, []);
+            byStudent.get(key).push(item);
+        });
+
+        const allWithAttempt = [];
+        const bestPerStudent = [];
+
+        byStudent.forEach(group => {
+            const totalAttempts = group.length;
+            let bestRec = null;
+
+            group.forEach((rec, idx) => {
+                const inferredAttempt = rec.lanThi ? Number(rec.lanThi) : (idx + 1);
+                const enriched = {
+                    ...rec,
+                    displayAttempt: inferredAttempt,
+                    totalAttempts: totalAttempts
+                };
+                allWithAttempt.push(enriched);
+
+                if (!bestRec || Number(enriched.diem) > Number(bestRec.diem) ||
+                    (Number(enriched.diem) === Number(bestRec.diem) && (enriched.thoiGian || '') > (bestRec.thoiGian || ''))) {
+                    bestRec = enriched;
+                }
+            });
+
+            if (bestRec) {
+                bestPerStudent.push({
+                    ...bestRec,
+                    allAttemptScores: group.map(r => Number(r.diem).toFixed(2))
+                });
+            }
+        });
+
+        return { allWithAttempt, bestPerStudent };
+    }
+
     window.renderScores = function() {
         const tbody = document.getElementById('scores-tbody');
         const noScore = document.getElementById('no-scores');
         const studentCard = document.getElementById('leaderboard-student-card');
         const classFilterEl = document.getElementById('scores-class-filter');
+        const viewModeEl = document.getElementById('scores-view-mode');
         const countBadgeEl = document.getElementById('scores-count-badge');
 
         if (!tbody) return;
 
-        // Tính thứ hạng theo điểm để hiển thị thông tin tổng quan nếu cần
-        const rankByScoreList = [...allScores].sort((a, b) => {
+        const viewMode = viewModeEl ? viewModeEl.value : 'BEST';
+        const { allWithAttempt, bestPerStudent } = buildEnrichedScoreLists(allScores);
+        const workingSource = (viewMode === 'ALL') ? allWithAttempt : bestPerStudent;
+
+        // Tính thứ hạng theo điểm trên danh sách điểm cao nhất mỗi HS
+        const rankByScoreList = [...bestPerStudent].sort((a, b) => {
             if (b.diem !== a.diem) return b.diem - a.diem;
             return compareByClassAndName(a, b);
         });
 
-        const rankMap = {};
+        const rankMapByKey = {};
         let currentRank = 0;
         let prevScore = null;
         rankByScoreList.forEach((item, index) => {
@@ -2766,11 +2726,11 @@
                 currentRank = index + 1;
                 prevScore = item.diem;
             }
-            rankMap[item.id] = currentRank;
+            rankMapByKey[getStudentKey(item.hoTen, item.lop)] = currentRank;
         });
 
         // Sắp xếp danh sách chính theo LỚP trước, sau đó theo TÊN
-        const sortedList = [...allScores].sort(compareByClassAndName);
+        const sortedList = [...workingSource].sort(compareByClassAndName);
 
         // Cập nhật danh sách các lớp trong bộ lọc
         let selectedClass = 'ALL';
@@ -2802,30 +2762,38 @@
             : sortedList.filter(s => (s.lop || '').trim().toUpperCase() === selectedClass);
 
         if (countBadgeEl) {
-            countBadgeEl.innerText = `Hiển thị: ${displayList.length} học sinh`;
+            countBadgeEl.innerText = viewMode === 'ALL'
+                ? `Hiển thị: ${displayList.length} lượt thi`
+                : `Hiển thị: ${displayList.length} học sinh`;
         }
 
         if (studentCard) {
             let myRecord = null;
             if (lastSubmittedId) {
-                myRecord = sortedList.find(s => s.id === lastSubmittedId);
+                const lastSub = allWithAttempt.find(s => s.id === lastSubmittedId);
+                if (lastSub) {
+                    myRecord = bestPerStudent.find(s => getStudentKey(s.hoTen, s.lop) === getStudentKey(lastSub.hoTen, lastSub.lop)) || lastSub;
+                }
             }
-            if (!myRecord) {
-                const myRecords = sortedList.filter(s => s.deviceId === deviceId || (deviceFingerprint && s.deviceFingerprint === deviceFingerprint));
-                if (myRecords.length > 0) myRecord = myRecords[0];
+            if (!myRecord && currentStudent && currentStudent.hoTen && currentStudent.lop) {
+                const curKey = getStudentKey(currentStudent.hoTen, currentStudent.lop);
+                myRecord = bestPerStudent.find(s => getStudentKey(s.hoTen, s.lop) === curKey) || null;
             }
 
-            const totalStudents = sortedList.length;
+            const totalStudents = bestPerStudent.length;
             if (myRecord) {
+                const myKey = getStudentKey(myRecord.hoTen, myRecord.lop);
                 studentCard.innerHTML = `
                     <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-pink-50 via-rose-50 to-orange-50 border-2 border-pink-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
                         <div>
-                            <div class="text-xs font-extrabold text-pink-600 uppercase tracking-wider">👤 Học sinh thi trên thiết bị này</div>
+                            <div class="text-xs font-extrabold text-pink-600 uppercase tracking-wider">👤 Kết quả vừa nộp gần nhất</div>
                             <div class="text-lg sm:text-2xl font-black text-slate-800 mt-0.5 leading-snug break-words">${myRecord.hoTen} <span class="text-blue-600 whitespace-nowrap">(${myRecord.lop})</span></div>
                             <div class="text-sm sm:text-base font-bold text-slate-600 mt-1.5">
-                                Điểm: <span class="text-emerald-600 font-black text-base sm:text-lg">${Number(myRecord.diem).toFixed(2)}</span>
+                                Điểm cao nhất: <span class="text-emerald-600 font-black text-base sm:text-lg">${Number(myRecord.diem).toFixed(2)}</span>
                                 <span class="mx-2 text-slate-300">|</span>
-                                Hạng điểm: <span class="text-red-600 font-black text-base sm:text-lg">${rankMap[myRecord.id]} / ${totalStudents}</span>
+                                Số lượt: <span class="text-indigo-600 font-black">${myRecord.totalAttempts}/${MAX_EXAM_ATTEMPTS}</span>
+                                <span class="mx-2 text-slate-300">|</span>
+                                Hạng điểm: <span class="text-red-600 font-black text-base sm:text-lg">${rankMapByKey[myKey] || '-'} / ${totalStudents}</span>
                             </div>
                         </div>
                     </div>
@@ -2842,17 +2810,32 @@
         }
         if (noScore) noScore.classList.add('hidden');
 
+        const myStudentKey = (currentStudent && currentStudent.hoTen && currentStudent.lop)
+            ? getStudentKey(currentStudent.hoTen, currentStudent.lop)
+            : '';
+
         tbody.innerHTML = displayList.map((s, idx) => {
-            const isMine = (s.id === lastSubmittedId) || (s.deviceId === deviceId) || (deviceFingerprint && s.deviceFingerprint === deviceFingerprint);
+            const isMine = (s.id === lastSubmittedId) || (myStudentKey && getStudentKey(s.hoTen, s.lop) === myStudentKey);
             const dateDisplay = s.thoiGian
                 ? new Date(s.thoiGian).toLocaleDateString('vi-VN')
                 : (s.ngayThiText || '--/--/----');
+
+            let attemptBadgeHtml = '';
+            if (viewMode === 'ALL') {
+                attemptBadgeHtml = `<span class="inline-block px-2.5 py-0.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 font-extrabold text-xs sm:text-sm">Lần ${s.displayAttempt}</span>`;
+            } else {
+                const subScores = (s.allAttemptScores && s.allAttemptScores.length > 1)
+                    ? `<div class="text-[11px] text-slate-400 font-semibold mt-0.5">(${s.allAttemptScores.join(' • ')})</div>`
+                    : '';
+                attemptBadgeHtml = `<span class="inline-block px-2.5 py-0.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 font-extrabold text-xs sm:text-sm">${s.totalAttempts}/${MAX_EXAM_ATTEMPTS} lượt</span>${subScores}`;
+            }
 
             return `
             <tr class="${isMine ? 'my-score-row' : 'hover:bg-slate-50'} transition-colors border-b border-slate-100">
                 <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center font-black text-slate-600">${idx + 1}</td>
                 <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center font-black text-blue-600">${s.lop}</td>
                 <td class="px-3 sm:px-4 py-3 sm:py-3.5 font-extrabold text-slate-800">${s.hoTen} ${isMine ? '<span class="ml-1.5 bg-pink-500 text-white text-[11px] px-2 py-0.5 rounded-md">Em</span>' : ''}</td>
+                <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center">${attemptBadgeHtml}</td>
                 <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center"><span class="font-black text-base sm:text-lg ${s.diem >= 5 ? 'text-emerald-600' : 'text-red-600'}">${Number(s.diem).toFixed(2)}</span></td>
                 <td class="px-3 sm:px-4 py-3 sm:py-3.5 text-center text-sm text-slate-500 font-bold">${dateDisplay}</td>
             </tr>`;
@@ -2892,8 +2875,6 @@
         deviceId = localStorage.getItem('deviceId');
     } catch (e) { deviceId = 'dev_temp_' + Math.random().toString(36).substr(2); }
 
-    deviceFingerprint = computeDeviceFingerprint();
-
     function clearLoginFields() {
         const h = document.getElementById('hoTen');
         const l = document.getElementById('lop');
@@ -2901,11 +2882,12 @@
         if (l) l.value = '';
     }
 
+    // Dọn sạch các khóa cũ bị báo oan ngay khi trang tải
+    clearLegacyDeviceLocks();
+
     window.addEventListener('DOMContentLoaded', function() {
+        clearLegacyDeviceLocks();
         clearLoginFields();
-        readIndexedDBLock().then(idbLock => {
-            if (idbLock) markDeviceSubmittedLock(idbLock, Number(idbLock.attemptCount || 1));
-        });
         tryRestoreActiveExamSession();
     });
     window.addEventListener('pageshow', clearLoginFields);
